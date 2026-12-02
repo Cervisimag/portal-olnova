@@ -188,6 +188,7 @@ kbd{font:500 10.5px/1.4 var(--f-mono);color:var(--fg);border:1px solid var(--lin
     <button class="btn" id="tShred" aria-pressed="false" disabled>Triturar</button>
     <button class="btn" id="bDrop" disabled>Echar carga</button>
     <button class="btn" id="bClear">Vaciar acopio</button>
+    <button class="btn" id="bReset" title="Vuelve al estado inicial: para la trituración y vacía tolva, cinta y acopio">Reiniciar</button>
     <output id="prod" class="prod">Cargando física…</output>
   </div>
   <span class="sep" aria-hidden="true"></span>
@@ -1873,10 +1874,12 @@ class SettledLayer {
     this.mesh.frustumCulled = false; this.mesh.castShadow = true; this.mesh.receiveShadow = true;
     const white = new THREE.Color(1, 1, 1);
     for (let i = 0; i < max; i++) { this.mesh.setMatrixAt(i, ZERO_M); this.mesh.setColorAt(i, white); }
+    this.filled = 0; this.mesh.count = 0;       // solo se dibujan los trozos que ya existen
     scene.add(this.mesh);
   }
   add(pos, quat, scl, r, g, b) {
     const i = this.next; this.next = (this.next + 1) % this.max;
+    if (this.filled < this.max) this.mesh.count = ++this.filled;
     this.mesh.setMatrixAt(i, _sm.compose(pos, quat, scl));
     this.mesh.setColorAt(i, _scol.setRGB(r, g, b));
     if (i < this.lo) this.lo = i; if (i > this.hi) this.hi = i;
@@ -1891,6 +1894,7 @@ class SettledLayer {
   clear() {
     for (let i = 0; i < this.max; i++) this.mesh.setMatrixAt(i, ZERO_M);
     this.next = 0; this.lo = 0; this.hi = this.max - 1; this.flush();
+    this.filled = 0; this.mesh.count = 0;
   }
 }
 const settledWood = new SettledLayer(woodChips, 60000);
@@ -2134,6 +2138,24 @@ document.querySelectorAll('[data-bar]').forEach(b => b.addEventListener('click',
 setBar('simple', false);
 $('#tShred').addEventListener('click', () => setShred(!shred.auto));
 $('#bDrop').addEventListener('click', () => { ensureRunning(); dropBatch(); });
+/* Reiniciar: vuelve a la fase inicial de la máquina y deja tolva, cinta y acopio vacíos */
+function resetAll() {
+  shredReset();                                             // para el ciclo y retira piezas y material en cinta y en vuelo
+  woodPile.clear(); metalPile.clear(); settledWood.clear(); settledAlu.clear(); settledFe.clear();
+  shred.metalKg = 0; shred.mixKg = 0; shred.samples.length = 0;
+  state.modeTarget = 0; setPressed('#mWork', true); setPressed('#mTrans', false);
+  $('#ang').disabled = false; $('#tBin').disabled = false;
+  state.binUp = true; setPressed('#tBin', true);
+  state.rotors = state.belt = state.mag = true;
+  setPressed('#tRot', true); setPressed('#tBelt', true); setPressed('#tMag', true);
+  state.angle = 33; $('#ang').value = 33; updateAngleOut(); updateDims(33);
+  if (state.xray) { state.xray = false; setPressed('#tXray', false); setXray(false); }
+  state.dims = false; setPressed('#tDims', false); setDims(false);
+  controls.autoRotate = false; setPressed('#tAuto', false);
+  setStream('wood'); setShaft('universal', false); setBar('simple', false);
+  goView('iso');
+}
+$('#bReset').addEventListener('click', resetAll);
 $('#bClear').addEventListener('click', () => {
   woodPile.clear(); metalPile.clear(); settledWood.clear(); settledAlu.clear(); settledFe.clear();
   for (const pl of [woodChips, aluChips, metalChips]) { for (let i = 0; i < pl.max; i++) if (pl.st[i] === 3 || pl.st[i] === 7) pl.kill(i); pl.mesh.instanceMatrix.needsUpdate = true; }
