@@ -1,0 +1,157 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Olnova</title>
+<style>
+:root{--r:#ffce00;--n:#191919;--bg:#f7f7f5;--c:#fff;--t:#1b1b1d;--up:#2e7d32;--dn:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--c:#1f1f1f;--t:#eee;--up:#81c784;--dn:#ef9a9a}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:var(--bg);color:var(--t)}
+header{background:#fff;border-bottom:5px solid var(--r);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+header .brand{font:800 28px system-ui;letter-spacing:-1px;color:var(--n)}header .brand span{color:var(--r);-webkit-text-stroke:.5px var(--n)}
+header img{height:40px;max-width:45%;object-fit:contain}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}nav button{border:0;padding:8px 14px;border-radius:6px;background:var(--c);color:var(--t);cursor:pointer}
+nav button.on{background:var(--r);color:var(--n);font-weight:700}
+main{padding:0 16px 40px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--c);border-radius:8px;padding:12px;border-top:4px solid var(--r)}.card h3{margin:0 0 4px}
+select,input{padding:8px;border-radius:6px;border:1px solid #8886;background:var(--c);color:var(--t);width:100%}label{display:block;font-size:13px}
+.btn,.del{border:0;padding:8px 12px;border-radius:6px;background:var(--r);color:var(--n);font-weight:700;cursor:pointer}.del{background:var(--c);color:var(--t);border:1px solid #8886}
+.comp{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.tw{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;background:var(--c);border-radius:8px}td,th{padding:8px;border-bottom:1px solid #8883;text-align:left;vertical-align:top;min-width:120px}
+th{background:var(--n);color:#fff}td:first-child,th:first-child{position:sticky;left:0;background:var(--c);min-width:110px}th:first-child{background:var(--n)}
+.sum{margin:12px 0 0;font-weight:600}.sum small{font-weight:400}td input.pr{min-width:90px}
+small{display:block;font-size:12px;margin-top:2px;opacity:.85}.up{color:var(--up);font-weight:700;opacity:1}.dn{color:var(--dn);font-weight:700;opacity:1}.leg{font-size:12px;opacity:.8}
+@media(max-width:600px){.comp{grid-template-columns:1fr auto}.comp label:first-child{grid-column:1/-1}td,th{padding:6px;font-size:13px;min-width:100px}td:first-child,th:first-child{min-width:90px}}
+a{color:var(--n)}@media(prefers-color-scheme:dark){a{color:var(--r)}}
+.viewer iframe{width:100%;height:calc(100vh - 70px);border:0;background:#fff;border-radius:8px}#viewer{position:fixed;inset:0;z-index:9;background:#000d;padding:12px 16px;margin:0}#viewer a{color:#fff}
+footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.75}h2{border-left:5px solid var(--r);padding-left:8px}.filter{max-width:360px;margin:8px 0}
+@media print{nav,.ctl,#viewer,.filter,.noprint{display:none!important}body,:root{background:#fff;color:#000;--c:#fff;--t:#000}main>div[hidden]{display:none}th{background:#191919!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td:first-child,th:first-child{position:static}.tw{overflow:visible}td,th{min-width:0;font-size:11px}footer{opacity:1}}
+</style>
+<header><span class=brand>OLNOVA<span>.</span></span><img src="img/logo_cervisimag.png" alt="Cervisimag"></header>
+<nav><button data-v=cat class=on>Catálogo</button><button data-v=cmp>Comparador</button><button data-v=pres>Presentaciones</button></nav>
+<main><div id=cat></div><div id=cmp hidden></div><div id=pres hidden></div></main>
+<div id=viewer class=viewer hidden><p><button class="btn vclose">Cerrar visor</button> <a class=vopen target=_blank>Abrir en pestaña nueva</a></p><iframe allowfullscreen title="Visor de documentos"></iframe></div>
+<footer>Datos técnicos orientativos, recopilados de las fichas y webs públicas de cada fabricante (OLNOVA y competencia). Pueden variar según versión, configuración y mercado; confirme siempre con la ficha oficial antes de tomar una decisión. Marcas y modelos pertenecen a sus respectivos propietarios. Última actualización: <span id=upd></span>.</footer>
+<script src="data/data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]); // no-cache: revalida con el servidor
+const BR=["Arjes","Doppstadt","Eggersmann","Haas","Hammel","Komptech","Pronar","Terex Ecotec","Untha","Weima"];   // marcas de la competencia: data/tech/<marca>.json
+const OLM=Object.fromEntries(OL.map(m=>[m.model,m]));
+const filt='<input class=filter type=search placeholder="Buscar modelo…" aria-label="Buscar modelo">';
+// Potencia: diésel en CV, eléctrica en kW (la comparación interna sigue en kW)
+const CV=1.35962;
+const pw=o=>o.power_kw==null?null:/diésel/i.test(o.drive||'')?{v:Math.round(o.power_kw*CV),u:'CV'}:{v:o.power_kw,u:'kW'};
+const pwIn=(o,u)=>o.power_kw==null?null:u=='CV'?Math.round(o.power_kw*CV):o.power_kw;
+const fvp=p=>p?p.v.toLocaleString('es-ES')+' '+p.u:'—';
+
+// Catálogo OLNOVA por tipo de accionamiento/montaje
+const MOUNTS=[['Orugas','Sobre orugas (DK)'],['Multilift','Multilift (D)'],['Estacionaria','Estacionarias (E y SE)']];
+const card=m=>`<div class=card><h3>${esc(m.model)}</h3>${fvp(pw(m))} · ${(m.weight_kg/1000).toLocaleString('es-ES')} t<br>Ejes: ${esc(m.rpm_text)}<p>${esc(m.desc)}</p><p>${m.pdf?`<a href="${m.pdf}" data-p="${m.pdf}">Ver ficha técnica</a>`:`<a href="${m.url}" target=_blank rel=noopener>Ver en olnova.eu</a>`} · <a href="#" data-c="${esc(m.model)}">Comparar</a></p></div>`;
+$('#cat').innerHTML=filt+MOUNTS.map(([k,t])=>`<section><h2>${t}</h2><div class=grid>`+OL.filter(m=>m.mount==k).map(card).join('')+'</div></section>').join('');
+
+// Comparador: OLNOVA frente a marcas de la competencia (datos en data/tech/<marca>.json)
+const g=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const r1=x=>Math.round(x*10)/10;
+const fv=(v,u)=>v==null?'—':/^https?:/.test(v)?`<a href="${esc(v)}" target=_blank rel=noopener>enlace</a>`:(typeof v=='number'?v.toLocaleString('es-ES'):esc(v))+(u?' '+u:'');
+const val=(o,r)=>{const v=g(o,r[1]);return v==null||v===''?null:v};
+// fila: [etiqueta, ruta, unidad, dir] dir 1 = más es mejor, 0 = neutro
+const ROWS=[['Peso operativo','weight_kg','kg',0],['Motor','engine'],['Potencia','power_kw','',1],['Tipo','category'],['Accionamiento','drive'],['Montaje','mount'],['Régimen del eje','rpm_text'],
+['Diámetro del eje','shaft_diameter_mm','mm',1],['Capacidad de la tolva','hopper_m3','m³',1],['Altura de descarga','discharge_height_mm','mm',1],
+['Producción mínima','throughput_t_h.min','t/h',1],['Producción máxima','throughput_t_h.max','t/h',1],['Tamaño máx. de entrada','max_input_size_mm','mm',1],
+['Fuente','source'],['Notas','notes']];
+// precio por unidad de prestación: [etiqueta, unidad, denominador(o) -> número]
+const RAT=[['Precio por kW','€/kW',o=>o.power_kw],['Precio por tonelada','€/t',o=>o.weight_kg?o.weight_kg/1000:null]];
+const dif=(a,b,r)=>{if(typeof a!='number'||typeof b!='number')return '';const d=a-b,p=b?Math.round(d/b*100):null,c=!r[3]||!d?'':(d>0?'up':'dn');
+ return `<small class="${c}">OLNOVA ${d>0?'+':''}${r1(d).toLocaleString('es-ES')} ${r[2]||''}${p!=null?` (${p>0?'+':''}${p} %)`:''}</small>`};
+const TOL=.15,MAXC=3;
+const TIPOS=['Eléctrico','Multilift','Cadenas','Sin clasificar'];
+function makeCmp(root){
+ const q=s=>root.querySelector(s);let CT=[],ready=false,cur=null;const P={}; // P: precios del cliente, solo en memoria (no se guardan ni van en el enlace)
+ root.innerHTML=`<h2>Comparador</h2><div class=ctl><label>Modelo OLNOVA<select class=zs>${[...new Set(OL.map(m=>m.series))].map(s=>`<optgroup label="Serie ${esc(s)}">`+OL.filter(m=>m.series==s).map(m=>`<option>${esc(m.model)}`).join('')+'</optgroup>').join('')}</select></label><div class=comps></div><p><button class="btn add">+ Añadir competidor</button> <button class="btn share">Copiar enlace</button> <button class="btn print">Imprimir / guardar PDF</button></p></div><p class=leg>Bajo cada dato de la competencia: diferencia de OLNOVA. <span class=up>Verde</span>: ventaja OLNOVA · <span class=dn>Rojo</span>: ventaja competidor · ★ potencia equivalente (±15 %).</p><div class="res tw"></div>`;
+ const rows=()=>[...root.querySelectorAll('.comp')];
+ const zref=()=>OLM[q('.zs').value];
+ function fillModels(row,pick){
+  const b=row.querySelector('.bs').value,z=zref(),zm=z.power_kw;
+  const d=c=>c.power_kw&&zm?Math.abs(c.power_kw-zm)/zm:9;
+  const list=CT.filter(c=>c.brand==b).sort((x,y)=>d(x)-d(y));
+  const opt=c=>`<option value="${CT.indexOf(c)}">${d(c)<=TOL?'★ ':''}${esc(c.model)}${c.power_kw?` (${fvp(pw(c))})`:''}`;
+  const s=row.querySelector('.cs');s.innerHTML=TIPOS.map(t=>{const a=list.filter(c=>(c.category||'Sin clasificar')==t);return a.length?`<optgroup label="${t}">`+a.map(opt).join('')+'</optgroup>':''}).join('');
+  if(pick!=null)s.value=pick;
+ }
+ const upd=()=>{rows().forEach(r=>r.querySelector('.del').hidden=rows().length<2);q('.add').hidden=rows().length>=MAXC};
+ function addRow(brand,pick){
+  if(rows().length>=MAXC)return;
+  const d=document.createElement('div');d.className='comp';
+  d.innerHTML=`<label>Marca<select class=bs>${BR.map(b=>`<option>${esc(b)}`).join('')}</select></label><label>Modelo de la competencia<select class=cs></select></label><button class=del title="Quitar competidor" aria-label="Quitar competidor">✕</button>`;
+  q('.comps').append(d);if(brand)d.querySelector('.bs').value=brand;fillModels(d,pick);upd();
+ }
+ const link=()=>'#'+['c',q('.zs').value,...rows().map(r=>{const c=CT[r.querySelector('.cs').value];return c?c.brand+'|'+c.model:''})].map(encodeURIComponent).join('/');
+ function render(){
+  const z=zref(),cs=rows().map(r=>CT[r.querySelector('.cs').value]).filter(Boolean);
+  if(!cs.length){q('.res').innerHTML='<p>Sin datos para esta marca todavía.</p>';return}
+  const body=ROWS.map(r=>{if(r[1]=='power_kw'){const a=pw(z),bs=cs.map(pw);if(!a&&bs.every(b=>!b))return '';const U=a?a.u:'kW';
+   return `<tr><td>${r[0]}<td>${fvp(a)}`+cs.map((c,i)=>`<td>${fvp(bs[i])}${z.power_kw!=null&&c.power_kw!=null?dif(pwIn(z,U),pwIn(c,U),[r[0],r[1],U,r[3]]):''}`).join('')}
+   const a=val(z,r),bs=cs.map(c=>val(c,r));if(a==null&&bs.every(b=>b==null))return '';
+   return `<tr><td>${r[0]}<td>${fv(a,r[2])}`+bs.map(b=>`<td>${fv(b,r[2])}${typeof a=='number'&&bs.length?dif(a,val(cs[bs.indexOf(b)],r),r):''}`).join('')}).join('');
+  const keys=['OLNOVA '+z.model.replace(/^OLNOVA /,''),...cs.map(c=>c.brand+' '+c.model)];cur={z,cs,keys};
+  const price=`<tr><td>Precio (€, sin IVA)`+keys.map((k,i)=>`<td><input class=pr data-i=${i} type=number min=0 step=any inputmode=decimal placeholder="€" aria-label="Precio ${esc(k)}" value="${P[k]??''}">`).join('');
+  const rat=RAT.map(r=>`<tr class=rt hidden><td>${r[0]}`+keys.map((k,i)=>`<td data-i=${i}>`).join('')).join('');
+  q('.res').innerHTML=`<p class=sum></p><table><tr><th><th>${esc(z.model)}`+cs.map(c=>`<th>${esc(c.brand+' '+c.model)}`).join('')+price+rat+body+`</table>${z.pdf?`<p class=noprint><a href="${z.pdf}" data-p="${z.pdf}">Ver ficha técnica ${esc(z.model)}</a></p>`:''}`;
+  calc();
+  if(ready)history.replaceState(null,'',link());
+ }
+ // Ratios de precio: se recalculan al teclear sin rehacer la tabla (así el campo no pierde el foco)
+ function calc(){
+  const {cs,keys}=cur,objs=[cur.z,...cs];
+  const V=RAT.map(r=>objs.map((o,i)=>{const d=r[2](o);return P[keys[i]]>0&&d?{x:P[keys[i]]/d}:null}));
+  const trs=root.querySelectorAll('tr.rt');
+  RAT.forEach((r,j)=>{trs[j].hidden=!V[j].some(Boolean);trs[j].querySelectorAll('td[data-i]').forEach(td=>{const i=+td.dataset.i,v=V[j][i];
+   td.innerHTML=v?Math.round(v.x).toLocaleString('es-ES')+' '+r[1]+(i&&V[j][0]?pct(V[j][0],v):''):'—'})});
+  const lines=[];
+  keys.forEach((k,i)=>{if(!i||!(P[keys[0]]>0)||!(P[k]>0))return;
+   const parts=RAT.map((r,j)=>{const a=V[j][0],b=V[j][i];if(!a||!b)return '';const p=Math.round((a.x/b.x-1)*100);return p?`un ${Math.abs(p)} % ${p<0?'menos':'más'} por ${r[1].slice(2)}`:`lo mismo por ${r[1].slice(2)}`}).filter(Boolean);
+   if(parts.length)lines.push(`Con estos precios, frente a ${esc(k)}, OLNOVA cuesta ${parts.join(', ')}.`)});
+  q('.sum').innerHTML=(lines.length?lines.join('<br>'):'Introduce el precio de OLNOVA y de la competencia (sin IVA) para ver el coste por kW y por tonelada.')+'<small>Cálculo orientativo con los datos de la tabla: no incluye equipamiento, opciones ni transporte. Los precios no se guardan ni se incluyen en el enlace.</small>';
+ }
+ const pct=(a,b)=>{const p=Math.round((a.x/b.x-1)*100);return `<small class="${p<0?'up':p>0?'dn':''}">OLNOVA ${p>0?'+':''}${p} %</small>`};
+ root.addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('pr'))return;const k=cur.keys[t.dataset.i],v=parseFloat(t.value);v>0?P[k]=v:delete P[k];calc()});
+ root.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('zs'))rows().forEach(r=>fillModels(r));else if(t.classList.contains('bs'))fillModels(t.closest('.comp'));render()});
+ root.addEventListener('click',e=>{const t=e.target;
+  if(t.classList.contains('add')){addRow(rows().at(-1)?.querySelector('.bs').value);render()}
+  if(t.classList.contains('del')){t.closest('.comp').remove();upd();render()}
+  if(t.classList.contains('share')){const u=location.href.split('#')[0]+link();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{t.textContent='Enlace copiado ✓';setTimeout(()=>t.textContent='Copiar enlace',2000)},()=>prompt('Copia este enlace:',u))}
+  if(t.classList.contains('print'))print()});
+ Promise.all(BR.map(b=>getJ(`data/tech/${b.toLowerCase().replace(/ /g,"-")}.json`))).then(a=>{
+  CT=a.flat().filter(c=>c.power_kw&&c.weight_kg); // solo modelos con datos técnicos completos (potencia y peso)
+  // enlace compartido: #c/OLNOVA%2075%20DK/Doppstadt|DW3060/...
+  const h=location.hash.slice(1).split('/').map(decodeURIComponent);
+  if(h[0]=='c'&&OLM[h[1]]){q('.zs').value=h[1];h.slice(2,2+MAXC).filter(Boolean).forEach(x=>{const [b,m]=x.split('|'),i=CT.findIndex(c=>c.brand==b&&c.model==m);if(i>=0)addRow(b,i)});show('cmp')}
+  if(!rows().length)addRow();
+  render();ready=true;
+ });
+ return {set(m){q('.zs').value=m;rows().forEach(r=>fillModels(r));render()}};
+}
+const cmp=makeCmp($('#cmp'));
+
+// Presentaciones: data/presentaciones.json {t:[{title,file,description}]}; los archivos van en presentaciones/
+getJ('data/presentaciones.json').then(p=>{const a=p.t||[];$('#pres').innerHTML='<h2>Presentaciones</h2>'+(a.length?'<div class=grid>'+a.map(x=>`<div class=card><h3>${esc(x.title)}</h3>${esc(x.description||'')}<p><a href="${esc(x.file)}" data-p="${esc(x.file)}">Ver presentación</a></p></div>`).join('')+'</div>':'<p>Próximamente.</p>')});
+$('#upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES');
+
+// Navegación
+function show(v){['cat','cmp','pres'].forEach(id=>$('#'+id).hidden=id!=v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+show('cat');
+
+// Buscador del catálogo
+document.addEventListener('input',e=>{if(!e.target.classList.contains('filter'))return;const t=e.target.value.trim().toLowerCase(),box=e.target.parentElement;
+ box.querySelectorAll('.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(t));box.querySelectorAll('section').forEach(s=>s.hidden=![...s.querySelectorAll('.card')].some(c=>!c.hidden))});
+
+// Visor: PDF y HTML directos; PowerPoint con el visor en línea de Microsoft (necesita URL pública; no funciona en localhost)
+const vsrc=f=>/\.pptx?$/.test(f)?'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(new URL(f,location.href).href):f;
+const closeV=()=>{$('#viewer iframe').src='about:blank';$('#viewer').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeV()});
+document.addEventListener('click',e=>{const t=e.target,p=t.dataset?.p,c=t.dataset?.c;
+ if(p){e.preventDefault();const v=$('#viewer');v.querySelector('iframe').src=vsrc(p);v.querySelector('.vopen').href=p;v.hidden=false;return}
+ if(t.classList.contains('vclose'))return closeV();
+ if(c){e.preventDefault();cmp.set(c);show('cmp')}});
+</script>

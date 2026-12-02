@@ -1,0 +1,21 @@
+[
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON ZS 55 [Estacionaria]",
+  "category": "Sin clasificar",
+  "drive": "Eléctrico",
+  "mount": "Estacionaria",
+  "weight_kg": 20000,
+  "engine": null,
+  "power_kw": 320,
+  "power_text": "2 x 3Ø 160 kW electrical motors (listado del distribuidor)",
+  "rpm_text": null,
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": null,
+  "max_input_size_mm": null,
+  "source": "https://machines4u.com.au/view/advert/SKALA-Teuton-ZS55-Stationary-20t-Universal-Shredder/736688",
+  "notes": "Fuente secundaria: machines4u.com.au (anuncio de distribuidor 736688, 'SKALA Teuton ZS55 Stationary 20t'); la página oficial de Eggersmann no muestra cifras. Potencia 320 kW = suma de 2 x 160 kW publicados (motores eléctricos, sin hp). Peso 20,000 kg publicado sin indicar si es operativo. Rotor: diámetro 1050 mm y longitud 3000 mm (no registrados como diámetro de eje); accionamiento del rotor electro-hidráulico planetario; 30 dientes por rotor. Tolva, caudal, boca de alimentación y altura de descarga no indicados."
+ }
+]

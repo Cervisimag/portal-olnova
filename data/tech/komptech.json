@@ -1,0 +1,68 @@
+[
+ {
+  "brand": "Komptech",
+  "model": "Terminator E-mobile 3400",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Multilift",
+  "weight_kg": 21100,
+  "engine": null,
+  "power_kw": 160,
+  "power_text": "160 kW (electric motor)",
+  "rpm_text": "Max. 29 min-1 (drum speed)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Hook-lift; pesos de chasis hook. Restaurado de la investigación anterior (catálogo Komptech 2024)."
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator E-mobile 5000 S",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Multilift",
+  "weight_kg": 22100,
+  "engine": null,
+  "power_kw": 220,
+  "power_text": "220 kW (electric motor)",
+  "rpm_text": "Max. 29 min-1 (drum speed)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Hook-lift; pesos de chasis hook. Restaurado de la investigación anterior (catálogo Komptech 2024)."
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator E-mobile 6000 S / xtron",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Multilift",
+  "weight_kg": 22600,
+  "engine": null,
+  "power_kw": 280,
+  "power_text": "280 kW (electric motor)",
+  "rpm_text": "Max. 29 min-1 (drum speed)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Hook-lift; pesos de chasis hook. Restaurado de la investigación anterior (catálogo Komptech 2024)."
+ }
+]
