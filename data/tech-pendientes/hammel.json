@@ -1,0 +1,392 @@
+[
+ {
+  "brand": "Hammel",
+  "model": "VB 450 [Hakenlift, Diesel]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Multilift (hook lift)",
+  "weight_kg": 8000,
+  "engine": "Cummins F3.8 - Stage 5",
+  "power_kw": 106.6,
+  "power_text": "145 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 2700,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 12
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 8 t (máquina, sin imán). Folleto Hammel 2014 indica 140 PS y altura de descarga 2,7 m (33°). Potencia convertida: 145 PS x 0,7355 = 106.6 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 450 [Kette, Diesel]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 9000,
+  "engine": "Cummins F3.8 - Stage 5",
+  "power_kw": 106.6,
+  "power_text": "145 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 2800,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 12
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 9 t (máquina, sin imán). Folleto Hammel 2014 indica 140 PS y altura de descarga 2,8 m (33°). Potencia convertida: 145 PS x 0,7355 = 106.6 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 450 [Elektrisch]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario (bastidor fijo)",
+  "weight_kg": 8000,
+  "engine": null,
+  "power_kw": 110.0,
+  "power_text": "110 KW",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 2700,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 12
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 8 t (máquina, sin imán). Folleto Hammel 2014 indica 110 kW y altura de descarga 2,7 m (33°). Potencia convertida: 110 KW x 0,7355 = 110.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Versión E: estacionaria sobre bastidor fijo según folleto; sin motor de combustión (sin marca/modelo). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 650 [Hakenlift, Diesel]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Multilift (hook lift)",
+  "weight_kg": 16000,
+  "engine": "Cummins B6.7 - Stage 5",
+  "power_kw": 205.9,
+  "power_text": "280 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 3200,
+  "throughput_t_h": {
+   "min": 7,
+   "max": 30
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 16 t (máquina, sin imán). Folleto Hammel 2014 indica 275 PS y altura de descarga 3,2 m (33°). Potencia convertida: 280 PS x 0,7355 = 205.9 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 650 [Kette, Diesel]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 18000,
+  "engine": "Cummins B6.7 - Stage 5",
+  "power_kw": 205.9,
+  "power_text": "280 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 3300,
+  "throughput_t_h": {
+   "min": 7,
+   "max": 30
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 18 t (máquina, sin imán). Folleto Hammel 2014 indica 275 PS y altura de descarga 3,3 m (33°). Potencia convertida: 280 PS x 0,7355 = 205.9 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 650 [Elektrisch]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario (bastidor fijo)",
+  "weight_kg": 16000,
+  "engine": null,
+  "power_kw": 200.0,
+  "power_text": "200 KW",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 3200,
+  "throughput_t_h": {
+   "min": 7,
+   "max": 30
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 16 t (máquina, sin imán). Folleto Hammel 2014 indica 200 kW (2 x 90 kW en folleto) y altura de descarga 3,2 m (33°). Potencia convertida: 200 KW x 0,7355 = 200.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Versión E: estacionaria sobre bastidor fijo según folleto; sin motor de combustión (sin marca/modelo). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 750 [Hakenlift, Diesel]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Multilift (hook lift)",
+  "weight_kg": 19000,
+  "engine": "Caterpillar C9.3 - Stage 5",
+  "power_kw": 279.5,
+  "power_text": "380 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4400,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 60
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 19 t (máquina, sin imán). Folleto Hammel 2014 indica 350 PS y altura de descarga 4,4 m (33°). Potencia convertida: 380 PS x 0,7355 = 279.5 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 750 [Elektrisch]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario (bastidor fijo)",
+  "weight_kg": 20000,
+  "engine": null,
+  "power_kw": 264.0,
+  "power_text": "2 x 132 kW",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4400,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 60
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 20 t (máquina, sin imán). Folleto Hammel 2014 indica 2 x 132 kW y altura de descarga 4,4 m (33°). Potencia convertida: 2 x 132 kW x 0,7355 = 264.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Versión E: estacionaria sobre bastidor fijo según folleto; sin motor de combustión (sin marca/modelo). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 850 [Hakenlift, Diesel]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Multilift (hook lift)",
+  "weight_kg": 27000,
+  "engine": "Cummins X 12 - Stage 5",
+  "power_kw": 331.0,
+  "power_text": "450 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4700,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 120
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 27 t (máquina, sin imán). Folleto Hammel 2014 indica 480 PS y altura de descarga 4,7 m (33°). Web: '27 t' sin dato de imán; configuración solo bajo pedido en web. Potencia convertida: 450 PS x 0,7355 = 331.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 850 [Kette, Diesel]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 35000,
+  "engine": "Cummins X 12 - Stage 5",
+  "power_kw": 331.0,
+  "power_text": "450 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4800,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 120
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 35 t (máquina, sin imán). Folleto Hammel 2014 indica 480 PS y altura de descarga 4,8 m (33°). Potencia convertida: 450 PS x 0,7355 = 331.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 850 [Elektrisch]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario (bastidor fijo)",
+  "weight_kg": 30000,
+  "engine": null,
+  "power_kw": 320.0,
+  "power_text": "320 KW",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4800,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 120
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 30 t (máquina, sin imán). Folleto Hammel 2014 indica 2 x 160 kW y altura de descarga 4,8 m (33°). Potencia convertida: 320 KW x 0,7355 = 320.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Versión E: estacionaria sobre bastidor fijo según folleto; sin motor de combustión (sin marca/modelo). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 950 [Kette, Diesel]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 44000,
+  "engine": "Caterpillar C18 - Stage 5",
+  "power_kw": 559.0,
+  "power_text": "760 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4400,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 230
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 44 t (máquina, sin imán). Folleto Hammel 2014 indica 710 PS y altura de descarga 4,4 m (33°). Web: CAT C18 Stage 5, 760 PS; folleto 2014: 710 PS y 43 t. Potencia convertida: 760 PS x 0,7355 = 559.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 950 [Elektrisch]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario (bastidor fijo)",
+  "weight_kg": 38000,
+  "engine": null,
+  "power_kw": 500.0,
+  "power_text": "2x250 KW",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4500,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 230
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Web Hammel (consulta actual): peso 38 t (máquina, sin imán). Folleto Hammel 2014 indica 2 x 250 kW y altura de descarga 4,5 m (33°). Potencia convertida: 2x250 KW x 0,7355 = 500.0 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Versión E: estacionaria sobre bastidor fijo según folleto; sin motor de combustión (sin marca/modelo). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Tolva, diámetro de eje y tamaño máximo de entrada no publicados por el fabricante para esta configuración. Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Hammel",
+  "model": "VB 1500 DK [Kette, Diesel]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 60000,
+  "engine": null,
+  "power_kw": 1125.3,
+  "power_text": "1.530 PS",
+  "rpm_text": "hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo)",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": 4600,
+  "throughput_t_h": {
+   "min": 30,
+   "max": 300
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.hammel.de/index.php/de/produkte/vorbrecher",
+  "notes": "Solo en folleto Hammel 2014 (texto y tabla de rendimiento); no aparece en la web actual de la gama Vorbrecher. Columna 1.530 PS/60 t/4,6 m asignada a DK por el orden de columnas del folleto. Peso y potencia del folleto, no verificados en web. Potencia convertida: 1.530 PS x 0,7355 = 1125.3 kW (CV/PS a kW). Capacidad t/h: mínimo y máximo de todas las tablas de rendimiento del folleto 2014 para este modelo (filas 'x' excluidas). Altura de descarga del folleto 2014; tamaño máximo de entrada no publicado (el folleto da tamaño de grano final 80-400 mm, que no es entrada). Velocidad de ejes: hasta 43 U/min (máx., folleto general de la gama; sin dato por modelo). Fuentes: https://www.hammel.de/index.php/de/produkte/vorbrecher ; folleto https://www.hammel.de/images/produkte/pdfs/vorbrecher/Prospekt_HAMMEL_Vorbrecher%202014_dt.pdf.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ }
+]

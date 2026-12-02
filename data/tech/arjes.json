@@ -1,22 +1,28 @@
 [
  {
   "brand": "Arjes",
-  "model": "COMPAKTOR 300 [diésel, orugas; transportable en hook-lift]",
+  "model": "COMPAKTOR 300 [diésel, orugas]",
   "category": "Cadenas",
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 15000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 583 VE (EU/US); TAD 552 VE (ROW)",
   "power_kw": 175,
   "power_text": "175 kW / 240 hp (EU/US); 160 kW / 220 hp (ROW)",
-  "rpm_text": null,
+  "rpm_text": "38 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
   "discharge_height_mm": 3100,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/compaktor-300/",
-  "notes": "Two-shaft mobile shredder (compact class). Standard crawler track system, rubber tracks optional; also transportable by hook-lift (transport only). Throughput published only per material, average values without guarantee, so numeric fields left null: construction 80-100, waste wood 5-15, green waste 12-25, rubber/tyres 6-12, commercial 5-15, aluminium 10-15 t/h. Max input size not stated. Shaft length 1500 mm published. Valores de ficha original; no reverificados en esta sesión."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026 (tabla comparativa y ficha de producto). Eje 1500 mm, cassette 3100 kg. Rendimiento medio por material sin garantía (construcción 80-100, madera 5-15, residuos verdes 12-25, caucho 6-12, comercial 5-15, aluminio 10-15 t/h); min/max tomados de esos valores. Transporte con hook-lift opcional. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -25,17 +31,24 @@
   "drive": "Eléctrico",
   "mount": "Estacionaria",
   "weight_kg": 12000,
-  "engine": null,
+  "engine": "WEG",
   "power_kw": 160,
   "power_text": "160 kW (electric motor)",
-  "rpm_text": null,
+  "rpm_text": "38 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
   "discharge_height_mm": 3200,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 5,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/compaktor-300-e-pu/",
-  "notes": "Peso de la unidad de trituración incl. cinta 12000 kg (unidad de accionamiento 3500 kg aparte). 160 kW eléctrico, PS no publicado. Tolva 2,25 m3, 38 rpm, descarga 3200 mm. Rendimiento medio no garantizado (5-25 t/h según material). Tamaño máximo no publicado. Fuente oficial arjes.de verificada."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Peso 12000 kg = unidad de trituración incl. cinta; accionamiento 3500 kg aparte. Modelo de motor no publicado. Rendimiento medio por material sin garantía (comercial 5-15, madera 5-15, caucho 6-12, residuos verdes 12-25, aluminio 10-15, construcción 80-100 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_model",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -44,17 +57,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 21000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 884 VE (EU/US); TAD 853 VE (ROW)",
   "power_kw": 250,
   "power_text": "250 kW / 340 HP (EU/US); 235 kW / 320 HP (ROW)",
-  "rpm_text": null,
+  "rpm_text": "42 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 3.4,
   "discharge_height_mm": 3300,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 7,
+   "max": 150
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/ekomaxx-800/",
-  "notes": "Two-shaft mobile shredder, intermediate class, standard crawler tracks (rubber optional). Hopper published as 3.4 m3, or 4.5 m3 with tilt hopper; 3.4 recorded. Throughput per material only (average, not guaranteed), left null: construction 120-150, commercial 12-25, tyres 7-15, logs/roots 15-35, waste wood 20-50, paper/cardboard 15-30 t/h. Max input size not stated. Valores de ficha original; no reverificados en esta sesión."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Eje 2000 mm, cassette 3500 kg. Tolva 3,4 m3 estándar; 4,5 m3 con tolva basculante opcional. Rendimiento medio por material sin garantía (construcción 120-150, caucho 7-15, comercial 12-25, troncos/raíces 15-35, madera verde 20-50, papel 15-30 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -63,17 +82,24 @@
   "drive": "Eléctrico",
   "mount": "Estacionaria",
   "weight_kg": 16000,
-  "engine": null,
+  "engine": "WEG",
   "power_kw": 250,
   "power_text": "250 kW (electric)",
-  "rpm_text": null,
+  "rpm_text": "42 rpm",
   "shaft_diameter_mm": 680,
-  "hopper_m3": 4,
+  "hopper_m3": 4.0,
   "discharge_height_mm": 4250,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 7,
+   "max": 80
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/ekomaxx-800-e-pu/",
-  "notes": "Peso de la unidad de trituración incl. cinta 16000 kg (accionamiento 4500 kg aparte). 250 kW eléctrico, PS no publicado (~340 PS calculado, no oficial). 42 rpm, tolva 4 m3, descarga 4250 mm, eje 680 mm. Rendimiento medio no garantizado. Tamaño máximo no publicado. Fuente oficial verificada."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Peso 16000 kg = unidad de trituración incl. cinta; accionamiento 4500 kg aparte. Tolva basculante hidráulica de serie. Modelo de motor no publicado. Rendimiento medio por material sin garantía (comercial 12-25, caucho 7-15, residuos verdes 35-80, troncos 15-35, madera 20-50, papel 15-30 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_model",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -82,17 +108,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 35000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 1385 VE (EU/US); TAD 1650 VE-B (ROW)",
   "power_kw": 405,
   "power_text": "405 kW / 550 HP",
-  "rpm_text": null,
+  "rpm_text": "45 rpm",
   "shaft_diameter_mm": 860,
-  "hopper_m3": 5,
+  "hopper_m3": 5.0,
   "discharge_height_mm": 3500,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 13,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/titan-900/",
-  "notes": "Heavy-duty class two-shaft mobile shredder, standard crawler track system. Throughput per material only (average, not guaranteed), left null: commercial 25-50, tyres 13-25, CFRP/GFRP 15-30, waste wood 50-100, railway sleepers A4 25-50, aluminium 15-30 t/h. Max input size not stated. Valores de ficha original; no reverificados en esta sesión."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026 y ficha de producto. Eje 2500 mm, cassette 7650 kg. Rendimiento medio por material sin garantía (comercial 25-50, caucho 13-25, CFRP/GFRP 15-30, madera 50-100, traviesas 25-50, aluminio 15-30 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -101,17 +133,24 @@
   "drive": "Eléctrico",
   "mount": "Estacionaria",
   "weight_kg": 19000,
-  "engine": null,
+  "engine": "WEG",
   "power_kw": 500,
-  "power_text": "2 x 250 kW (500 kW total, eléctrico)",
-  "rpm_text": null,
+  "power_text": "2 x 250 kW (electric)",
+  "rpm_text": "15 - 45 rpm (eléctrico)",
   "shaft_diameter_mm": 860,
-  "hopper_m3": 5,
-  "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "hopper_m3": 5.0,
+  "discharge_height_mm": 4670,
+  "throughput_t_h": {
+   "min": 13,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/titan-900-e-pu-d-pu/",
-  "notes": "Peso de la unidad de trituración incl. cinta 19000 kg (cassette 7650 kg; accionamiento 7000 kg aparte). 500 kW = 2 x 250 kW sumados. Descarga con varias alturas (2450/3450/4670 mm): dejada vacía. Rendimiento medio no garantizado. Tamaño máximo no publicado. Fuente oficial verificada."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Potencia = suma de 2 motores de 250 kW (500 kW). Peso 19000 kg = unidad de trituración incl. cinta; accionamiento 7000 kg aparte. Descarga seleccionable 2450/3450/4670 mm: se registra 4670 (máximo). Modelo de motor no publicado. Rendimiento medio sin garantía, mismos valores que TITAN 900 diésel. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_model",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -120,17 +159,23 @@
   "drive": "Diésel",
   "mount": "Estacionaria",
   "weight_kg": 19000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 1385 VE",
   "power_kw": 405,
-  "power_text": "405 kW (diesel)",
-  "rpm_text": null,
+  "power_text": "405 kW / 550 HP (diesel)",
+  "rpm_text": "45 rpm (diésel)",
   "shaft_diameter_mm": 860,
-  "hopper_m3": 5,
-  "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "hopper_m3": 5.0,
+  "discharge_height_mm": 4670,
+  "throughput_t_h": {
+   "min": 13,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/titan-900-e-pu-d-pu/",
-  "notes": "Peso de la unidad de trituración incl. cinta 19000 kg (accionamiento 7000 kg aparte; peso de la ficha compartida e-pu/d-pu). Volvo Penta 405 kW (550 PS). 45 rpm. Tolva 5 m3. Descarga con varias alturas: dejada vacía. Fuente oficial verificada."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Peso 19000 kg = unidad de trituración incl. cinta; accionamiento 7000 kg aparte. Descarga seleccionable 2450/3450/4670 mm: se registra 4670 (máximo). Rendimiento medio sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -138,18 +183,24 @@
   "category": "Cadenas",
   "drive": "Diésel",
   "mount": "Orugas",
-  "weight_kg": 35000,
-  "engine": null,
+  "weight_kg": 38500,
+  "engine": "Volvo Penta TAD 1385 VE (EU/US); TAD 1650 VE-B (ROW)",
   "power_kw": 405,
   "power_text": "405 kW / 550 HP",
-  "rpm_text": null,
+  "rpm_text": "45 rpm",
   "shaft_diameter_mm": 860,
-  "hopper_m3": 5,
+  "hopper_m3": 5.0,
   "discharge_height_mm": 3500,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 12,
+   "max": 50
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/titan-950/",
-  "notes": "Heavy-duty class two-shaft mobile shredder, standard crawler track system. Throughput per material only (average, not guaranteed), left null: commercial 25-50, aluminium 15-30, white goods 20-40, tyres 13-25, car bodies 12-25, engine blocks 15-30 t/h. Max input size not stated. Source page says the e-pu/d-pu variant exists but gives no figures for it there. Valores de ficha original; no reverificados en esta sesión."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026 y folleto alemán (38.500 kg). CONFLICTO: la ficha de producto web indica 35.000 kg; se usa el catálogo de jul-2026. Eje 2500 mm, cassette 7650 kg. Rendimiento medio sin garantía (comercial 25-50, aluminio 15-30, electrodomésticos 20-40, caucho 13-25, carrocerías 12-25, bloques motor 15-30 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -158,17 +209,24 @@
   "drive": "Eléctrico",
   "mount": "Estacionaria",
   "weight_kg": 23000,
-  "engine": null,
+  "engine": "WEG",
   "power_kw": 500,
-  "power_text": "2 x 250 kW (electric); page header states 500 kW electric",
-  "rpm_text": null,
+  "power_text": "2 x 250 kW (electric)",
+  "rpm_text": "15 - 45 rpm (eléctrico)",
   "shaft_diameter_mm": 860,
-  "hopper_m3": 5,
-  "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "hopper_m3": 5.0,
+  "discharge_height_mm": 4670,
+  "throughput_t_h": {
+   "min": 12,
+   "max": 40
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/titan-950-e-pu-d-pu/",
-  "notes": "Peso de la unidad de trituración incl. cinta 23000 kg (cassette 7650 kg; accionamiento 7000 kg aparte). 2 x 250 kW (500 kW). 15-45 rpm. Tolva 5 m3. Descarga con varias alturas (2450/3450/4670 mm): dejada vacía. Tamaño máximo no publicado. Fuente oficial verificada."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Potencia = suma de 2 motores de 250 kW (500 kW). Peso 23000 kg = unidad de trituración incl. cinta; accionamiento 7000 kg aparte. Descarga seleccionable 2450/3450/4670 mm: se registra 4670 (máximo). Modelo de motor no publicado. Rendimiento medio sin garantía (carrocerías 12-25, electrodomésticos 20-40, bloques motor 15-30, aluminio 15-30 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_model",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -177,17 +235,23 @@
   "drive": "Diésel",
   "mount": "Estacionaria",
   "weight_kg": 23000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 1385 VE",
   "power_kw": 405,
-  "power_text": "405 kW (diesel)",
-  "rpm_text": null,
+  "power_text": "405 kW / 550 HP (diesel)",
+  "rpm_text": "45 rpm (diésel)",
   "shaft_diameter_mm": 860,
-  "hopper_m3": 5,
-  "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "hopper_m3": 5.0,
+  "discharge_height_mm": 4670,
+  "throughput_t_h": {
+   "min": 12,
+   "max": 40
+  },
   "max_input_size_mm": null,
-  "source": "https://www.arjes.de/en/products/titan-950-e-pu-d-pu/",
-  "notes": "Peso de la unidad de trituración incl. cinta 23000 kg (accionamiento 7000 kg aparte). Volvo Penta 405 kW (550 PS). 45 rpm. Tolva 5 m3. Descarga con varias alturas: dejada vacía. Fuente oficial verificada."
+  "source": "https://www.arjes.de/wp-content/uploads/2026/07/arjes-products-brochure-en-web.pdf",
+  "notes": "Catálogo Arjes EN jul-2026. Peso 23000 kg = unidad de trituración incl. cinta; accionamiento 7000 kg aparte. Descarga seleccionable 2450/3450/4670 mm: se registra 4670 (máximo). Rendimiento medio sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -196,17 +260,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 14000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 581 VE (EU); TAD 551 VE (ROW)",
   "power_kw": 129,
-  "power_text": "129 kW / 175 PS (EU, TAD 581 VE; RoW igual potencia, TAD 551 VE)",
-  "rpm_text": null,
+  "power_text": "129 kW / 175 PS (EU Stufe V)",
+  "rpm_text": "11 - 35 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
   "discharge_height_mm": 3450,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-250-evo-i/",
-  "notes": "129 kW = 175 PS (175 x 0,7355 = 128,7 kW, redondeado). Peso total 14000 kg (oruga y hook-lift). Descarga 3450 mm en tabla; el texto indica 4500 mm con extensión (conflicto, se usa 3450). Rendimiento medio no garantizado. Tamaño máximo no publicado. Una tabla de la misma ficha (175 kW/238 HP, 13400 kg) pertenece a otro modelo, no aplicada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-250-evo_flyer_en-qr_alter-preis.pdf",
+  "notes": "Flyer Impaktor 250 EVO (EN) y ficha de producto. 129 kW = 175 PS publicado. Peso 14000 kg (oruga); transporte hook-lift. Eje 1500 mm, cassette 2000 kg. Descarga 3450 mm (ficha; texto sin extensión). Rendimiento medio sin garantía (construcción 80-100, hormigón 60-80, biomasa 20, basura/plástico 10-15, madera 10 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -215,17 +285,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 13400,
-  "engine": null,
+  "engine": "Volvo Penta TAD 581 VE",
   "power_kw": 129,
-  "power_text": "129 kW / 175 PS (TAD 581 VE, ficha de producto)",
-  "rpm_text": null,
+  "power_text": "129 kW / 175 PS (EU Stufe V)",
+  "rpm_text": "11 - 35 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
   "discharge_height_mm": 3200,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-250-evo-ii/",
-  "notes": "Potencia 129 kW = 175 PS (conversión 0,7355 kW/PS). Peso 13400 kg. Descarga 3200 mm estándar, 4500 mm con extensión. Tabla comparativa de 175 kW/238 HP es de otro modelo, no aplicada. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-250-evoII_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 250 EVO II (EN) y ficha de producto. Peso 13400 kg; transporte hook-lift. Eje 1500 mm, cassette 1800 kg. Descarga 3200 mm estándar (4500 mm con extensión según ficha alemana). Rendimiento medio sin garantía (construcción 80-100, hormigón 60-80, biomasa 20, basura/plástico 10-15, madera 10-20 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -237,14 +313,22 @@
   "engine": null,
   "power_kw": 160,
   "power_text": "160 kW (electric)",
-  "rpm_text": null,
+  "rpm_text": "11 - 35 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
-  "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "discharge_height_mm": 3200,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-250-e-evo-ii/",
-  "notes": "Peso 15000 kg, potencia 160 kW eléctrico, PS no publicado, 11-35 rpm, tolva 2,25 m3. Descarga no especificada para este modelo. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-250-e_evoII_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 250 E-EVO II (EN) y ficha de producto. Peso ca. 15000 kg (valor aproximado publicado); unidad de trituración cassette 1800 kg. Descarga ca. 3200 mm. Motor: solo 'Elektro', marca y modelo no publicados. Rendimiento medio sin garantía (construcción 80-100, hormigón 60-80, biomasa 20, basura/plástico 10-15, madera 10 t/h). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -253,17 +337,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 14000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 583 VE (EU); TAD 552 VE (ROW)",
   "power_kw": 175,
-  "power_text": "175 kW / 238 PS (EU, TAD 583 VE); RoW 160 kW / 218 PS (TAD 552 VE)",
-  "rpm_text": null,
+  "power_text": "175 kW / 238 PS (EU Stufe V); 160 kW / 218 PS (ROW)",
+  "rpm_text": "11 - 35 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
   "discharge_height_mm": 3450,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 12,
+   "max": 120
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-350-evo-i/",
-  "notes": "Se usa el valor EU (175 kW = 238 PS) porque el registro es configuración EU; RoW 160 kW (218 PS) solo en texto. Peso 14000 kg. Descarga 3450 mm en tabla (texto indica 3200 mm estándar y 4500 mm con extensión, conflicto). Rendimiento medio no garantizado. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-350evo_flyer_en_qr_alterpreis.pdf",
+  "notes": "Flyer Impaktor 350 EVO (EN) y ficha de producto. Se usa potencia EU (175 kW = 238 PS). Peso 14000 kg; transporte hook-lift. Descarga 3450 mm. Rendimiento según flyer (construcción 96-120, hormigón 72-96, biomasa 24, basura 12-17, madera 12-25 t/h) sin garantía; la ficha web da valores distintos (construcción 80-100). Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -272,17 +362,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 13400,
-  "engine": null,
+  "engine": "Volvo Penta TAD 583 VE",
   "power_kw": 175,
-  "power_text": "175 kW / 238 PS (EU); 160 kW / 218 PS (ROW)",
-  "rpm_text": null,
+  "power_text": "175 kW / 238 PS (EU Stufe V)",
+  "rpm_text": "11 - 35 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
   "discharge_height_mm": 3200,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 12,
+   "max": 120
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-350-evo-ii/",
-  "notes": "Peso 13400 kg (tabla EU; el texto dice ~14 t). Potencia EU 175 kW (238 PS); RoW 160 kW (218 PS) solo en texto. Descarga 3200 mm estándar, 4500 mm con extensión. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-350-evoII_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 350 EVO II (EN) y ficha de producto. Peso 13400 kg; transporte hook-lift. Eje 1500 mm, cassette 1800 kg. Descarga 3200 mm estándar. Rendimiento según flyer (construcción 96-120, hormigón 72-96, biomasa 24, basura 12-17, madera 12-25 t/h) sin garantía; la ficha web da valores distintos. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -294,14 +390,22 @@
   "engine": null,
   "power_kw": 250,
   "power_text": "250 kW (electric)",
-  "rpm_text": null,
+  "rpm_text": "11 - 35 rpm",
   "shaft_diameter_mm": 680,
   "hopper_m3": 2.25,
-  "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "discharge_height_mm": 3200,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 100
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-350-e-evo-ii/",
-  "notes": "Peso 15000 kg (equipo estacionario), potencia eléctrica 250 kW, PS no publicado, 11-35 rpm, tolva 2,25 m3. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-350-e_evoII_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 350 E-EVO II (EN) y ficha de producto. Peso ca. 15000 kg (valor aproximado publicado). Descarga ca. 3200 mm. Motor: solo 'Elektro', marca y modelo no publicados. Rendimiento según flyer (construcción 80-100, hormigón 60-80, biomasa 10-30, basura 10-15, madera 10-25 t/h) sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -310,17 +414,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 24000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 1385 VE",
   "power_kw": 405,
-  "power_text": "405 kW / 550 PS (EU, VOLVO TAD 1385 VE; tabla)",
-  "rpm_text": null,
+  "power_text": "405 kW / 550 PS (EU Stufe V)",
+  "rpm_text": "24 - 64 rpm",
   "shaft_diameter_mm": 680,
-  "hopper_m3": 8,
+  "hopper_m3": 8.0,
   "discharge_height_mm": 4000,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 9,
+   "max": 90
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-850/",
-  "notes": "Tabla oficial: 24000 kg, 405 kW (550 PS). El texto introductorio dice 340 kW y CAT C9, conflicto: se usa la tabla. Descarga 4000 mm estándar, 4500 mm opcional. Tolva 8 m3, 24-64 rpm, eje 680 mm. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-850_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 850 (EN) y ficha de producto (ambos 24000 kg, 405 kW). La ficha web cita 340 kW en el texto introductorio; se usa la tabla (405 kW). Eje 2200 mm, cassette 3500 kg. Descarga 4000 mm (4500 mm opcional). Rendimiento según flyer (grüngut 45-90, madera recuperada 26-52, troncos 19-39, papel 19-39, comercial 15-32, caucho 9-19 t/h) sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -329,17 +439,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 36000,
-  "engine": null,
+  "engine": "Volvo Penta TAD 1385 VE",
   "power_kw": 405,
-  "power_text": "405 kW / 550 PS",
-  "rpm_text": null,
+  "power_text": "405 kW / 550 PS (EU Stufe V)",
+  "rpm_text": "18 - 52 rpm",
   "shaft_diameter_mm": 840,
-  "hopper_m3": 10,
+  "hopper_m3": 10.0,
   "discharge_height_mm": 4500,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 10,
+   "max": 200
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-1000/",
-  "notes": "Ficha oficial reverificada: 36000 kg, 405 kW / 550 PS (TAD 1385 VE), tolva 10 m3, descarga 4500 mm, 18-52 rpm. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-1000_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 1000 (EN) y ficha de producto. Peso 36000 kg, eje 2500 mm, cassette 6800 kg. Descarga 4500 mm. Rendimiento según flyer (construcción 180-200, hormigón/asfalto 140-160, comercial 25-50, electrodomésticos 20-40, aluminio 15-20, bloques motor 15-30, caucho 13-25, carrocerías 10-20 t/h) sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -348,17 +464,23 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 38000,
-  "engine": null,
+  "engine": "Volvo Penta TWD 1683 VE",
   "power_kw": 585,
   "power_text": "585 kW / 795 PS",
-  "rpm_text": null,
+  "rpm_text": "18 - 52 rpm",
   "shaft_diameter_mm": 840,
   "hopper_m3": 12.5,
   "discharge_height_mm": 4500,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 12,
+   "max": 65
+  },
   "max_input_size_mm": null,
   "source": "https://arjes-impaktor.de/produkte/impaktor-1100/",
-  "notes": "Ficha oficial reverificada: 38000 kg, 585 kW / 795 PS (TWD 1683 VE), tolva 12,5 m3, descarga 4500 mm, 18-52 rpm. Fuente oficial verificada."
+  "notes": "Ficha de producto Impaktor 1100 (no hay flyer en el sitio). Peso 38000 kg, eje 2500 mm, cassette 6800 kg, descarga 4500 mm, tolva 12,5 m3. Rendimiento según ficha (comercial 32-65, aluminio 20-39, electrodomésticos 26-52, caucho 17-33, carrocerías 12-25, bloques motor 20-39 t/h) sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -367,17 +489,24 @@
   "drive": "Diésel",
   "mount": "Orugas",
   "weight_kg": 37000,
-  "engine": null,
+  "engine": "Volvo Penta TWD 1683 VE",
   "power_kw": 585,
-  "power_text": "585 kW / 795 PS",
-  "rpm_text": null,
+  "power_text": "585 kW / 795 PS (EU Stufe V)",
+  "rpm_text": "15 - 45 rpm",
   "shaft_diameter_mm": 840,
-  "hopper_m3": 15,
+  "hopper_m3": 15.0,
   "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 200
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-1250-d/",
-  "notes": "Ficha oficial reverificada: 37000 kg (transporte 33000 kg), 585 kW / 795 PS (TWD 1683 VE), tolva 15 m3, 15-45 rpm, descarga variable (dejada vacía). Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-1250D_flyer_en_qr.pdf",
+  "notes": "Flyer Impaktor 1250D (EN) y ficha de producto. Peso 37000 kg (transporte 33000 kg). Eje 2500 mm, cassette 7000 kg. Altura de descarga variable, sin cifra publicada. Rendimiento según flyer (construcción 180-200, hormigón 140-160, biomasa 75-120, basura/plástico 30-50, chatarra mixta 15-25 t/h) sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "discharge_height_mm",
+   "max_input_size_mm"
+  ]
  },
  {
   "brand": "Arjes",
@@ -386,16 +515,24 @@
   "drive": "Eléctrico",
   "mount": "Orugas",
   "weight_kg": 46000,
-  "engine": null,
+  "engine": "Motor asíncrono 2 polos, 2 x 250 kW, 1500 rpm",
   "power_kw": 500,
   "power_text": "500 kW (2 x 250 kW)",
-  "rpm_text": null,
+  "rpm_text": "15 - 45 rpm",
   "shaft_diameter_mm": 840,
-  "hopper_m3": 15,
+  "hopper_m3": 15.0,
   "discharge_height_mm": null,
-  "throughput_t_h": null,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 200
+  },
   "max_input_size_mm": null,
-  "source": "https://arjes-impaktor.de/produkte/impaktor-1250-e/",
-  "notes": "Ficha oficial reverificada: 46000 kg, 2 x 250 kW (500 kW) más motor de maniobra de 15 kW, tolva 15 m3, 15-45 rpm, descarga variable. Fuente oficial verificada."
+  "source": "https://arjes-impaktor.de/wp-content/uploads/Flyer-1250E_flyer_en.pdf",
+  "notes": "CONFLICTO de peso: ficha de producto 46000 kg (se usa); flyer 1250E indica 37000 kg, idéntico al 1250D. Potencia = 2 x 250 kW (500 kW), publicada como 500 kW en flyer. Marca del motor no publicada. Eje 2500 mm, cassette 7000 kg. Altura de descarga variable, sin cifra. Rendimiento según flyer (idéntico al 1250D) sin garantía. Tamaño máximo no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "discharge_height_mm",
+   "max_input_size_mm"
+  ]
  }
 ]

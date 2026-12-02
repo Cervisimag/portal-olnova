@@ -1,0 +1,456 @@
+[
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 25 [Kette, diésel-hidráulico]",
+  "category": "Cadenas",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Sobre orugas",
+  "weight_kg": 18500,
+  "engine": null,
+  "power_kw": 186,
+  "power_text": "186 kW / 252 PS",
+  "rpm_text": "5-28 rpm",
+  "shaft_diameter_mm": 605,
+  "hopper_m3": null,
+  "discharge_height_mm": 3990,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 25
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_FORUS_F_25.pdf",
+  "notes": "Ficha PDF 06/2025 (leida completa). Ejes 1.500 x 605 mm. Caudal por material en la ficha: Altholz 25, Grünschnitt 22, Hausmüll 20, Gewerbeabfall 15 t/h (min 15 / max 25). La web oficial indica 'hasta 40 t/h': no coincide, se usa la ficha. Tolva hidraulica (altura regulable), volumen no publicado. Motor sin marca ni modelo publicados. Dimensiones de trabajo 10.570 x 2.450 mm, descarga 3.990 mm.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 25 [Hakenlift, diésel-hidráulico]",
+  "category": "Multilift",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Chasis hook-lift",
+  "weight_kg": 15000,
+  "engine": null,
+  "power_kw": 186,
+  "power_text": "186 kW / 252 PS",
+  "rpm_text": "5-28 rpm",
+  "shaft_diameter_mm": 605,
+  "hopper_m3": null,
+  "discharge_height_mm": 3662,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 25
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_FORUS_F_25.pdf",
+  "notes": "Ficha PDF 06/2025. Ejes 1.500 x 605 mm. Caudal por material (ficha): 15-25 t/h; web: 'hasta 40 t/h'. Dimensiones de trabajo 10.570 x 2.350 mm, carga 2.521 mm, descarga 3.662 mm. Motor sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 25 [Hakenlift, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Chasis hook-lift",
+  "weight_kg": 15000,
+  "engine": null,
+  "power_kw": 132,
+  "power_text": "132 kW",
+  "rpm_text": "5-28 rpm",
+  "shaft_diameter_mm": 605,
+  "hopper_m3": null,
+  "discharge_height_mm": 3662,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 25
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_FORUS_F_25.pdf",
+  "notes": "Ficha PDF 06/2025. Ejes 1.500 x 605 mm. Potencia solo en kW (sin PS publicados). Caudal por material 15-25 t/h (web: 'hasta 40 t/h'). Dimensiones de trabajo 10.570 x 2.350 mm, descarga 3.662 mm. Motor electrico sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 25 / FS 25 [Estacionaria, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Estacionaria",
+  "weight_kg": 15000,
+  "engine": null,
+  "power_kw": 132,
+  "power_text": "132 kW",
+  "rpm_text": "5-28 rpm",
+  "shaft_diameter_mm": 605,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": 15,
+   "max": 25
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_FORUS_F_25.pdf",
+  "notes": "Variante estacionaria de la ficha FORUS F 25 (nombre FS 25 en la web). Ejes 1.500 x 605 mm. Dimensiones de trabajo 6.225 x 2.920 mm, carga 2.935 mm; altura de descarga no publicada en la ficha. Caudal por material (ficha) 15-25 t/h; web 'hasta 40 t/h'. Motor sin marca ni modelo publicados. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "discharge_height_mm",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 38 [Kette, diésel-hidráulico]",
+  "category": "Cadenas",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Sobre orugas",
+  "weight_kg": 19500,
+  "engine": null,
+  "power_kw": 280,
+  "power_text": "280 kW / 380 PS",
+  "rpm_text": "5-35 rpm",
+  "shaft_diameter_mm": 670,
+  "hopper_m3": null,
+  "discharge_height_mm": 3250,
+  "throughput_t_h": {
+   "min": 35,
+   "max": 50
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/en/Product_Sheet_Eggersmann_FORUS_F_38.pdf",
+  "notes": "Ficha PDF 06/2025 (en ingles). Ejes 2.000 x 670 mm. Caudal por material (ficha): Altholz 50, Grünschnitt 40, Hausmüll 40, Gewerbeabfall 35 t/h; la web indica 'hasta 80 t/h' (no coincide, se usa la ficha). Dimensiones de trabajo 10.890 x 2.550 mm, carga 2.850 mm, descarga 3.250 mm. Peso 'Gewicht' de la ficha. Motor sin marca publicada. Tolva elevable, volumen no publicado (ampliacion disponible).",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 38 [Kette, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Sobre orugas",
+  "weight_kg": 19500,
+  "engine": null,
+  "power_kw": 200,
+  "power_text": "200 kW",
+  "rpm_text": "5-35 rpm",
+  "shaft_diameter_mm": 670,
+  "hopper_m3": null,
+  "discharge_height_mm": 3250,
+  "throughput_t_h": {
+   "min": 35,
+   "max": 50
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/en/Product_Sheet_Eggersmann_FORUS_F_38.pdf",
+  "notes": "Ficha PDF 06/2025. Ejes 2.000 x 670 mm. Caudal por material 35-50 t/h (web: 'hasta 80 t/h'). Dimensiones de trabajo 10.890 x 2.550 mm, descarga 3.250 mm. Motor electrico sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 38 [Hakenlift, diésel-hidráulico]",
+  "category": "Multilift",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Chasis hook-lift",
+  "weight_kg": 17000,
+  "engine": null,
+  "power_kw": 280,
+  "power_text": "280 kW / 380 PS",
+  "rpm_text": "5-35 rpm",
+  "shaft_diameter_mm": 670,
+  "hopper_m3": null,
+  "discharge_height_mm": 2840,
+  "throughput_t_h": {
+   "min": 35,
+   "max": 50
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/en/Product_Sheet_Eggersmann_FORUS_F_38.pdf",
+  "notes": "Ficha PDF 06/2025. Ejes 2.000 x 670 mm. Caudal por material 35-50 t/h (web: 'hasta 80 t/h'). Dimensiones de trabajo 11.040 x 2.380 mm, carga 2.440 mm, descarga 2.840 mm. Motor sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS F 38 [Hakenlift, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Chasis hook-lift",
+  "weight_kg": 17000,
+  "engine": null,
+  "power_kw": 200,
+  "power_text": "200 kW",
+  "rpm_text": "5-35 rpm",
+  "shaft_diameter_mm": 670,
+  "hopper_m3": null,
+  "discharge_height_mm": 2840,
+  "throughput_t_h": {
+   "min": 35,
+   "max": 50
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/en/Product_Sheet_Eggersmann_FORUS_F_38.pdf",
+  "notes": "Ficha PDF 06/2025. Ejes 2.000 x 670 mm. Caudal por material 35-50 t/h (web: 'hasta 80 t/h'). Dimensiones de trabajo 11.040 x 2.380 mm, descarga 2.840 mm. Motor electrico sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON Z 50 [Kette, diésel-hidráulico]",
+  "category": "Cadenas",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Sobre orugas",
+  "weight_kg": 27000,
+  "engine": null,
+  "power_kw": 373,
+  "power_text": "373 kW / 500 PS",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": 1050,
+  "hopper_m3": null,
+  "discharge_height_mm": 5000,
+  "throughput_t_h": {
+   "min": 50,
+   "max": 100
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_TEUTON_Z_50.pdf",
+  "notes": "Ficha PDF 09/2025. Rotor de eje unico 3.000 x 1.050 mm. Caudal por material: Gewerbeabfall 50, Altholz 60, Grünschnitt 80, Hausmüll 100 t/h (min 50 / max 100); la web indica 'hasta 95 t/h'. Peso de funcionamiento (Gewicht) 27.000 kg. Descarga 5.000 mm (cinta trasera hasta 5 m). Motor sin marca ni modelo publicados. Tolva: 5 m de ancho, volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON Z 50 [Kette, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Sobre orugas",
+  "weight_kg": 27000,
+  "engine": null,
+  "power_kw": 320,
+  "power_text": "2 x 160 kW",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": 1050,
+  "hopper_m3": null,
+  "discharge_height_mm": 5000,
+  "throughput_t_h": {
+   "min": 50,
+   "max": 100
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_TEUTON_Z_50.pdf",
+  "notes": "Ficha PDF 09/2025. Potencia = suma de 2 motores electricos (2 x 160 kW). Rotor 3.000 x 1.050 mm. Caudal por material 50-100 t/h (web 'hasta 95 t/h'). Descarga 5.000 mm. Motor electrico sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON Z 50 [Anhänger, diésel-hidráulico]",
+  "category": "Sin clasificar",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Remolque",
+  "weight_kg": 25000,
+  "engine": null,
+  "power_kw": 373,
+  "power_text": "373 kW / 500 PS",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": 1050,
+  "hopper_m3": null,
+  "discharge_height_mm": 5000,
+  "throughput_t_h": {
+   "min": 50,
+   "max": 100
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_TEUTON_Z_50.pdf",
+  "notes": "Ficha PDF 09/2025. Version remolque (Anhänger) con accionamiento diesel-hidraulico. Rotor 3.000 x 1.050 mm. Peso 25.000 kg. Dimensiones de trabajo 15.864 x 2.540 mm, descarga 5.000 mm. Caudal por material 50-100 t/h. Motor sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON ZS 50 [Estacionaria, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Estacionaria",
+  "weight_kg": 21000,
+  "engine": null,
+  "power_kw": 320,
+  "power_text": "2 x 160 kW",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": 1050,
+  "hopper_m3": null,
+  "discharge_height_mm": 1040,
+  "throughput_t_h": {
+   "min": 50,
+   "max": 100
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_TEUTON_Z_50.pdf",
+  "notes": "Datos de la ficha Z 50 (variante Stationär) y de la pagina oficial ZS 50 (coinciden en potencia 2 x 160 kW y peso 21.000 kg; la web da caudal 'hasta 95 t/h', la ficha 50-100 t/h). Potencia = suma de 2 motores. Rotor 3.000 x 1.050 mm. Descarga 1.040 mm (fija, variante estacionaria). Dimensiones de trabajo 8.390 x 2.540 mm. Motor sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON Z 60 [Kette, diésel-hidráulico]",
+  "category": "Cadenas",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Sobre orugas",
+  "weight_kg": 34000,
+  "engine": null,
+  "power_kw": 447,
+  "power_text": "447 kW / 600 PS",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": 1050,
+  "hopper_m3": null,
+  "discharge_height_mm": 5000,
+  "throughput_t_h": {
+   "min": 60,
+   "max": 115
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_TEUTON_Z_60.pdf",
+  "notes": "Ficha PDF 09/2025. Rotor 3.000 x 1.050 mm. Caudal por material: Gewerbeabfall 60, Altholz 65, Grünschnitt 90, Hausmüll 115 t/h (min 60 / max 115); la web indica 'hasta 120 t/h'. Peso 34.000 kg ('Gewicht'). Dimensiones de trabajo 14.950 x 2.550 mm, carga 3.200 mm, descarga 5.000 mm. Motor sin marca ni modelo publicados. Tolva 4,5 m de ancho, volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON Z 60 [Sattelauflieger, diésel-hidráulico]",
+  "category": "Sin clasificar",
+  "drive": "Diésel (hidráulico)",
+  "mount": "Semirremolque",
+  "weight_kg": 32000,
+  "engine": null,
+  "power_kw": 447,
+  "power_text": "447 kW / 600 PS",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": 1050,
+  "hopper_m3": null,
+  "discharge_height_mm": 5600,
+  "throughput_t_h": {
+   "min": 60,
+   "max": 115
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/fileadmin/media/downloads/Produktdatenblatt/Mobilmaschinen/de/Produktblatt_Eggersmann_TEUTON_Z_60.pdf",
+  "notes": "Ficha PDF 09/2025. Version semirremolque. Rotor 3.000 x 1.050 mm. Caudal por material 60-115 t/h (web 'hasta 120 t/h'). Peso 32.000 kg. Dimensiones de trabajo 15.900 x 2.550 mm, carga 3.400 mm, descarga 5.600 mm. Motor sin marca publicada. Tolva volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "hopper_m3",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "TEUTON ZS 55 [Estacionaria, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Estacionaria",
+  "weight_kg": 30400,
+  "engine": null,
+  "power_kw": 320,
+  "power_text": "2 x 160 kW",
+  "rpm_text": "20-40 rpm",
+  "shaft_diameter_mm": null,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 120
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.eggersmann-recyclingtechnology.com/recyclingmaschinen/stationaer-zerkleinern/eggersmann-teuton-zs-55/",
+  "notes": "Fuente: pagina oficial ZS 55 (sin ficha PDF accesible). Potencia = suma de 2 motores (2 x 160 kW). Peso 30.400 kg para 'Stationär (ZS 55)'. Caudal 'bis zu 120 t/h' (valor unico, sin desglose). Advertencia: la misma pagina mezcla datos del TEUTON Z 60; su variante estacionaria Z 60 en la ficha PDF tiene 22.650 kg y 4.875 x 2.600 mm, el mismo largo de trabajo que esta. Descarga no publicada para la version estacionaria. Ejes/rotor de la ZS 55 no publicados. Motor sin marca publicada. Tolva: 4,5 m de ancho, volumen no publicado.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "shaft_diameter_mm",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Eggersmann",
+  "model": "FORUS SES 25 [Estacionaria, electro-hidráulico]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico (hidráulico)",
+  "mount": "Estacionaria (bastidor 500 o 1.300 mm)",
+  "weight_kg": 12000,
+  "engine": null,
+  "power_kw": null,
+  "power_text": null,
+  "rpm_text": null,
+  "shaft_diameter_mm": 570,
+  "hopper_m3": 4,
+  "discharge_height_mm": null,
+  "throughput_t_h": null,
+  "max_input_size_mm": null,
+  "source": "https://machines4u.com.au/view/advert/SKALA-FORUS-SES250-Stationary-Pre-Shredder/741178",
+  "notes": "FUENTE SECUNDARIA: distribuidor machines4u.com.au (listado 741178). El catalogo oficial no ha sido accesible (DirectIndustry y AgriExpo devuelven 403); el listado indica que la ficha PDF esta restringida a usuarios registrados. Peso aprox. 12.000 kg; rotores 2 x 1.500 mm, Ø 570 mm, 40-80 dientes; tolva basculante con llenado 4 m3. Potencia, velocidad, caudal y tamano maximo no figuran en el listado: NO verificado en fuente oficial; reclasificar cuando se consiga la ficha.",
+  "no_publicado": [
+   "engine_make",
+   "engine_model",
+   "power_text",
+   "power_kw",
+   "shaft_rpm_text",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "throughput_t_h_max",
+   "max_input_size_mm"
+  ]
+ }
+]

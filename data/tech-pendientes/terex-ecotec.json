@@ -1,0 +1,77 @@
+[
+ {
+  "brand": "Terex Ecotec",
+  "model": "TSS 390 Plus [orugas, eje simple]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 36500,
+  "engine": "Scania DC13",
+  "power_kw": 368,
+  "power_text": "Scania DC13 368 kW (493 HP) Stage V (EU); Scania DC13 368 kW (493 HP) Tier 4 Final (USA); Scania DC13 368 kW (493 HP) Stage II (ROW)",
+  "rpm_text": "0 - 32 RPM (eje simple de alto par)",
+  "shaft_diameter_mm": 990,
+  "hopper_m3": null,
+  "discharge_height_mm": 4500,
+  "throughput_t_h": null,
+  "max_input_size_mm": null,
+  "source": "https://www.terex.com/docs/librariesprovider6/default-document-library/tss-390-plus_brochure_en_2026_web.pdf",
+  "notes": "Brochure TSS 390 Plus (2026). Peso 36.500 kg (depende de opciones); motor Scania DC13 368 kW Stage V. La brochure escribe DC130 para Tier 4 Final; se transcribe como DC13 al ser el mismo motor de 368 kW en la misma tabla. Eje simple de 3000 mm, diámetro de eje (punta del diente) 990 mm, torque máx. 220.000 Nm, hidrostático con reversa. Altura de descarga 4500 mm (cinta de producto a 35 grados); altura de alimentación 3500 mm con laterales de tolva. Tolva: la brochure habla de 'mejor capacidad y geometría' pero no publica volumen en m3. Paso libre bajo cámara 820 mm. Combustible 750 l. Capacidad y tamaño máximo de entrada no publicados.",
+  "no_publicado": [
+   "hopper_m3",
+   "throughput_t_h_min",
+   "throughput_t_h_max",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Terex Ecotec",
+  "model": "TSS 390 [orugas, eje simple]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Orugas",
+  "weight_kg": 32000,
+  "engine": "Scania DC13",
+  "power_kw": 368,
+  "power_text": "Scania DC13 368 kW (493 HP) Stage V (EU); Scania DC13 368 kW (493 HP) Tier 4 Final (USA); Scania DC13 368 kW (493 HP) Stage II (ROW)",
+  "rpm_text": "0 - 32 RPM (eje simple de alto par)",
+  "shaft_diameter_mm": 990,
+  "hopper_m3": null,
+  "discharge_height_mm": 4650,
+  "throughput_t_h": null,
+  "max_input_size_mm": null,
+  "source": "https://www.terex.com/docs/librariesprovider6/default-document-library/tss-390_brochure_en_2026_web.pdf",
+  "notes": "Brochure TSS 390 (junio 2026). Peso máximo 32.000 kg (depende de opciones). Motor Scania DC13 368 kW Stage V. Eje simple de 3000 mm, diámetro de eje (punta del diente) 990 mm, torque 220+ kNm. Altura de descarga 4650 mm (cinta de producto a 35 grados); altura de alimentación 3000 mm. Combustible 750 l. Volumen de tolva, capacidad y tamaño máximo de entrada no publicados.",
+  "no_publicado": [
+   "hopper_m3",
+   "throughput_t_h_min",
+   "throughput_t_h_max",
+   "max_input_size_mm"
+  ]
+ },
+ {
+  "brand": "Terex Ecotec",
+  "model": "TSS 390 [sobre ruedas, tridem con quinta rueda]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Sobre ruedas (tridem, quinta rueda)",
+  "weight_kg": 32000,
+  "engine": "Scania DC13",
+  "power_kw": 368,
+  "power_text": "Scania DC13 368 kW (493 HP) Stage V (EU); Scania DC13 368 kW (493 HP) Tier 4 Final (USA); Scania DC13 368 kW (493 HP) Stage II (ROW)",
+  "rpm_text": "0 - 32 RPM (eje simple de alto par)",
+  "shaft_diameter_mm": 990,
+  "hopper_m3": null,
+  "discharge_height_mm": 4650,
+  "throughput_t_h": null,
+  "max_input_size_mm": null,
+  "source": "https://www.terex.com/docs/librariesprovider6/default-document-library/tss-390_brochure_en_2026_web.pdf",
+  "notes": "Versión sobre ruedas indicada en la brochure TSS 390 (junio 2026): 'tri axle wheeled unit' con quinta rueda, homologación europea de vehículo completo. Altura sobre ruedas 3850 mm; velocidad máx. 80 km/h. La brochure no publica peso separado para esta versión: se reproduce el peso máximo común 32.000 kg (depende de opciones). Dimensiones de trabajo y descarga de la tabla común (4650 mm). Clasificada Sin clasificar por ser semirremolque. Volumen de tolva no publicado.",
+  "no_publicado": [
+   "hopper_m3",
+   "throughput_t_h_min",
+   "throughput_t_h_max",
+   "max_input_size_mm"
+  ]
+ }
+]
