@@ -1,0 +1,2164 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Trituradora Doble Eje 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: visor 3D a pantalla completa; ficha técnica arriba a la izquierda, ayuda arriba a la derecha, mandos abajo */
+:root{
+  --bg:#14171a;
+  --panel:rgba(19,22,25,.80);
+  --panel-solid:#1b1f23;
+  --fg:#ecebe5;
+  --muted:#9aa1a7;
+  --line:rgba(236,235,229,.11);
+  --accent:#f3cd1c;
+  --accent-ink:#1b1800;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;touch-action:none;outline:none}
+.labels{position:absolute;inset:0;pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+.hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(16px,env(safe-area-inset-left,0px));
+  width:min(300px,calc(100vw - 32px));padding:14px 16px 12px;z-index:5}
+.back{display:inline-block;margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.08em;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent)}
+.eyebrow{margin:0;font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{margin:7px 0 6px;font:700 30px/.95 var(--f-display);letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.sub{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.5}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
+  font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  padding:9px 0 8px;border-top:1px solid var(--line)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:13px;color:var(--fg)}
+details[open] summary::after{content:"–"}
+dl.specs{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:2px 0 0;font-size:12.5px}
+dl.specs dt{color:var(--muted)}
+dl.specs dd{margin:0;font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+.help{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,env(safe-area-inset-right,0px));
+  padding:12px 14px;font-size:12px;color:var(--muted);z-index:5;max-width:260px}
+.help h2{margin:0 0 8px;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+.help ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.help li{display:flex;justify-content:space-between;gap:14px}
+.help li span:last-child{color:var(--fg)}
+kbd{font:500 10.5px/1.4 var(--f-mono);color:var(--fg);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:4px;padding:0 5px;background:rgba(255,255,255,.04)}
+
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;
+  width:max-content;max-width:calc(100vw - 32px);padding:9px 10px;z-index:6;box-sizing:border-box}
+.group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.group-label{font:500 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 4px 0 2px}
+.sep{width:1px;height:24px;background:var(--line)}
+.btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--fg);
+  font:500 12.5px/1 var(--f-body);padding:8px 10px;border-radius:7px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(255,255,255,.07)}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.slider{gap:8px}
+.slider label{font:500 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.slider input{accent-color:var(--accent);width:120px}
+.slider output{font:500 12px/1 var(--f-mono);font-variant-numeric:tabular-nums;min-width:118px;color:var(--fg)}
+
+.prod{font:500 12px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);margin-left:6px;white-space:nowrap}
+.tip{position:fixed;left:0;top:0;z-index:8;pointer-events:none;background:var(--panel-solid);border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:6px;padding:7px 10px;max-width:260px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.tip strong{display:block;font:600 13px/1.2 var(--f-body)}
+.tip span{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;color:var(--muted)}
+
+.dim-label{font:500 11px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--accent);
+  background:rgba(12,14,16,.86);border:1px solid rgba(243,205,28,.4);padding:4px 6px;border-radius:4px;white-space:nowrap}
+.loading{position:fixed;inset:0;display:grid;place-items:center;font:500 12px/1 var(--f-mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);z-index:9;background:var(--bg)}
+
+@media (max-width:760px){
+  .help{display:none}
+  .hud{width:auto;right:max(16px,env(safe-area-inset-right,0px));padding:10px 12px 8px}
+  h1{font-size:22px;margin:5px 0 2px}
+  .sub{display:none}
+  .dock{gap:6px 8px;padding:7px}
+  .group-label,.sep{display:none}
+  .btn{padding:7px 8px;font-size:12px}
+  .slider input{width:96px}
+  .slider output{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<div id="stage" aria-label="Modelo 3D interactivo de la trituradora"></div>
+<div id="loading" class="loading">Montando la máquina…</div>
+
+<section class="hud panel">
+  <a class="back" href="../" target="_top">← Portal Olnova</a>
+  <p class="eyebrow">Modelo 75DK · 3D escala 1:1</p>
+  <h1>Trituradora de doble eje</h1>
+  <p class="sub">Unidad móvil sobre orugas: tolva con caja basculante, rotores contrarrotantes, separador magnético y cinta de descarga plegable. Elige un material y pulsa «Triturar» para verla trabajar con física real.</p>
+  <details id="specs" open>
+    <summary>Dimensiones del plano</summary>
+    <dl class="specs">
+      <dt>Longitud de trabajo</dt><dd>11 808 mm</dd>
+      <dt>Longitud de transporte</dt><dd>7 953 mm</dd>
+      <dt>Altura máx. (basculante 66°)</dt><dd>5 614 mm</dd>
+      <dt>Altura de carga tolva</dt><dd>2 924 mm</dd>
+      <dt>Altura de transporte</dt><dd>2 929 mm</dd>
+      <dt>Anchura total</dt><dd>2 500 mm</dd>
+      <dt>Tolva (largo × ancho)</dt><dd>4 951 × 2 228</dd>
+      <dt>Cámara de corte</dt><dd>1 768 mm</dd>
+      <dt>Longitud de ejes</dt><dd>2 000 mm</dd>
+      <dt>Tipo de ejes</dt><dd id="specShaft">Universal</dd>
+      <dt>Barra quebrantadora</dt><dd id="specBar">Simple · 0–400</dd>
+      <dt>Banda de descarga</dt><dd>1 400 mm</dd>
+      <dt>Altura de descarga</dt><dd>3 125 – 4 870</dd>
+      <dt>Orugas (largo × zapata)</dt><dd>3 996 × 400</dd>
+      <dt>Distancia entre ejes</dt><dd>3 380 mm</dd>
+    </dl>
+  </details>
+</section>
+
+<aside class="help panel" aria-label="Controles">
+  <h2>Controles</h2>
+  <ul>
+    <li><span>Girar</span><span>Arrastrar · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span></li>
+    <li><span>Zoom</span><span>Rueda · <kbd>+</kbd><kbd>−</kbd></span></li>
+    <li><span>Desplazar</span><span>Botón dcho. · <kbd>⇧</kbd>+flechas</span></li>
+    <li><span>Centrar pieza</span><span>Doble clic</span></li>
+    <li><span>Vistas</span><span><kbd>1</kbd>–<kbd>7</kbd></span></li>
+    <li><span>Giro automático</span><span><kbd>R</kbd></span></li>
+    <li><span>Bascular tolva</span><span><kbd>B</kbd></span></li>
+    <li><span>Imán on/off</span><span><kbd>M</kbd></span></li>
+  </ul>
+</aside>
+
+<nav class="dock panel" aria-label="Mandos del visor">
+  <div class="group" role="group" aria-label="Vista">
+    <span class="group-label">Vista</span>
+    <button class="btn" data-view="iso" aria-pressed="true">3/4</button>
+    <button class="btn" data-view="side" aria-pressed="false">Lateral</button>
+    <button class="btn" data-view="front" aria-pressed="false">Frontal</button>
+    <button class="btn" data-view="rear" aria-pressed="false">Trasera</button>
+    <button class="btn" data-view="top" aria-pressed="false">Planta</button>
+    <button class="btn" data-view="rotor" aria-pressed="false">Rotores</button>
+    <button class="btn" data-view="pile" aria-pressed="false">Acopio</button>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Material">
+    <span class="group-label">Material</span>
+    <button class="btn" data-stream="wood" aria-pressed="true">Madera</button>
+    <button class="btn" data-stream="alu" aria-pressed="false">Aluminio</button>
+    <button class="btn" data-stream="tire" aria-pressed="false">Neumáticos</button>
+    <button class="btn" data-stream="green" aria-pressed="false">Troncos y poda</button>
+    <button class="btn" data-stream="msw" aria-pressed="false">RSU</button>
+    <button class="btn" data-stream="bulky" aria-pressed="false">Voluminosos</button>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Trituración">
+    <span class="group-label">Trituración</span>
+    <button class="btn" id="tShred" aria-pressed="false" disabled>Triturar</button>
+    <button class="btn" id="bDrop" disabled>Echar carga</button>
+    <button class="btn" id="bClear">Vaciar acopio</button>
+    <output id="prod" class="prod">Cargando física…</output>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Ejes">
+    <span class="group-label">Ejes</span>
+    <button class="btn" data-shaft="universal" aria-pressed="true">Universal</button>
+    <button class="btn" data-shaft="alligator" aria-pressed="false">Alligator</button>
+    <button class="btn" data-shaft="helical" aria-pressed="false">Alta densidad</button>
+    <output id="shaftOut" class="prod">Chatarra · madera · plástico · RSU</output>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Barra quebrantadora">
+    <span class="group-label">Barra</span>
+    <button class="btn" data-bar="simple" aria-pressed="true">Simple 0–400</button>
+    <button class="btn" data-bar="comb" aria-pressed="false">Peines 0–150</button>
+    <button class="btn" data-bar="grate" aria-pressed="false">Parrilla 0–80</button>
+    <output id="barOut" class="prod">Producción 100 %</output>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Modo">
+    <span class="group-label">Modo</span>
+    <button class="btn" id="mWork" aria-pressed="true">Trabajo</button>
+    <button class="btn" id="mTrans" aria-pressed="false">Transporte</button>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Accionar">
+    <span class="group-label">Accionar</span>
+    <button class="btn" id="tRot" aria-pressed="true">Rotores</button>
+    <button class="btn" id="tBelt" aria-pressed="true">Cinta</button>
+    <button class="btn" id="tMag" aria-pressed="true">Imán</button>
+    <button class="btn" id="tBin" aria-pressed="true">Basculante</button>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group" role="group" aria-label="Mostrar">
+    <span class="group-label">Mostrar</span>
+    <button class="btn" id="tXray" aria-pressed="false">Rayos X</button>
+    <button class="btn" id="tDims" aria-pressed="false">Cotas</button>
+    <button class="btn" id="tAuto" aria-pressed="false">Giro auto</button>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="group slider">
+    <label for="ang">Cinta</label>
+    <input id="ang" type="range" min="19" max="35" step="1" value="33">
+    <output id="angOut" for="ang">33° · 4 662 mm</output>
+  </div>
+</nav>
+
+<div id="tip" class="tip" hidden><strong></strong><span></span></div>
+
+<script>
+window.addEventListener('error', function (e) {
+  var l = document.getElementById('loading');
+  if (l && !l.hidden) l.textContent = 'No se pudo cargar el modelo: ' + (e.message || 'error de script');
+});
+</script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const $ = s => document.querySelector(s);
+const stage = $('#stage');
+const DEG = Math.PI / 180;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = t => t * t * (3 - 2 * t);
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* ---------- renderer / escena ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (e) {
+  $('#loading').textContent = 'Este navegador no puede mostrar WebGL';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.92;
+stage.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(window.innerWidth, window.innerHeight);
+labelRenderer.domElement.className = 'labels';
+stage.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14171a);
+scene.fog = new THREE.Fog(0x14171a, 38, 85);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 300);
+camera.position.set(26, 14, 24);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(5.9, 1.9, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 2.5;
+controls.maxDistance = 50;
+controls.maxPolarAngle = 1.53;
+controls.screenSpacePanning = true;
+controls.autoRotateSpeed = 0.9;
+
+scene.add(new THREE.HemisphereLight(0xe4ecf2, 0x2b2722, 0.55));
+const sun = new THREE.DirectionalLight(0xfff3df, 2.7);
+sun.position.set(14, 19, 11);
+sun.target.position.set(5.9, 0, 0);
+scene.add(sun, sun.target);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 2, far: 60 });
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.025;
+const rim = new THREE.DirectionalLight(0xc4d6ff, 0.9);
+rim.position.set(-10, 7, -12);
+scene.add(rim);
+
+/* ---------- texturas procedurales ---------- */
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+function canvasTex(w, h, draw, { repeat = false, srgb = true } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = maxAniso;
+  return t;
+}
+const grimeTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#dcdcdc'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1100; i++) {
+    const v = 150 + Math.random() * 105 | 0;
+    g.fillStyle = `rgba(${v},${v},${v},${0.2 + Math.random() * 0.35})`;
+    g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 0.8 + Math.random() * 6, 0, 7); g.fill();
+  }
+  g.lineWidth = 0.7;
+  for (let i = 0; i < 90; i++) {
+    g.strokeStyle = `rgba(255,255,255,${0.2 + Math.random() * 0.3})`;
+    const x = Math.random() * w, y = Math.random() * h;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.random() * 50 - 25, y + Math.random() * 8 - 4); g.stroke();
+  }
+}, { repeat: true, srgb: false });
+grimeTex.repeat.set(2, 2);
+
+const beltTex = canvasTex(128, 256, (g, w, h) => {
+  g.fillStyle = '#19191b'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#2f3134'; g.lineWidth = 11; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(28, 26); g.lineTo(92, h / 2); g.lineTo(28, h - 26); g.stroke();
+  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * 0.05})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+}, { repeat: true });
+
+const gratingTex = canvasTex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h); g.fillStyle = '#34383c';
+  const n = 8, bar = 7;
+  for (let i = 0; i <= n; i++) { g.fillRect(i * w / n - bar / 2, 0, bar, h); g.fillRect(0, i * h / n - bar / 2, w, bar); }
+}, { repeat: true });
+gratingTex.repeat.set(6, 3.5);
+
+const hazardTex = canvasTex(512, 64, (g, w, h) => {
+  g.fillStyle = '#f0c814'; g.fillRect(0, 0, w, h); g.fillStyle = '#141518';
+  for (let x = -h; x < w + h; x += 48) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 24, h); g.lineTo(x + 24 + h, 0); g.lineTo(x + h, 0); g.closePath(); g.fill(); }
+});
+const ventTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#26292c'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#0b0c0d'; g.lineWidth = 8;
+  for (let x = -w; x < w * 2; x += 17) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + w * 0.6, 0); g.stroke(); }
+});
+const warnTex = canvasTex(128, 128, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  g.beginPath(); g.moveTo(64, 8); g.lineTo(122, 116); g.lineTo(6, 116); g.closePath();
+  g.fillStyle = '#141518'; g.fill();
+  g.beginPath(); g.moveTo(64, 26); g.lineTo(108, 106); g.lineTo(20, 106); g.closePath();
+  g.fillStyle = '#f6d23a'; g.fill();
+  g.fillStyle = '#141518'; g.fillRect(59, 48, 10, 34); g.fillRect(59, 88, 10, 10);
+});
+const screenTex = canvasTex(256, 144, (g, w, h) => {
+  g.fillStyle = '#071722'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#58d2ff'; g.font = '600 30px monospace'; g.fillText('1 850', 16, 46);
+  g.font = '500 14px monospace'; g.fillStyle = '#8fb6c8'; g.fillText('rpm motor', 120, 44);
+  const bars = [0.72, 0.55, 0.88, 0.4];
+  bars.forEach((v, i) => { g.fillStyle = '#123245'; g.fillRect(16 + i * 58, 64, 44, 64); g.fillStyle = i === 2 ? '#f3cd1c' : '#3bd17a'; g.fillRect(16 + i * 58, 64 + 64 * (1 - v), 44, 64 * v); });
+});
+const floorTex = canvasTex(512, 512, (g, w, h) => {
+  const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+  gr.addColorStop(0, '#30343a'); gr.addColorStop(0.35, '#23272b'); gr.addColorStop(1, '#14171a');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+
+/* ---------- materiales ---------- */
+const std = o => new THREE.MeshStandardMaterial(o);
+const mat = {
+  yellow:     std({ color: 0xf7c200, roughness: .34, metalness: .06, roughnessMap: grimeTex, envMapIntensity: .75 }),
+  yellowDark: std({ color: 0xd9a600, roughness: .45, metalness: .1, envMapIntensity: .75 }),
+  steel:      std({ color: 0x858a8f, roughness: .42, metalness: .72, roughnessMap: grimeTex }),
+  steelDark:  std({ color: 0x464a4e, roughness: .55, metalness: .55, roughnessMap: grimeTex }),
+  hopper:     std({ color: 0x6b7075, roughness: .58, metalness: .55, roughnessMap: grimeTex }),
+  hopperIn:   std({ color: 0x575b60, roughness: .72, metalness: .45, roughnessMap: grimeTex, side: THREE.DoubleSide }),
+  frame:      std({ color: 0x2d3033, roughness: .6, metalness: .5 }),
+  frame2:     std({ color: 0x3a3e42, roughness: .55, metalness: .5 }),
+  black:      std({ color: 0x131416, roughness: .55, metalness: .3 }),
+  rubber:     std({ color: 0x111213, roughness: .95, metalness: 0, side: THREE.DoubleSide }),
+  chrome:     std({ color: 0xf0f2f4, roughness: .12, metalness: 1 }),
+  teeth:      std({ color: 0xa6aaae, roughness: .28, metalness: .92, roughnessMap: grimeTex }),
+  pad:        std({ color: 0x2b2d30, roughness: .6, metalness: .65, roughnessMap: grimeTex }),
+  belt:       std({ map: beltTex, roughness: .92, metalness: 0 }),
+  engine:     std({ color: 0x2c3034, roughness: .5, metalness: .5 }),
+  valve:      std({ color: 0x8f2a1e, roughness: .4, metalness: .35 }),
+  pump:       std({ color: 0x2f4f6e, roughness: .45, metalness: .5 }),
+  gear:       std({ color: 0x55595e, roughness: .45, metalness: .6 }),
+  tank:       std({ color: 0x3c4146, roughness: .5, metalness: .4 }),
+  filter:     std({ color: 0x5e6a74, roughness: .5, metalness: .3 }),
+  hose:       std({ color: 0x0f1011, roughness: .7, metalness: 0 }),
+  red:        std({ color: 0xc8161c, roughness: .35, metalness: .1 }),
+  green:      std({ color: 0x1f9e4a, roughness: .35, metalness: .1 }),
+  tail:       std({ color: 0x4a0808, emissive: 0xff2618, emissiveIntensity: .9 }),
+  lens:       std({ color: 0xffffff, emissive: 0xfff0cc, emissiveIntensity: 1.6, roughness: .1 }),
+  grating:    std({ map: gratingTex, alphaTest: .5, side: THREE.DoubleSide, roughness: .55, metalness: .6 }),
+  hazard:     std({ map: hazardTex, roughness: .5 }),
+  vent:       std({ map: ventTex, roughness: .7, metalness: .3 }),
+  warn:       std({ map: warnTex, roughness: .5, transparent: true, alphaTest: .1 }),
+  screen:     std({ map: screenTex, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: .85 }),
+  magnet:     std({ color: 0x2a2d31, roughness: .45, metalness: .6 }),
+  exhaust:    std({ color: 0x5f5751, roughness: .5, metalness: .75 }),
+  seam:       std({ color: 0x1b1b1b, roughness: .8 }),
+  ram:        std({ color: 0x2b2e32, roughness: .4, metalness: .6 }),
+};
+mat.yellowSide = mat.yellow.clone();
+mat.chamber = mat.hopperIn.clone();
+
+/* ---------- utilidades de modelado ---------- */
+const root = new THREE.Group(); scene.add(root);
+function grp(name, info, parent = root) { const g = new THREE.Group(); g.userData.part = { name, info }; parent.add(g); return g; }
+function mesh(geo, m, p, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); p.add(o); return o; }
+const B = (w, h, d, m, p, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m, p, x, y, z);
+const RB = (w, h, d, r, m, p, x, y, z) => mesh(new RoundedBoxGeometry(w, h, d, 2, r), m, p, x, y, z);
+function C(r, h, m, p, x, y, z, axis = 'y', seg = 24, r2) {
+  const g = new THREE.CylinderGeometry(r, r2 ?? r, h, seg);
+  if (axis === 'x') g.rotateZ(Math.PI / 2);
+  if (axis === 'z') g.rotateX(Math.PI / 2);
+  return mesh(g, m, p, x, y, z);
+}
+function EX(pts, depth, m, p, z = 0) {
+  const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false });
+  g.translate(0, 0, -depth / 2);
+  return mesh(g, m, p, 0, 0, z);
+}
+// placa entre dos puntos del plano XY (perfil lateral)
+function strip(x1, y1, x2, y2, th, wz, m, p, z = 0) {
+  const o = B(Math.hypot(x2 - x1, y2 - y1), th, wz, m, p, (x1 + x2) / 2, (y1 + y2) / 2, z);
+  o.rotation.z = Math.atan2(y2 - y1, x2 - x1); return o;
+}
+// placa entre dos puntos del plano ZY (sección transversal)
+function stripZY(z1, y1, z2, y2, th, lx, m, p, x = 0) {
+  const o = B(lx, th, Math.hypot(z2 - z1, y2 - y1), m, p, x, (y1 + y2) / 2, (z1 + z2) / 2);
+  o.rotation.x = -Math.atan2(y2 - y1, z2 - z1); return o;
+}
+function plane(w, h, m, p, x, y, z, ry = 0, rz = 0) {
+  const o = mesh(new THREE.PlaneGeometry(w, h), m, p, x, y, z); o.rotation.set(0, ry, rz); return o;
+}
+function hose(pts, r, p) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(v => new THREE.Vector3(...v)));
+  return mesh(new THREE.TubeGeometry(curve, 48, r, 8, false), mat.hose, p);
+}
+function bolts(p, cx, cy, z, rad, n, r = 0.014, axis = 'z') {
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    if (axis === 'z') C(r, 0.02, mat.steel, p, cx + Math.cos(a) * rad, cy + Math.sin(a) * rad, z, 'z', 6);
+    else C(r, 0.02, mat.steel, p, cx, cy + Math.sin(a) * rad, z + Math.cos(a) * rad, 'x', 6);
+  }
+}
+const SIDES = [1, -1];
+
+/* =========================================================
+   TREN DE RODAJE  (x = 0 en la trasera, +x hacia la cinta)
+   ========================================================= */
+const gTracks = grp('Tren de rodaje de orugas', 'Longitud 3 996 mm · zapatas de 400 mm · 3 380 mm entre ejes');
+const TR = { xr: 1.731, xf: 5.127, yc: 0.315, R: 0.265 };
+const padGeo = mergeGeometries([
+  new THREE.BoxGeometry(0.155, 0.03, 0.40),
+  new THREE.BoxGeometry(0.035, 0.035, 0.40).translate(0.02, -0.03, 0),
+  new THREE.BoxGeometry(0.05, 0.02, 0.24).translate(-0.03, 0.022, 0),
+]);
+function trackPose(s) {
+  const Ls = TR.xf - TR.xr, arc = Math.PI * TR.R, P = 2 * Ls + 2 * arc;
+  s = ((s % P) + P) % P;
+  if (s < Ls) return [TR.xr + s, TR.yc - TR.R, 0];
+  s -= Ls;
+  if (s < arc) { const a = -Math.PI / 2 + s / TR.R; return [TR.xf + TR.R * Math.cos(a), TR.yc + TR.R * Math.sin(a), a + Math.PI / 2]; }
+  s -= arc;
+  if (s < Ls) return [TR.xf - s, TR.yc + TR.R, Math.PI];
+  s -= Ls;
+  const a = Math.PI / 2 + s / TR.R; return [TR.xr + TR.R * Math.cos(a), TR.yc + TR.R * Math.sin(a), a + Math.PI / 2];
+}
+for (const s of SIDES) {
+  const g = new THREE.Group(); g.position.z = s * 1.05; gTracks.add(g);
+  const mid = (TR.xr + TR.xf) / 2;
+  RB(TR.xf - TR.xr - 0.1, 0.27, 0.26, 0.03, mat.frame, g, mid, TR.yc, 0);
+  RB(TR.xf - TR.xr - 0.7, 0.15, 0.03, 0.012, mat.frame2, g, mid, TR.yc + 0.01, s * 0.14);
+  for (let i = 0; i < 4; i++) RB(0.42, 0.08, 0.02, 0.01, mat.frame, g, TR.xr + 0.75 + i * 0.63, TR.yc + 0.01, s * 0.158);
+  // rodillos inferiores y superior
+  for (let i = 0; i < 6; i++) {
+    const x = TR.xr + 0.42 + i * (TR.xf - TR.xr - 0.84) / 5;
+    C(0.075, 0.25, mat.steel, g, x, 0.14, 0, 'z', 20);
+    C(0.045, 0.30, mat.frame2, g, x, 0.14, 0, 'z', 12);
+  }
+  C(0.06, 0.2, mat.steel, g, mid, 0.505, 0, 'z', 18);
+  // rueda motriz (trasera)
+  const spr = new THREE.Group(); spr.position.set(TR.xr, TR.yc, 0); g.add(spr);
+  C(0.2, 0.2, mat.frame, spr, 0, 0, 0, 'z', 36);
+  for (let i = 0; i < 13; i++) {
+    const a = i / 13 * Math.PI * 2;
+    const t = B(0.07, 0.07, 0.16, mat.steelDark, spr, Math.cos(a) * 0.225, Math.sin(a) * 0.225, 0); t.rotation.z = a;
+  }
+  C(0.12, 0.05, mat.steel, spr, 0, 0, s * 0.11, 'z', 24);
+  bolts(spr, 0, 0, s * 0.135, 0.085, 8, 0.012);
+  C(0.2, 0.22, mat.steelDark, spr, 0, 0, -s * 0.2, 'z', 30);
+  C(0.15, 0.12, mat.pump, spr, 0, 0, -s * 0.36, 'z', 24);
+  hose([[0, 0.08, -s * 0.42], [0.3, 0.25, -s * 0.5], [0.8, 0.32, -s * 0.62]], 0.018, spr);
+  // rueda guía (delantera) y tensor
+  C(0.24, 0.2, mat.frame, g, TR.xf, TR.yc, 0, 'z', 40);
+  C(0.25, 0.06, mat.steelDark, g, TR.xf, TR.yc, 0, 'z', 40);
+  C(0.08, 0.26, mat.chrome, g, TR.xf, TR.yc, 0, 'z', 18);
+  C(0.032, 0.5, mat.chrome, g, TR.xf - 0.38, TR.yc + 0.03, s * 0.07, 'x', 12);
+  // zapatas
+  const Ls = TR.xf - TR.xr, P = 2 * Ls + 2 * Math.PI * TR.R, n = Math.round(P / 0.168);
+  const inst = new THREE.InstancedMesh(padGeo, mat.pad, n);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < n; i++) {
+    const [x, y, ang] = trackPose(i * P / n);
+    p.set(x, y, 0); q.setFromEuler(e.set(0, 0, ang)); m4.compose(p, q, sc); inst.setMatrixAt(i, m4);
+  }
+  g.add(inst);
+}
+
+/* ---------- bastidor ---------- */
+const gChassis = grp('Bastidor', 'Chasis soldado de vigas sobre el tren de orugas');
+for (const s of SIDES) RB(4.35, 0.24, 0.16, 0.02, mat.frame, gChassis, 3.35, 0.58, s * 0.92);
+B(0.22, 0.16, 1.7, mat.frame, gChassis, 1.65, 0.56, 0);
+B(0.22, 0.16, 1.7, mat.frame, gChassis, 2.75, 0.56, 0);
+B(0.22, 0.12, 1.7, mat.frame, gChassis, 5.45, 0.42, 0);
+B(2.8, 0.03, 2.1, mat.frame, gChassis, 1.92, 0.70, 0);
+for (const s of SIDES) {
+  B(0.16, 0.14, 0.2, mat.frame, gChassis, 5.45, 0.58, s * 0.95);
+  // argollas de amarre
+  const ring = mesh(new THREE.TorusGeometry(0.05, 0.014, 8, 18), mat.steel, gChassis, 1.45, 0.5, s * 1.08); ring.rotation.y = Math.PI / 2;
+  const ring2 = ring.clone(); ring2.position.x = 5.25; gChassis.add(ring2);
+}
+
+/* =========================================================
+   CARROCERÍA
+   ========================================================= */
+const gBody = grp('Carrocería y capós', 'Paneles laterales abatibles de acceso al motor');
+const sidePts = [[0.52, 0.70], [5.42, 0.70], [5.42, 2.04], [5.25, 2.18], [0.52, 2.18]];
+const xrayMeshes = [];
+for (const s of SIDES) {
+  xrayMeshes.push(EX(sidePts, 0.05, mat.yellowSide, gBody, s * 1.085));
+  const z = s * 1.111, ry = s > 0 ? 0 : Math.PI;
+  // juntas de puertas
+  for (const x of [1.92, 3.55]) B(0.014, 1.38, 0.008, mat.seam, gBody, x, 1.43, z);
+  B(4.88, 0.012, 0.008, mat.seam, gBody, 2.97, 0.86, z);
+  // manetas y bisagras
+  for (const x of [1.79, 3.42]) { RB(0.05, 0.2, 0.035, 0.015, mat.chrome, gBody, x, 1.47, s * 1.125); B(0.09, 0.26, 0.006, mat.black, gBody, x, 1.47, s * 1.113); }
+  for (const x of [0.6, 2.0]) for (const y of [1.05, 1.85]) C(0.022, 0.13, mat.steel, gBody, x, y, s * 1.12, 'y', 10);
+  // rejilla de ventilación
+  plane(0.62, 0.5, mat.vent, gBody, 2.42, 1.17, s * 1.113, ry);
+  B(0.7, 0.04, 0.03, mat.yellowDark, gBody, 2.42, 1.44, s * 1.12);
+  B(0.7, 0.04, 0.03, mat.yellowDark, gBody, 2.42, 0.90, s * 1.12);
+  B(0.04, 0.58, 0.03, mat.yellowDark, gBody, 2.09, 1.17, s * 1.12);
+  B(0.04, 0.58, 0.03, mat.yellowDark, gBody, 2.75, 1.17, s * 1.12);
+  // placa rombo + asidero vertical
+  const dia = plane(0.12, 0.12, mat.black, gBody, 0.95, 1.45, s * 1.113, ry, Math.PI / 4);
+  C(0.016, 0.02, mat.steel, gBody, 0.95, 1.45, s * 1.116, 'z', 8);
+  C(0.018, 0.36, mat.chrome, gBody, 1.28, 1.0, s * 1.16, 'y', 12);
+  for (const y of [0.84, 1.16]) C(0.012, 0.06, mat.chrome, gBody, 1.28, y, s * 1.13, 'z', 8);
+  // trampilla de inspección
+  RB(0.38, 0.18, 0.02, 0.01, mat.yellowDark, gBody, 4.05, 1.17, s * 1.115);
+  for (const [dx, dy] of [[-.16, -.07], [.16, -.07], [-.16, .07], [.16, .07]]) C(0.012, 0.012, mat.steel, gBody, 4.05 + dx, 1.17 + dy, s * 1.127, 'z', 6);
+  // pictogramas de advertencia
+  plane(0.16, 0.16, mat.warn, gBody, 4.98, 1.8, s * 1.113, ry);
+  plane(0.13, 0.13, mat.warn, gBody, 0.82, 1.92, s * 1.113, ry);
+  // faldón inferior
+  B(4.9, 0.1, 0.05, mat.steelDark, gBody, 2.97, 0.69, s * 1.09);
+}
+// frontal
+B(0.05, 0.84, 2.22, mat.yellow, gBody, 5.42, 1.63, 0);
+for (const s of SIDES) B(0.05, 0.52, 0.27, mat.yellow, gBody, 5.42, 0.95, s * 0.97);
+B(0.06, 0.06, 1.66, mat.steelDark, gBody, 5.44, 1.21, 0);
+
+/* ---------- rotulación lateral: marca y modelo ---------- */
+const brandCanvas = document.createElement('canvas'); brandCanvas.width = 1024; brandCanvas.height = 440;
+const brandTex = new THREE.CanvasTexture(brandCanvas);
+brandTex.colorSpace = THREE.SRGBColorSpace; brandTex.anisotropy = maxAniso;
+// logotipo oficial facilitado por el cliente (amarillo); se pasa a negro conservando el antialiasing
+const logoImg = new Image();
+logoImg.onload = () => drawBrand();
+logoImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABD0AAADtCAYAAAC8hQ5EAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAGwGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDMgMTE2LmRkYzdiYzQsIDIwMjEvMDgvMTctMTM6MTg6MzcgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyMS4yIChXaW5kb3dzKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjEtMDktMjdUMDk6MzE6MzMrMDM6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIzLTAxLTA1VDEyOjI5OjQzKzAyOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIzLTAxLTA1VDEyOjI5OjQzKzAyOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjA2MDc5YjQzLWNlMjUtMjQ0Ny1iZGMxLWE1YzY3ZGI4MTNlMCIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOmQwNDhlZmM4LTU3MDYtOWI0Mi05OTFiLWJkMjM3YmU4YjYyMyIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjdhM2VmZDQyLTk2NzktYTQ0MS04MjliLTU0NjkxYzNmOTI0ZiI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6N2EzZWZkNDItOTY3OS1hNDQxLTgyOWItNTQ2OTFjM2Y5MjRmIiBzdEV2dDp3aGVuPSIyMDIxLTA5LTI3VDA5OjMxOjMzKzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMiAoV2luZG93cykiLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjI4MjA5NzBmLTE4MTctMzc0Ny05OTQyLTdmMmUyOTJkNDBmZSIgc3RFdnQ6d2hlbj0iMjAyMS0wOS0yN1QxMDoxMDo0MiswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjIgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDowNjA3OWI0My1jZTI1LTI0NDctYmRjMS1hNWM2N2RiODEzZTAiIHN0RXZ0OndoZW49IjIwMjMtMDEtMDVUMTI6Mjk6NDMrMDI6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMS4yIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz5/fq5gAAA6yElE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AAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABoidADAAAAAABo6QLVDQCAnKcem3XzlA9lPpL/sxf6L3p61fq+06ra5IWova9sX2Jnsd9PaBheHFRbytW57rq6j9W+O3fetac/mftZ+szEU4ePXvLiy4MfPND21Z8OqGxfpYnasRA1Tz026+aF807ca/X7149POvTDn8S/G8X9fmNHw+SW+aeWT685M8vqb/bsn/L4Hfcdek7FutNnJp7qen7K37jZtsXOuWE+3/bsqkvmn1vzRXlfA6CfCdlsVnUbgMBt7GiYfGP9b27P/7JW1bEodYFph5uOnhfrNeN0O5q0I1nw/6ncf7x+fNKhq299Y73D5Z3zrR98+GEnHbByOqJvd9dsiU86e1nejyzfV/rMxFOXNh9fYbdd3d++9u4bZv77p5y2yS7jfRe2Nydlth6rbbX/lcl7mz4zkDL7XZF1j+PkvZl0xC3fS+4/nO4bbvl13ImM39bFLkjK4XQ/8/NYsHqPHpyHii7H6u+dtt+L/X1jR8Pk9ruGvpH3I6v9PScl4rytIt6016mC/cfWexPx5pgu2L9Krfvc+l3uB2bLNz3f5r3GU3Y+x85119Utu+3Nh/J+VGy7uN7X/ObnuVgH+w5/6PvN97zyHdXtyDfSm9heFZNYsb8ZzUimunG4tdgyRERKLccPoxnJiIgUa5+ISOfauXVLFgx2qGijyFg7n3i2dn3bmgOm588wHjtf+/aML67e1J0u9jdUekBrZnd5RUTa7xKR87+obV+U+cROZ8rSwnknJNuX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';
+function drawBrand() {
+  const g = brandCanvas.getContext('2d');
+  g.clearRect(0, 0, 1024, 440);
+  g.fillStyle = '#15161a'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  if (logoImg.complete && logoImg.naturalWidth) {
+    const w = 940, h = Math.round(w * logoImg.naturalHeight / logoImg.naturalWidth);
+    const off = document.createElement('canvas'); off.width = w; off.height = h;
+    const o = off.getContext('2d'); o.drawImage(logoImg, 0, 0, w, h);
+    const d = o.getImageData(0, 0, w, h), px = d.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const a = px[i + 3] * Math.min(1, (1 - px[i + 2] / 255) * 1.15);   // amarillo → opaco, blanco → transparente
+      px[i] = 21; px[i + 1] = 22; px[i + 2] = 26; px[i + 3] = a;
+    }
+    o.putImageData(d, 0, 0);
+    g.drawImage(off, (1024 - w) / 2, 22);
+  }
+  g.font = '700 156px "Barlow Condensed", "Arial Narrow", Arial, sans-serif';
+  if ('letterSpacing' in g) g.letterSpacing = '4px';
+  g.fillText('75DK', 512, 418);
+  brandTex.needsUpdate = true;
+}
+drawBrand();
+document.fonts?.load('700 250px "Barlow Condensed"').then(drawBrand).catch(() => {});
+const brandMat = new THREE.MeshStandardMaterial({ map: brandTex, transparent: true, alphaTest: .05, roughness: .4, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2 });
+for (const s of SIDES) plane(1.26, 0.54, brandMat, gBody, 2.75, 1.86, s * 1.1135, s > 0 ? 0 : Math.PI);
+
+/* ---------- indicador lateral (lado +z) ---------- */
+C(0.055, 0.02, mat.black, gBody, 3.36, 1.55, 1.12, 'z', 24);
+C(0.045, 0.004, std({ color: 0xe9e9e9, roughness: .4 }), gBody, 3.36, 1.55, 1.131, 'z', 24);
+
+/* ---------- panel de control ---------- */
+const gPanel = grp('Panel de control', 'Pantalla de diagnóstico, selector de modo y paro de emergencia');
+gPanel.position.set(4.55, 1.72, 1.11);
+RB(0.46, 0.36, 0.1, 0.02, mat.black, gPanel, 0, 0, 0.05);
+B(0.52, 0.02, 0.17, mat.yellowDark, gPanel, 0, 0.19, 0.085);
+plane(0.22, 0.124, mat.screen, gPanel, -0.08, 0.05, 0.102);
+for (let i = 0; i < 4; i++) C(0.016, 0.02, i === 0 ? mat.green : mat.steel, gPanel, -0.17 + i * 0.06, -0.1, 0.105, 'z', 12);
+C(0.05, 0.02, mat.yellow, gPanel, 0.15, -0.07, 0.105, 'z', 24);
+C(0.036, 0.035, mat.red, gPanel, 0.15, -0.07, 0.13, 'z', 24);
+C(0.03, 0.03, mat.steel, gPanel, 0.15, 0.07, 0.11, 'z', 16);
+
+/* =========================================================
+   TRASERA: RADIADOR, REJILLA, PARAGOLPES
+   ========================================================= */
+const gRear = grp('Radiador y rejilla trasera', 'Refrigeración del motor con rejilla de lamas inclinada');
+for (const s of SIDES) EX([[0.30, 0.62], [0.60, 0.62], [0.60, 2.22], [0.06, 2.22]], 0.056, mat.steelDark, gRear, s * 1.08);
+B(0.6, 0.04, 2.2, mat.steelDark, gRear, 0.33, 2.22, 0);
+const grille = new THREE.Group(); grille.position.set(0.30, 0.64, 0); grille.rotation.z = Math.atan2(0.24, 1.58); gRear.add(grille);
+const GH = Math.hypot(0.24, 1.58);
+B(0.07, 0.09, 2.16, mat.steel, grille, 0, 0.045, 0);
+B(0.07, 0.09, 2.16, mat.steel, grille, 0, GH - 0.045, 0);
+for (const s of SIDES) B(0.07, GH, 0.09, mat.steel, grille, 0, GH / 2, s * 1.035);
+B(0.08, GH - 0.2, 1.98, mat.black, grille, 0.1, GH / 2, 0);
+for (let i = 0; i < 27; i++) {
+  const sl = B(0.09, GH - 0.18, 0.024, mat.steelDark, grille, 0, GH / 2, -0.95 + i * (1.9 / 26));
+  sl.rotation.y = 0.45;
+}
+B(0.05, 0.05, 2.0, mat.steel, grille, -0.02, GH * 0.5, 0);
+// ventilador
+const fan = new THREE.Group(); fan.position.set(0.78, 1.42, 0); gRear.add(fan);
+C(0.09, 0.12, mat.steelDark, fan, 0, 0, 0, 'x', 18);
+for (let i = 0; i < 7; i++) { const bl = B(0.02, 0.4, 0.13, mat.black, fan, 0, 0, 0); bl.geometry.translate(0, 0.25, 0); bl.rotation.x = i / 7 * Math.PI * 2; bl.rotation.y = 0.35; }
+const shroud = mesh(new THREE.TorusGeometry(0.5, 0.04, 10, 40), mat.black, gRear, 0.78, 1.42, 0); shroud.rotation.y = Math.PI / 2;
+// paragolpes, pilotos, banda de señalización
+RB(0.22, 0.16, 2.24, 0.02, mat.steelDark, gRear, 0.40, 0.56, 0);
+plane(1.5, 0.1, mat.hazard, gRear, 0.288, 0.56, 0, -Math.PI / 2);
+for (const s of SIDES) {
+  RB(0.04, 0.09, 0.2, 0.01, mat.tail, gRear, 0.285, 0.56, s * 0.92);
+  const ring = mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 18), mat.steel, gRear, 0.27, 0.44, s * 0.55);
+  ring.rotation.y = Math.PI / 2; ring.rotation.x = Math.PI / 2;
+}
+
+/* =========================================================
+   GRUPO MOTOR (visible con Rayos X)
+   ========================================================= */
+const gEngine = grp('Grupo motor diésel', 'Motor, bombas hidráulicas y reductoras de los rotores');
+RB(1.35, 0.62, 0.72, 0.04, mat.engine, gEngine, 1.65, 1.12, 0);
+RB(1.25, 0.16, 0.56, 0.04, mat.valve, gEngine, 1.65, 1.51, 0);
+B(1.1, 0.18, 0.5, mat.engine, gEngine, 1.65, 0.80, 0);
+for (let i = 0; i < 6; i++) C(0.03, 0.05, mat.steel, gEngine, 1.15 + i * 0.2, 1.61, 0.0, 'y', 10);
+B(1.05, 0.08, 0.07, mat.exhaust, gEngine, 1.65, 1.3, 0.4);
+C(0.13, 0.15, mat.exhaust, gEngine, 2.18, 1.48, 0.47, 'z', 20);
+C(0.11, 0.12, mat.steel, gEngine, 2.18, 1.48, 0.6, 'z', 20);
+C(0.15, 0.62, mat.filter, gEngine, 2.4, 1.78, -0.55, 'x', 24);
+C(0.09, 0.15, mat.steel, gEngine, 0.98, 1.32, 0.32, 'x', 16);
+C(0.16, 0.05, mat.steelDark, gEngine, 0.96, 1.12, 0, 'x', 24);
+C(0.36, 0.14, mat.engine, gEngine, 2.38, 1.12, 0, 'x', 32);
+C(0.13, 0.3, mat.pump, gEngine, 2.6, 1.12, 0, 'x', 20);
+C(0.11, 0.26, mat.pump, gEngine, 2.88, 1.12, 0, 'x', 20);
+for (const s of SIDES) {
+  C(0.26, 0.3, mat.gear, gEngine, 3.18, 1.45, s * 0.38, 'x', 32);
+  C(0.28, 0.04, mat.gear, gEngine, 3.06, 1.45, s * 0.38, 'x', 32);
+  C(0.13, 0.3, mat.pump, gEngine, 2.88, 1.45, s * 0.38, 'x', 20);
+  RB(1.5, 0.58, 0.3, 0.05, mat.tank, gEngine, 1.7, 1.03, s * 0.87);
+  C(0.05, 0.05, mat.steel, gEngine, 1.2, 1.34, s * 0.87, 'y', 14);
+  hose([[2.75, 1.2, s * 0.12], [2.95, 1.62, s * 0.2], [2.88, 1.62, s * 0.38]], 0.024, gEngine);
+  hose([[2.6, 1.05, s * 0.12], [2.7, 0.9, s * 0.5], [2.82, 1.32, s * 0.48]], 0.02, gEngine);
+}
+hose([[2.18, 1.48, 0.62], [2.4, 1.9, 0.7], [3.2, 2.05, 0.4]], 0.04, gEngine);
+RB(0.36, 0.24, 0.22, 0.02, mat.black, gEngine, 0.95, 0.88, -0.55);
+
+/* =========================================================
+   TOLVA
+   ========================================================= */
+const gHopper = grp('Tolva de alimentación', 'Longitud 4 951 mm · anchura 2 228 mm · altura de carga 2 924 mm');
+const HB = 2.18, HT = 2.924, HH = HT - HB;
+for (const s of SIDES) {
+  const wall = new THREE.Group(); wall.position.set(0, HB, s * 1.09); wall.rotation.x = s * 0.081; gHopper.add(wall);
+  xrayMeshes.push(EX([[0.50, 0], [5.40, 0], [5.40, HH], [0.14, HH]], 0.03, mat.hopper, wall, 0));
+  for (let x = 0.75; x < 5.3; x += 0.49) RB(0.07, HH - 0.06, 0.06, 0.012, mat.steelDark, wall, x, HH / 2 - 0.01, s * 0.04);
+  B(5.3, 0.07, 0.11, mat.steelDark, wall, 2.77, HH, s * 0.02);
+  B(4.9, 0.05, 0.05, mat.steelDark, wall, 2.95, 0.03, s * 0.035);
+  // argollas de elevación
+  const eye = mesh(new THREE.TorusGeometry(0.045, 0.014, 8, 16), mat.steel, wall, 0.9, HH + 0.06, s * 0.02);
+  const eye2 = eye.clone(); eye2.position.x = 4.9; wall.add(eye2);
+}
+xrayMeshes.push(strip(0.50, HB, 0.14, HT, 0.03, 2.22, mat.hopper, gHopper));
+strip(0.17, HT - 0.02, 0.11, HT + 0.02, 0.07, 2.3, mat.steelDark, gHopper);
+xrayMeshes.push(B(0.04, 0.88, 2.24, mat.hopper, gHopper, 5.40, 2.48, 0));
+B(0.1, 0.07, 2.32, mat.steelDark, gHopper, 5.40, HT, 0);
+strip(0.36, 2.47, 3.36, 2.01, 0.03, 2.16, mat.hopperIn, gHopper);
+for (const z of [-0.65, 0, 0.65]) strip(0.4, 2.49, 3.3, 2.04, 0.02, 0.07, mat.steel, gHopper, z);
+
+/* ---------- cámara de corte ---------- */
+const gChamber = grp('Cámara de corte', 'Anchura útil 1 768 mm con peines contracuchilla', gHopper);
+for (const s of SIDES) {
+  B(2.03, 1.10, 0.03, mat.chamber, gChamber, 4.365, 1.35, s * 0.90);
+  stripZY(s * 1.08, 2.25, s * 0.86, 1.86, 0.03, 2.03, mat.hopperIn, gChamber, 4.365);
+}
+B(0.04, 1.05, 1.8, mat.hopperIn, gChamber, 3.355, 1.475, 0);
+B(0.04, 1.2, 1.8, mat.hopperIn, gChamber, 5.38, 1.45, 0);
+
+/* ---------- rotores ---------- */
+const gRotor = grp('Rotores de trituración', 'Doble eje contrarrotante · 2 × 9 discos con dientes de gancho · ejes de 2 000 mm', gHopper);
+const toothShape = new THREE.Shape([
+  new THREE.Vector2(-0.075, 0.25), new THREE.Vector2(0.075, 0.25), new THREE.Vector2(0.065, 0.37),
+  new THREE.Vector2(-0.01, 0.48), new THREE.Vector2(-0.07, 0.45), new THREE.Vector2(-0.04, 0.37),
+]);
+const toothGeo = new THREE.ExtrudeGeometry(toothShape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 1 });
+toothGeo.translate(0, 0, -0.04); toothGeo.rotateY(Math.PI / 2);
+// punta de recargue duro (amarilla) que envuelve el gancho del diente universal
+const tipGeo = new THREE.ExtrudeGeometry(new THREE.Shape([
+  new THREE.Vector2(-0.078, 0.405), new THREE.Vector2(0.045, 0.405), new THREE.Vector2(0.032, 0.445),
+  new THREE.Vector2(-0.012, 0.487), new THREE.Vector2(-0.078, 0.458),
+]), { depth: 0.088, bevelEnabled: false });
+tipGeo.translate(0, 0, -0.044); tipGeo.rotateY(Math.PI / 2);
+// diente pequeño del eje alligator (muchos por disco)
+const gatorGeo = new THREE.ExtrudeGeometry(new THREE.Shape([
+  new THREE.Vector2(-0.045, 0.27), new THREE.Vector2(0.045, 0.27), new THREE.Vector2(0.04, 0.35),
+  new THREE.Vector2(0.0, 0.42), new THREE.Vector2(-0.045, 0.395), new THREE.Vector2(-0.03, 0.34),
+]), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 });
+gatorGeo.translate(0, 0, -0.035); gatorGeo.rotateY(Math.PI / 2);
+// bloque de corte del eje helicoidal (centrado a 0,36 m del eje)
+const helixGeo = new THREE.BoxGeometry(0.085, 0.13, 0.11).translate(0, 0.36, 0);
+mat.hardface = std({ color: 0xe9c419, roughness: .38, metalness: .55, roughnessMap: grimeTex });
+const SHAFT_TYPES = {
+  universal: { label: 'Universal', use: 'Chatarra · madera · plástico · RSU', info: '2 × 9 discos con 3 dientes de gancho y punta recargada' },
+  alligator: { label: 'Alligator', use: 'Solo madera', info: '2 × 9 discos con 6 dientes pequeños por disco' },
+  helical:   { label: 'Alta densidad', use: 'Residuos de alta densidad', info: 'Tambor helicoidal con 2 × 19 bloques de corte, para residuos de alta densidad' },
+};
+const WOODY = new Set(['pallet', 'chair', 'table', 'plank', 'log', 'cabinet', 'board', 'branch', 'pruning', 'wardrobe']);
+// residuos de alta densidad: neumáticos, aluminio (balas, perfiles, chapa) y troncos macizos
+const DENSE = new Set(['tireCar', 'tireTruck', 'canBale', 'aluProfile', 'aluWindow', 'aluSheet', 'log']);
+// efecto de los ejes: velocidad de mordida y tamaño relativo del trozo según el material
+function shaftEffect(K, kind) {
+  const t = shred.shaft, wood = WOODY.has(kind);
+  if (t === 'alligator') return wood ? { vf: 1.35, size: .8 } : { vf: .45, size: 1.3 };
+  if (t === 'helical') return DENSE.has(kind) ? { vf: 1.3, size: 1 } : { vf: .85, size: 1.2 };
+  return { vf: 1, size: 1 };
+}
+function buildShaftContent(g, dir, off, type) {
+  while (g.children.length) { const c = g.children.pop(); if (c.geometry && ![toothGeo, tipGeo, gatorGeo, helixGeo].includes(c.geometry)) c.geometry.dispose(); }
+  const mir = o => { if (dir < 0) o.scale.z = -1; return o; };
+  if (type === 'helical') {
+    C(0.27, 2.0, mat.steel, g, 4.37, 0, 0, 'x', 40);
+    for (let i = 0; i < 9; i++) C(0.3, 0.05, mat.steelDark, g, 3.48 + off + i * 0.21, 0, 0, 'x', 36);
+    for (let j = 0; j < 19; j++) for (const st of [0, Math.PI]) {
+      const b = mesh(helixGeo, mat.hardface, g, 3.45 + (off ? 0.0525 : 0) + j * 0.105, 0, 0);
+      b.rotation.x = j * 0.42 + st + (dir > 0 ? 0 : 0.3);
+    }
+  } else {
+    for (let i = 0; i < 9; i++) {
+      const x = 3.48 + off + i * 0.21;
+      C(type === 'alligator' ? 0.31 : 0.30, type === 'alligator' ? 0.06 : 0.07, mat.steel, g, x, 0, 0, 'x', 36);
+      C(0.22, 0.09, mat.steelDark, g, x, 0, 0, 'x', 28);
+      if (type === 'alligator') {
+        for (let k = 0; k < 6; k++) mir(mesh(gatorGeo, mat.hardface, g, x, 0, 0)).rotation.x = i * 0.35 + k * Math.PI / 3 + (dir > 0 ? 0 : 0.25);
+      } else {
+        for (let k = 0; k < 3; k++) {
+          const a = i * 0.48 + k * Math.PI * 2 / 3 + (dir > 0 ? 0 : 0.6);
+          mir(mesh(toothGeo, mat.teeth, g, x, 0, 0)).rotation.x = a;
+          mir(mesh(tipGeo, mat.hardface, g, x, 0, 0)).rotation.x = a;
+        }
+      }
+    }
+  }
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+}
+const shafts = [];
+// sentido de giro: la parte superior de ambos ejes se mueve hacia el centro (giro hacia el interior)
+[[0.38, -1, 0], [-0.38, 1, 0.1]].forEach(([zc, dir, off]) => {
+  const sh = new THREE.Group(); sh.position.set(0, 1.45, zc); gRotor.add(sh);
+  C(0.2, 2.0, mat.steelDark, sh, 4.37, 0, 0, 'x', 36);
+  const content = new THREE.Group(); sh.add(content);
+  buildShaftContent(content, dir, off, 'universal');
+  shafts.push({ sh, dir, off, content });
+  for (const x of [3.4, 5.34]) C(0.23, 0.06, mat.steelDark, gChamber, x, 1.45, zc, 'x', 30);
+  // peines contracuchilla entre discos
+  const s = Math.sign(zc);
+  for (let i = 0; i < 8; i++) B(0.06, 0.1, 0.285, mat.steel, gChamber, 3.48 + off + i * 0.21 + 0.105, 1.45, s * 0.742);
+});
+
+/* ---------- barra quebrantadora (entre los ejes y la cinta) ---------- */
+const BAR_TYPES = {
+  simple: { label: 'Barra simple',              size: '0–400 mm', prod: 1.00, chip: 3.0, thick: 1.8, bulk: 3.0, spray: .15 },
+  comb:   { label: 'Barra con peines',          size: '0–150 mm', prod: .65,  chip: 1.7, thick: 1.3, bulk: 2.8, spray: .25 },
+  grate:  { label: 'Barra con cesta (parrilla)', size: '0–80 mm',  prod: .40,  chip: 1.0, thick: 1.0, bulk: 2.5, spray: .40 },
+};
+const gBar = grp('Barra quebrantadora', '', gHopper);
+const barMat = std({ color: 0xa3a8ad, roughness: .42, metalness: .7, roughnessMap: grimeTex });
+// tubo cuadrado con bridas en los extremos (común a las tres versiones)
+RB(1.94, 0.12, 0.14, 0.012, barMat, gBar, 4.37, 1.0, 0);
+for (const x of [3.4, 5.34]) {
+  B(0.03, 0.3, 0.36, barMat, gBar, x, 1.03, 0);
+  for (const [y, z] of [[1.13, .12], [1.13, -.12], [.93, .12], [.93, -.12]]) C(0.016, 0.04, mat.steel, gBar, x, y, z, 'x', 8);
+}
+// peines: dedos entre los discos de cada eje
+const gComb = new THREE.Group(); gBar.add(gComb);
+const fingerGeo = new THREE.ExtrudeGeometry(new THREE.Shape([
+  new THREE.Vector2(0.05, 0), new THREE.Vector2(0.11, 0), new THREE.Vector2(0.27, 0.09),
+  new THREE.Vector2(0.31, 0.15), new THREE.Vector2(0.25, 0.16), new THREE.Vector2(0.07, 0.07),
+]), { depth: 0.04, bevelEnabled: false });
+fingerGeo.translate(0, 0, -0.02); fingerGeo.rotateY(-Math.PI / 2);
+for (const [s, x0] of [[1, 3.585], [-1, 3.685]]) {
+  B(1.92, 0.03, 0.12, mat.yellow, gComb, 4.37, 1.075, s * 0.12);
+  for (let i = 0; i < 8; i++) { const f = mesh(fingerGeo, mat.yellow, gComb, x0 + i * 0.21, 1.06, 0); f.scale.z = s; }
+}
+// cesta / parrilla: costillas en arco bajo cada eje y varillas longitudinales
+const gGrate = new THREE.Group(); gBar.add(gGrate);
+const ribShape = new THREE.Shape();
+const RA0 = -135 * DEG, RA1 = -25 * DEG;
+ribShape.absarc(0, 0, 0.56, RA0, RA1, false);
+ribShape.absarc(0, 0, 0.50, RA1, RA0, true);
+const ribGeo = new THREE.ExtrudeGeometry(ribShape, { depth: 0.035, bevelEnabled: false, curveSegments: 20 });
+ribGeo.translate(0, 0, -0.0175); ribGeo.rotateY(-Math.PI / 2);
+for (const [s, x0] of [[1, 3.585], [-1, 3.685]]) {
+  const xs = [3.4, 5.34]; for (let i = 0; i < 8; i++) xs.push(x0 + i * 0.21);
+  for (const x of xs) { const r = mesh(ribGeo, mat.yellow, gGrate, x, 1.45, s * 0.38); r.scale.z = s; }
+  for (let a = RA0 + 6 * DEG; a < RA1; a += 9 * DEG) C(0.015, 1.94, mat.yellowDark, gGrate, 4.37, 1.45 + 0.53 * Math.sin(a), s * (0.38 + 0.53 * Math.cos(a)), 'x', 8);
+}
+
+/* =========================================================
+   RAMPA ABATIBLE DE TOLVA
+   ========================================================= */
+// Caja lisa: fondo plano, laterales en bisel y testero trasero; abierta por el lado de la bisagra,
+// que queda sobre la tolva para que el material caiga dentro al bascular.
+const gFlap = grp('Tolva basculante', 'Caja lisa con laterales en bisel · bascula a 66° y descarga dentro de la tolva · altura máx. 5 614 mm');
+// Ancho total de la tolva (laterales ~10° hacia fuera) y largo hasta la trasera de la máquina
+const FX = 3.3, FY = 2.98, FL = 3.2, FW = 1.05, FT = 1.13, FHt = 0.45;
+gFlap.position.set(FX, FY, 0);
+const binMat = std({ color: 0x7b8085, roughness: .36, metalness: .68, roughnessMap: grimeTex, side: THREE.DoubleSide });
+B(FL, 0.03, FW * 2, binMat, gFlap, -FL / 2, 0.015, 0);
+const binBack = EX([[-FW, 0], [FW, 0], [FT, FHt], [-FT, FHt]], 0.03, binMat, gFlap);
+binBack.rotation.y = Math.PI / 2; binBack.position.x = -FL;
+B(0.07, 0.06, FT * 2 + 0.1, mat.yellow, gFlap, -FL, FHt + 0.02, 0);
+B(0.06, 0.06, FW * 2, mat.yellow, gFlap, -0.03, 0.03, 0);
+for (const s of SIDES) {
+  stripZY(s * FW, 0, s * FT, FHt, 0.025, FL, binMat, gFlap, -FL / 2);
+  B(FL, 0.06, 0.07, mat.yellow, gFlap, -FL / 2, FHt + 0.02, s * (FT + 0.01));
+  for (let x = -0.45; x > -FL + 0.2; x -= 0.6) stripZY(s * (FW + 0.035), 0.02, s * (FT + 0.035), FHt, 0.05, 0.07, mat.yellow, gFlap, x);
+  RB(FL, 0.12, 0.1, 0.02, mat.yellow, gFlap, -FL / 2, -0.06, s * 0.85);
+  C(0.07, 0.22, mat.steel, gFlap, 0, -0.02, s * 0.85, 'z', 18);
+  B(0.12, 0.08, 0.2, mat.yellow, gFlap, -1.35, 0.2, s * 1.17);
+  B(0.18, 0.1, 0.16, mat.steelDark, gHopper, FX + 0.03, 2.94, s * 0.85);
+}
+for (let x = -0.5; x > -FL; x -= 0.65) B(0.08, 0.08, FW * 2, mat.yellow, gFlap, x, -0.04, 0);
+C(0.035, 1.9, mat.steel, gFlap, 0, -0.02, 0, 'z', 14);
+
+/* =========================================================
+   CINTA DE DESCARGA
+   ========================================================= */
+function beltGeo(len) {
+  const g = new THREE.BoxGeometry(len, 0.014, 1.4);
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * len / 0.6);
+  return g;
+}
+function buildSection(len, opt = {}) {
+  const g = new THREE.Group();
+  for (const s of SIDES) {
+    RB(len, 0.34, 0.07, 0.015, mat.yellow, g, len / 2, -0.13, s * 0.80);
+    B(len, 0.025, 0.13, mat.yellow, g, len / 2, 0.03, s * 0.77);
+    for (let x = 0.25; x < len - 0.1; x += 0.45) C(0.022, 0.03, mat.steel, g, x, -0.075, s * 0.84, 'z', 6);
+  }
+  mesh(beltGeo(len), mat.belt, g, len / 2, -0.007, 0);
+  B(len, 0.01, 1.38, mat.rubber, g, len / 2, -0.34, 0);
+  for (let x = 0.25; x < len - 0.1; x += 0.45) {
+    for (const z of [-0.47, 0, 0.47]) C(0.05, 0.46, mat.steel, g, x, -0.065, z, 'z', 14);
+  }
+  for (let x = 0.4; x < len - 0.2; x += 1.2) C(0.045, 1.5, mat.steel, g, x, -0.4, 0, 'z', 14);
+  for (let x = 0.0; x < len - 0.6; x += 0.9) {
+    const d = strip(x + 0.05, -0.29, x + 0.85, -0.29, 0.03, 1.56, mat.steelDark, g); d.rotation.y = 0.5;
+  }
+  if (opt.skirts) for (const s of SIDES) {
+    B(opt.skirts, 0.2, 0.025, mat.steelDark, g, opt.skirts / 2, 0.13, s * 0.64);
+    B(opt.skirts, 0.06, 0.02, mat.rubber, g, opt.skirts / 2, 0.03, s * 0.62);
+  }
+  if (opt.tail) C(0.17, 1.46, mat.steelDark, g, 0, -0.17, 0, 'z', 28);
+  if (opt.head) {
+    C(0.17, 1.46, mat.steelDark, g, len, -0.17, 0, 'z', 32);
+    const wrapG = new THREE.CylinderGeometry(0.178, 0.178, 1.4, 28, 1, true, 0, Math.PI); wrapG.rotateX(Math.PI / 2);
+    mesh(wrapG, mat.rubber, g, len, -0.17, 0);
+    for (const s of SIDES) {
+      RB(0.2, 0.2, 0.09, 0.02, mat.steelDark, g, len, -0.17, s * 0.86);
+      const plate = new THREE.Shape([new THREE.Vector2(-0.5, 0.04), new THREE.Vector2(0.05, 0.04), new THREE.Vector2(0.2, -0.17), new THREE.Vector2(0.05, -0.38), new THREE.Vector2(-0.5, -0.3)]);
+      const pg = new THREE.ExtrudeGeometry(plate, { depth: 0.04, bevelEnabled: false }); pg.translate(0, 0, -0.02);
+      mesh(pg, mat.yellow, g, len, 0, s * 0.845);
+    }
+    C(0.12, 0.26, mat.pump, g, len, -0.17, 1.0, 'z', 24);
+    C(0.13, 0.04, mat.steelDark, g, len, -0.17, 0.89, 'z', 24);
+    hose([[len - 0.6, -0.05, 0.86], [len - 0.25, -0.02, 1.02], [len - 0.05, -0.12, 1.1]], 0.02, g);
+    hose([[len - 0.6, -0.12, 0.86], [len - 0.3, -0.18, 1.06], [len - 0.06, -0.24, 1.1]], 0.02, g);
+    strip(len - 0.05, -0.38, len + 0.12, -0.3, 0.02, 1.4, mat.steel, g);
+  }
+  return g;
+}
+const gConv = grp('Cinta de descarga', 'Banda de 1 400 mm · altura de descarga 3 125 – 4 870 mm · plegable');
+const P1 = new THREE.Vector3(5.7, 0.82, 0);
+const horiz = buildSection(2.4, { tail: true }); horiz.position.set(3.3, 0.82, 0); gConv.add(horiz);
+C(0.17, 1.46, mat.steelDark, gConv, 5.7, 0.65, 0, 'z', 28);
+const incl = new THREE.Group(); incl.position.copy(P1); gConv.add(incl);
+incl.add(buildSection(3.0, { skirts: 1.2 }));
+const head = new THREE.Group(); head.position.set(3.0, 0.30, 0); incl.add(head);
+const headC = buildSection(4.1, { head: true }); headC.position.set(0, -0.30, 0); head.add(headC);
+for (const s of SIDES) {
+  B(0.26, 0.36, 0.05, mat.yellowDark, incl, 2.87, 0.13, s * 0.86);
+  B(0.26, 0.36, 0.05, mat.yellowDark, headC, 0.13, 0.13, s * 0.86);
+  B(0.1, 0.1, 0.1, mat.steelDark, incl, 2.3, 0.10, s * 0.90);
+  B(0.1, 0.1, 0.1, mat.steelDark, headC, 0.62, 0.10, s * 0.90);
+  B(0.12, 0.1, 0.14, mat.steelDark, incl, 2.2, -0.32, s * 0.89);
+}
+C(0.045, 1.86, mat.chrome, head, 0, 0, 0, 'z', 14);
+
+/* ---------- separador magnético ---------- */
+const gMag = grp('Separador magnético', 'Overband transversal que extrae los metales férricos del material triturado', incl);
+gMag.position.set(1.35, 0.55, 0.18);
+RB(0.62, 0.24, 1.5, 0.03, mat.magnet, gMag, 0, 0, 0);
+for (let i = 0; i < 5; i++) B(0.64, 0.03, 0.04, mat.steelDark, gMag, 0, 0.125, -0.6 + i * 0.3);
+for (const s of SIDES) {
+  C(0.13, 0.92, mat.steel, gMag, 0, 0, s * 0.95, 'x', 24);
+  const w = new THREE.CylinderGeometry(0.142, 0.142, 0.88, 24, 1, true); w.rotateZ(Math.PI / 2);
+  mesh(w, mat.rubber, gMag, 0, 0, s * 0.95);
+  B(0.06, 0.1, 2.35, mat.steelDark, gMag, s * 0.5, 0.2, 0);
+  B(1.06, 0.1, 0.06, mat.steelDark, gMag, 0, 0.2, s * 1.15);
+  for (const zp of [0.62, -0.98]) B(0.06, 0.69, 0.06, mat.steelDark, gMag, s * 0.42, -0.165, zp);
+}
+B(0.88, 0.014, 1.9, mat.rubber, gMag, 0, 0.142, 0);
+B(0.88, 0.014, 1.9, mat.rubber, gMag, 0, -0.142, 0);
+// tacos de la banda del imán: recorren el bucle (abajo hacia +z, vuelven por arriba)
+const MAG = { L: 1.9, R: 0.165, zc: 0.95 };
+MAG.P = 2 * MAG.L + 2 * Math.PI * MAG.R;
+const magCleats = [];
+for (let i = 0; i < 14; i++) magCleats.push(B(0.84, 0.04, 0.035, mat.steel, gMag, 0, 0, 0));
+let magS = 0;
+function placeMagCleats() {
+  const { L, R, zc, P } = MAG, arc = Math.PI * R;
+  magCleats.forEach((c, i) => {
+    let s = (((magS + i * P / magCleats.length) % P) + P) % P, y, z, a = null;
+    if (s < L) { z = -zc + s; y = -R; }
+    else if ((s -= L) < arc) { a = -Math.PI / 2 + s / R; z = zc + R * Math.cos(a); y = R * Math.sin(a); }
+    else if ((s -= arc) < L) { z = zc - s; y = R; }
+    else { s -= L; a = Math.PI / 2 + s / R; z = -zc + R * Math.cos(a); y = R * Math.sin(a); }
+    c.position.set(0, y, z);
+    c.rotation.x = a === null ? 0 : Math.PI / 2 - a;
+  });
+}
+placeMagCleats();
+C(0.1, 0.26, mat.pump, gMag, 0.58, 0, 0.95, 'x', 20);
+
+/* =========================================================
+   ESCAPE Y FOCOS
+   ========================================================= */
+const gExh = grp('Escape', 'Salida de gases con sombrerete');
+C(0.06, 1.3, mat.exhaust, gExh, 5.5, 2.75, -0.95, 'y', 18);
+C(0.075, 0.5, mat.steel, gExh, 5.5, 2.95, -0.95, 'y', 18);
+const cap = C(0.085, 0.015, mat.chrome, gExh, 5.5, 3.42, -0.95, 'y', 18); cap.rotation.z = 0.5;
+for (const y of [2.3, 3.1]) B(0.12, 0.04, 0.04, mat.steelDark, gExh, 5.45, y, -0.95);
+
+const gLights = grp('Focos de trabajo', 'Iluminación LED de la zona de carga y descarga');
+for (const s of SIDES) for (const [x, dir] of [[5.42, 1], [0.13, -1]]) {
+  B(0.04, 0.1, 0.04, mat.steelDark, gLights, x, 2.99, s * 1.04);
+  RB(0.07, 0.12, 0.17, 0.02, mat.black, gLights, x + dir * 0.05, 3.08, s * 1.04);
+  plane(0.1, 0.13, mat.lens, gLights, x + dir * 0.086, 3.08, s * 1.04, dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+}
+
+/* =========================================================
+   CILINDROS HIDRÁULICOS (se recalculan cada fotograma)
+   ========================================================= */
+const gRams = grp('Cilindros hidráulicos', 'Elevación y plegado de la cinta, apertura de la rampa');
+const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 16); unitCyl.translate(0, 0.5, 0);
+const eyeGeo = new THREE.SphereGeometry(1, 14, 10);
+const _up = new THREE.Vector3(0, 1, 0), _d = new THREE.Vector3();
+function makeRam(rb, rr) {
+  const g = new THREE.Group(); gRams.add(g);
+  const barrel = new THREE.Mesh(unitCyl, mat.ram); barrel.scale.set(rb, 1, rb);
+  const stage = new THREE.Mesh(unitCyl, mat.chrome); stage.scale.set(rr * 1.3, 1, rr * 1.3);
+  const rod = new THREE.Mesh(unitCyl, mat.chrome); rod.scale.set(rr, 1, rr);
+  const e1 = new THREE.Mesh(eyeGeo, mat.steelDark); e1.scale.setScalar(rb * 1.15);
+  const e2 = new THREE.Mesh(eyeGeo, mat.steelDark); e2.scale.setScalar(rb * 0.95);
+  g.add(barrel, stage, rod, e1, e2);
+  return {
+    update(a, b) {
+      const d = Math.max(0.01, a.distanceTo(b));
+      g.position.copy(a); g.quaternion.setFromUnitVectors(_up, _d.copy(b).sub(a).normalize());
+      const lb = Math.min(0.62, d * 0.6);
+      barrel.scale.y = lb;
+      rod.scale.y = Math.min(0.6, d); rod.position.y = d - rod.scale.y;
+      stage.position.y = lb * 0.85; stage.scale.y = Math.max(0.001, d - 0.45 - lb * 0.85);
+      e2.position.y = d;
+    }
+  };
+}
+function anchor(p, x, y, z) { const o = new THREE.Object3D(); o.position.set(x, y, z); p.add(o); return o; }
+const rams = [];
+for (const s of SIDES) {
+  rams.push({ r: makeRam(0.065, 0.036), a: anchor(root, 5.48, 0.6, s * 0.95), b: anchor(incl, 2.2, -0.32, s * 0.95) });
+  rams.push({ r: makeRam(0.048, 0.028), a: anchor(incl, 2.3, 0.10, s * 0.96), b: anchor(head, 0.62, -0.20, s * 0.96) });
+  rams.push({ r: makeRam(0.048, 0.028), a: anchor(root, 1.9, 2.62, s * 1.26), b: anchor(gFlap, -1.35, 0.2, s * 1.26) });
+  B(0.14, 0.12, 0.12, mat.steelDark, gHopper, 1.9, 2.62, s * 1.21);
+}
+
+/* sombras */
+root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+
+/* ---------- suelo ---------- */
+const ground = new THREE.Mesh(new THREE.CircleGeometry(70, 96), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .95, metalness: 0 }));
+ground.rotation.x = -Math.PI / 2; ground.position.x = 5.9; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(44, 44, 0x3b4046, 0x2a2e33);
+grid.position.set(5.9, 0.003, 0); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+
+/* =========================================================
+   COTAS
+   ========================================================= */
+const dims = new THREE.Group(); scene.add(dims);
+const dimMat = new THREE.LineBasicMaterial({ color: 0xf3cd1c, transparent: true, opacity: .95, depthTest: false });
+const extMat = new THREE.LineBasicMaterial({ color: 0xf3cd1c, transparent: true, opacity: .35, depthTest: false });
+const dimLabels = [];
+function dimension(parent, a, b, tick, text) {
+  const geo = new THREE.BufferGeometry();
+  const line = new THREE.LineSegments(geo, dimMat); line.renderOrder = 999; line.frustumCulled = false; parent.add(line);
+  const el = document.createElement('div'); el.className = 'dim-label'; el.textContent = text;
+  const lab = new CSS2DObject(el); parent.add(lab); dimLabels.push(lab);
+  const d = {
+    set(a2, b2, txt) {
+      const A = new THREE.Vector3(...a2), Bv = new THREE.Vector3(...b2), t = new THREE.Vector3(...tick).multiplyScalar(0.13);
+      geo.setFromPoints([A, Bv, A.clone().add(t), A.clone().sub(t), Bv.clone().add(t), Bv.clone().sub(t)]);
+      lab.position.copy(A).lerp(Bv, 0.5);
+      if (txt) el.textContent = txt;
+    }
+  };
+  d.set(a, b, text); return d;
+}
+function ext(parent, a, b) {
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), extMat);
+  l.renderOrder = 998; parent.add(l); return l;
+}
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+function dischargeMM(a) { return a <= 33 ? 3125 + (a - 19) * (4662 - 3125) / 14 : 4662 + (a - 33) * (4870 - 4662) / 2; }
+const dLen = dimension(dims, [0, 0.01, 2.2], [11.81, 0.01, 2.2], [1, 0, 0], '11 808 mm');
+const eLen = ext(dims, [11.81, 0.01, 0], [11.81, 0.01, 2.3]);
+ext(dims, [0.0, 0.01, 0.9], [0.0, 0.01, 2.3]);
+// altura máxima real del modelo con la caja basculante a 66°
+const binTopY = FY + FL * Math.sin(66 * DEG) + (FHt + 0.05) * Math.cos(66 * DEG);
+const binTopX = FX - FL * Math.cos(66 * DEG) + (FHt + 0.05) * Math.sin(66 * DEG);
+dimension(dims, [-0.9, 0, 0], [-0.9, binTopY, 0], [1, 0, 0], fmt(Math.round(binTopY * 100) * 10) + ' mm');
+ext(dims, [binTopX, binTopY, 0], [-1.0, binTopY, 0]);
+dimension(dims, [-0.45, 0, 1.3], [-0.45, 2.924, 1.3], [1, 0, 0], '2 924 mm');
+ext(dims, [0.14, 2.924, 1.15], [-0.55, 2.924, 1.3]);
+dimension(dims, [1.43, 0.01, 1.65], [5.43, 0.01, 1.65], [1, 0, 0], '3 996 mm');
+dimension(dims, [-0.3, 0.01, -1.25], [-0.3, 0.01, 1.25], [1, 0, 0], '2 500 mm');
+ext(dims, [0.3, 0.01, -1.25], [-0.4, 0.01, -1.25]); ext(dims, [0.3, 0.01, 1.25], [-0.4, 0.01, 1.25]);
+const dH = dimension(dims, [12.3, 0, 0], [12.3, 4.66, 0], [1, 0, 0], '4 662 mm');
+const eH = ext(dims, [11.6, 4.66, 0], [12.4, 4.66, 0]);
+const headDims = new THREE.Group(); headC.add(headDims);
+dimension(headDims, [3.75, 0.16, -0.7], [3.75, 0.16, 0.7], [1, 0, 0], '1 400 mm');
+function updateDims(a) {
+  const r = a * DEG, hx = 5.7 + 7.1 * Math.cos(r), hy = 0.82 + 7.1 * Math.sin(r);
+  const L = 11808 + (Math.cos(r) - Math.cos(33 * DEG)) * 7100;
+  dLen.set([0, 0.01, 2.2], [hx + 0.17, 0.01, 2.2], fmt(Math.round(L / 10) * 10) + ' mm');
+  eLen.geometry.setFromPoints([new THREE.Vector3(hx + 0.17, 0.01, 0), new THREE.Vector3(hx + 0.17, 0.01, 2.3)]);
+  dH.set([hx + 0.65, 0, 0], [hx + 0.65, hy, 0], fmt(Math.round(dischargeMM(a) / 5) * 5) + ' mm');
+  eH.geometry.setFromPoints([new THREE.Vector3(hx, hy, 0), new THREE.Vector3(hx + 0.75, hy, 0)]);
+}
+
+/* =========================================================
+   ESTADO, ANIMACIÓN E INTERFAZ
+   ========================================================= */
+const state = { rotors: true, belt: true, mag: true, binUp: true, binDeg: 66, xray: false, dims: false, angle: 33, modeTarget: 0, p: 0 };
+const VIEWS = {
+  iso:   { p: [14.6, 6.9, 12.2], t: [6.1, 1.9, 0] },
+  side:  { p: [5.9, 2.4, 20.5],  t: [5.9, 2.4, 0] },
+  front: { p: [22.5, 3.4, 0.01], t: [5.9, 2.2, 0] },
+  rear:  { p: [-11.5, 3.6, 0.01], t: [5.9, 2.0, 0] },
+  top:   { p: [5.9, 25, 0.35],   t: [5.9, 0, 0] },
+  rotor: { p: [2.2, 6.9, 3.4],   t: [4.37, 1.6, 0] },
+  pile:  { p: [16.4, 3.1, 5.6],  t: [12.9, 0.6, 0] },
+  bar:   { p: [4.9, 1.2, -2.9],  t: [4.37, 1.05, 0] },
+};
+const VIEW_KEYS = ['iso', 'side', 'front', 'rear', 'top', 'rotor', 'pile'];
+let tween = null;
+const sphA = new THREE.Spherical(), sphB = new THREE.Spherical();
+function flyTo(p, t, dur = 1.3) {
+  const P = new THREE.Vector3(...p), T = new THREE.Vector3(...t);
+  sphA.setFromVector3(camera.position.clone().sub(controls.target));
+  sphB.setFromVector3(P.clone().sub(T));
+  let dth = sphB.theta - sphA.theta; dth = Math.atan2(Math.sin(dth), Math.cos(dth));
+  tween = { k: 0, dur, t0: controls.target.clone(), t1: T, r0: sphA.radius, r1: sphB.radius, ph0: sphA.phi, ph1: sphB.phi, th0: sphA.theta, dth };
+}
+function goView(name) {
+  const v = VIEWS[name]; if (!v) return;
+  const fit = Math.max(1, 1.25 / camera.aspect);
+  const t = v.t, p = v.p.map((c, i) => t[i] + (c - t[i]) * fit);
+  flyTo(p, t);
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+}
+controls.addEventListener('start', () => {
+  tween = null;
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+});
+
+function setPressed(id, v) { $(id).setAttribute('aria-pressed', String(v)); }
+function setXray(on) {
+  for (const m of [mat.yellowSide, mat.hopper, mat.chamber]) { m.transparent = on; m.opacity = on ? 0.14 : 1; m.depthWrite = !on; m.needsUpdate = true; }
+  xrayMeshes.forEach(o => { o.castShadow = !on; });
+  // los detalles adosados a los laterales (trampillas, juntas, rótulos, panel) se ocultan para ver el interior
+  gBody.children.forEach(o => { if (Math.abs(o.position.z) > 1.1 && !xrayMeshes.includes(o)) o.visible = !on; });
+  gPanel.visible = !on;
+}
+function setDims(on) {
+  const show = on && state.p < 0.001;
+  dims.visible = show; headDims.visible = show; dimLabels.forEach(l => { l.visible = show; });
+}
+function updateAngleOut() {
+  $('#angOut').textContent = `${state.angle}° · ${fmt(Math.round(dischargeMM(state.angle) / 5) * 5)} mm`;
+}
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => goView(b.dataset.view)));
+$('#mWork').addEventListener('click', () => { state.modeTarget = 0; setPressed('#mWork', true); setPressed('#mTrans', false); $('#ang').disabled = false; $('#tBin').disabled = false; });
+$('#mTrans').addEventListener('click', () => { shredReset(); state.modeTarget = 1; setPressed('#mWork', false); setPressed('#mTrans', true); $('#ang').disabled = true; $('#tBin').disabled = true; setDims(false); });
+function toggleMag() { state.mag = !state.mag; setPressed('#tMag', state.mag); }
+function toggleBin() { if (state.modeTarget !== 0) return; state.binUp = !state.binUp; setPressed('#tBin', state.binUp); }
+$('#tMag').addEventListener('click', toggleMag);
+$('#tBin').addEventListener('click', toggleBin);
+$('#tRot').addEventListener('click', () => { state.rotors = !state.rotors; setPressed('#tRot', state.rotors); });
+$('#tBelt').addEventListener('click', () => { state.belt = !state.belt; setPressed('#tBelt', state.belt); });
+$('#tXray').addEventListener('click', () => { state.xray = !state.xray; setPressed('#tXray', state.xray); setXray(state.xray); });
+$('#tDims').addEventListener('click', () => { state.dims = !state.dims; setPressed('#tDims', state.dims); setDims(state.dims); });
+function toggleAuto() { controls.autoRotate = !controls.autoRotate; setPressed('#tAuto', controls.autoRotate); }
+$('#tAuto').addEventListener('click', toggleAuto);
+$('#ang').addEventListener('input', e => { state.angle = +e.target.value; updateAngleOut(); updateDims(state.angle); });
+// en pantallas estrechas o incrustado en otra página (p. ej. el portal), la ficha empieza plegada
+if (window.matchMedia('(max-width: 760px)').matches || window.self !== window.top) $('#specs').open = false;
+
+/* teclado */
+const keys = new Set(); let shift = false;
+const NAV = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', '=', '_'];
+addEventListener('keydown', e => {
+  if (e.key === 'Shift') shift = true;
+  if (e.target instanceof HTMLInputElement) return;
+  if (NAV.includes(e.key)) { keys.add(e.key); e.preventDefault(); tween = null; }
+  else if (/^[1-7]$/.test(e.key)) goView(VIEW_KEYS[+e.key - 1]);
+  else if (e.key === 'r' || e.key === 'R') toggleAuto();
+  else if (e.key === 'b' || e.key === 'B') toggleBin();
+  else if (e.key === 'm' || e.key === 'M') toggleMag();
+});
+addEventListener('keyup', e => { if (e.key === 'Shift') shift = false; keys.delete(e.key); if (e.key === '+' || e.key === '=') { keys.delete('+'); keys.delete('='); } });
+addEventListener('blur', () => { keys.clear(); shift = false; });
+const _off = new THREE.Vector3(), _sph = new THREE.Spherical(), _r = new THREE.Vector3(), _u = new THREE.Vector3();
+function keyNav(dt) {
+  if (!keys.size) return;
+  _off.copy(camera.position).sub(controls.target);
+  _sph.setFromVector3(_off);
+  if (shift) {
+    const k = _sph.radius * 0.6 * dt;
+    _r.setFromMatrixColumn(camera.matrix, 0); _u.setFromMatrixColumn(camera.matrix, 1);
+    const mv = new THREE.Vector3();
+    if (keys.has('ArrowLeft')) mv.addScaledVector(_r, -k);
+    if (keys.has('ArrowRight')) mv.addScaledVector(_r, k);
+    if (keys.has('ArrowUp')) mv.addScaledVector(_u, k);
+    if (keys.has('ArrowDown')) mv.addScaledVector(_u, -k);
+    camera.position.add(mv); controls.target.add(mv);
+  } else {
+    const rs = 1.5 * dt;
+    if (keys.has('ArrowLeft')) _sph.theta -= rs;
+    if (keys.has('ArrowRight')) _sph.theta += rs;
+    if (keys.has('ArrowUp')) _sph.phi -= rs * 0.7;
+    if (keys.has('ArrowDown')) _sph.phi += rs * 0.7;
+  }
+  if (keys.has('+') || keys.has('=')) _sph.radius *= 1 - 1.3 * dt;
+  if (keys.has('-') || keys.has('_')) _sph.radius *= 1 + 1.3 * dt;
+  _sph.radius = clamp(_sph.radius, controls.minDistance, controls.maxDistance);
+  _sph.phi = clamp(_sph.phi, 0.05, controls.maxPolarAngle);
+  if (!shift) { _off.setFromSpherical(_sph); camera.position.copy(controls.target).add(_off); }
+  else { _off.setFromSpherical(_sph); camera.position.copy(controls.target).add(_off); }
+}
+
+/* selección de piezas */
+const tip = $('#tip'), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let lastPick = 0, tipTimer = 0, down = null;
+function pickAt(x, y) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  for (const h of ray.intersectObject(root, true)) {
+    const m = h.object.material;
+    if (m && m.transparent && m.opacity < 0.5) continue;
+    if (h.object.userData.pile && h.point.y < 0.01) continue;
+    let o = h.object; while (o && !o.userData.part) o = o.parent;
+    return o ? { part: o.userData.part, point: h.point } : null;
+  }
+  return null;
+}
+function showTip(part, x, y) {
+  tip.querySelector('strong').textContent = part.name;
+  tip.querySelector('span').textContent = part.info;
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const tx = Math.min(x + 14, innerWidth - w - 12), ty = Math.min(y + 14, innerHeight - h - 12);
+  tip.style.transform = `translate(${tx}px, ${ty}px)`;
+}
+const cvs = renderer.domElement;
+cvs.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  if (e.buttons) { tip.hidden = true; return; }
+  const now = performance.now(); if (now - lastPick < 60) return; lastPick = now;
+  const hit = pickAt(e.clientX, e.clientY);
+  if (hit) { showTip(hit.part, e.clientX, e.clientY); cvs.style.cursor = 'help'; } else { tip.hidden = true; cvs.style.cursor = ''; }
+});
+cvs.addEventListener('pointerleave', () => { tip.hidden = true; });
+cvs.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+cvs.addEventListener('pointerup', e => {
+  if (!down || e.pointerType === 'mouse') return;
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8 && performance.now() - down.t < 350) {
+    const hit = pickAt(e.clientX, e.clientY);
+    if (hit) { showTip(hit.part, e.clientX, e.clientY); clearTimeout(tipTimer); tipTimer = setTimeout(() => { tip.hidden = true; }, 2600); }
+  }
+});
+cvs.addEventListener('dblclick', e => {
+  const hit = pickAt(e.clientX, e.clientY); if (!hit) return;
+  const off = camera.position.clone().sub(controls.target);
+  const newT = hit.point.clone();
+  off.setLength(Math.max(controls.minDistance + 1, off.length() * 0.6));
+  flyTo(newT.clone().add(off).toArray(), newT.toArray(), 0.9);
+});
+
+/* =========================================================
+   TRITURACIÓN DE MADERA
+   Física de sólidos rígidos con cannon-es (gravedad, choques, rozamiento).
+   Los rotores "muerden" la pieza por debajo de la línea de corte; el volumen
+   comido se convierte en astillas (esponjamiento ×2,8) que viajan por la cinta,
+   salen en tiro parabólico y forman un acopio con ángulo de reposo de 38°.
+   ========================================================= */
+renderer.localClippingEnabled = true;
+const rnd = a => (Math.random() * 2 - 1) * a;
+const CUT_Y = 1.86;
+const cutPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -CUT_Y);
+const G_STATIC = 1, G_ROTOR = 2, G_ITEM = 4, G_BIN = 8;
+const POROSITY = .45, BULK = 2.8, CHIP_VOL = 0.0012, METAL_VOL = 0.00008, METAL_KG = 0.06;
+const BELT_V = 1.6, MAG_V = 1.1, L0 = 2.4, L1 = 7.1;
+
+const grainTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#dedede'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 80; i++) {
+    const y0 = Math.random() * h;
+    g.strokeStyle = `rgba(95,70,45,${0.06 + Math.random() * 0.2})`; g.lineWidth = 0.6 + Math.random() * 2.4;
+    g.beginPath(); g.moveTo(0, y0);
+    for (let x = 0; x <= w; x += 16) g.lineTo(x, y0 + Math.sin(x * 0.025 + i) * 3 + rnd(0.8));
+    g.stroke();
+  }
+  for (let k = 0; k < 3; k++) { g.fillStyle = 'rgba(80,55,30,.35)'; g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 9, 4, 0, 0, 7); g.fill(); }
+}, { repeat: true });
+const chipsTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#c4c4c4'; g.fillRect(0, 0, w, h);
+  const cols = ['#f2f2f2', '#d8d8d8', '#a8a8a8', '#8a8a8a', '#e6e6e6', '#bdbdbd', '#6e6e6e'];
+  for (let i = 0; i < 2600; i++) {
+    g.save(); g.translate(Math.random() * w, Math.random() * h); g.rotate(Math.random() * 6.3);
+    g.fillStyle = cols[Math.random() * cols.length | 0]; g.fillRect(-4, -1.5, 3 + Math.random() * 7, 1.5 + Math.random() * 2.5); g.restore();
+  }
+}, { repeat: true });
+const metalTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#b0b0b0'; g.fillRect(0, 0, w, h);
+  const cols = ['#e0e0e0', '#c8c8c8', '#9a9a9a', '#f0f0f0', '#7a7a7a'];
+  for (let i = 0; i < 1600; i++) {
+    g.save(); g.translate(Math.random() * w, Math.random() * h); g.rotate(Math.random() * 6.3);
+    g.fillStyle = cols[Math.random() * cols.length | 0]; g.fillRect(-5, -1, 6 + Math.random() * 8, 1.2); g.restore();
+  }
+}, { repeat: true });
+
+/* ---------- superficie del acopio ----------
+   Rejilla de alturas que solo crece con la forma real de cada trozo que queda en reposo: al congelarse,
+   su caja orientada se "graba" (altura de su cara superior en cada celda). No hay ninguna regla de
+   ángulo de reposo: el talud sale del rozamiento y de cómo se apoyan y se calzan los trozos. */
+class Surface {
+  constructor(cx, cz, size, es) {
+    this.es = es; this.n = Math.round(size / es) + 1; this.x0 = cx - size / 2; this.z0 = cz - size / 2;
+    this.h = new Float32Array(this.n * this.n); this.vol = 0;
+  }
+  contains(x, z) {
+    const gx = (x - this.x0) / this.es, gz = (z - this.z0) / this.es;
+    return gx >= 0 && gz >= 0 && gx <= this.n - 1 && gz <= this.n - 1;
+  }
+  heightAt(x, z) {
+    const gx = (x - this.x0) / this.es, gz = (z - this.z0) / this.es, n = this.n;
+    if (gx < 0 || gz < 0 || gx >= n - 1 || gz >= n - 1) return 0;
+    const ix = gx | 0, iz = gz | 0, fx = gx - ix, fz = gz - iz, h = this.h, i = iz * n + ix;
+    return (h[i] * (1 - fx) + h[i + 1] * fx) * (1 - fz) + (h[i + n] * (1 - fx) + h[i + n + 1] * fx) * fz;
+  }
+  // graba la cara superior de una caja orientada (centro p, cuaternión q, semiejes he)
+  stamp(p, q, he) {
+    const e = _stm.makeRotationFromQuaternion(q).elements;
+    const ax = [e[0], e[1], e[2]], ay = [e[4], e[5], e[6]], az = [e[8], e[9], e[10]];
+    const ex = Math.abs(ax[0]) * he.x + Math.abs(ay[0]) * he.y + Math.abs(az[0]) * he.z;
+    const ez = Math.abs(ax[2]) * he.x + Math.abs(ay[2]) * he.y + Math.abs(az[2]) * he.z;
+    const es = this.es, n = this.n, H = [he.x, he.y, he.z], A = [ax, ay, az];
+    const i0 = Math.max(0, Math.floor((p.x - ex - this.x0) / es)), i1 = Math.min(n - 1, Math.ceil((p.x + ex - this.x0) / es));
+    const j0 = Math.max(0, Math.floor((p.z - ez - this.z0) / es)), j1 = Math.min(n - 1, Math.ceil((p.z + ez - this.z0) / es));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const ox = this.x0 + i * es - p.x, oy = -p.y, oz = this.z0 + j * es - p.z;
+      let tmin = -1e9, tmax = 1e9, hit = true;
+      for (let k = 0; k < 3; k++) {     // intersección de la vertical de la celda con la caja (método de las losas)
+        const a = A[k], o = ox * a[0] + oy * a[1] + oz * a[2], d = a[1];
+        if (Math.abs(d) < 1e-9) { if (Math.abs(o) > H[k]) { hit = false; break; } continue; }
+        let t1 = (-H[k] - o) / d, t2 = (H[k] - o) / d; if (t1 > t2) { const t = t1; t1 = t2; t2 = t; }
+        if (t1 > tmin) tmin = t1; if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) { hit = false; break; }
+      }
+      if (hit) { const c = j * n + i; if (tmax > this.h[c]) this.h[c] = tmax; }
+    }
+  }
+  clear() { this.h.fill(0); this.vol = 0; }
+}
+const _stm = new THREE.Matrix4();
+const woodPile = new Surface(13.2, 0, 6, .03);
+const metalPile = new Surface(6.5, 2.0, 2.4, .02);
+
+/* ---------- astillas (partículas) ---------- */
+const ZERO_M = new THREE.Matrix4().makeScale(0, 0, 0);
+class ChipPool {
+  constructor(max, geo, matl, metal) {
+    this.max = max; this.metal = metal;
+    this.mesh = new THREE.InstancedMesh(geo, matl, max);
+    this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.mesh.frustumCulled = false; this.mesh.castShadow = true;
+    const white = new THREE.Color(1, 1, 1);
+    for (let i = 0; i < max; i++) { this.mesh.setMatrixAt(i, ZERO_M); this.mesh.setColorAt(i, white); }
+    scene.add(this.mesh);
+    this.p = new Float32Array(max * 3); this.v = new Float32Array(max * 3);
+    this.r = new Float32Array(max * 3); this.w = new Float32Array(max * 3);
+    this.st = new Uint8Array(max); this.s = new Float32Array(max); this.h = new Float32Array(max); this.vol = new Float32Array(max);
+    this.sc = new Float32Array(max * 2).fill(1); this.c = new Float32Array(max * 3);
+    const gp = geo.parameters; this.hx = gp.width / 2; this.hy = gp.height / 2; this.hz = gp.depth / 2;
+    this.mu = new Float32Array(max); this.cnt = new Uint8Array(max); this.muDef = metal ? .6 : .85;
+    this.free = []; for (let i = max - 1; i >= 0; i--) this.free.push(i);
+    this.col = new THREE.Color();
+  }
+  spawn(x, y, z, vx, vy, vz, vol, hex, size = 1, thick = 1, mu = this.muDef) {
+    const i = this.free.pop(); if (i === undefined) return;
+    this.mu[i] = mu; this.cnt[i] = 0;
+    this.sc[i * 2] = size; this.sc[i * 2 + 1] = thick;
+    const j = i * 3;
+    this.p[j] = x; this.p[j + 1] = y; this.p[j + 2] = z;
+    this.v[j] = vx; this.v[j + 1] = vy; this.v[j + 2] = vz;
+    this.r[j] = Math.random() * 6.3; this.r[j + 1] = Math.random() * 6.3; this.r[j + 2] = Math.random() * 6.3;
+    this.w[j] = rnd(14); this.w[j + 1] = rnd(14); this.w[j + 2] = rnd(14);
+    this.st[i] = 1; this.h[i] = .006 * size * thick + Math.random() * .045 * Math.min(2, size); this.vol[i] = vol;
+    this.mesh.setColorAt(i, this.col.setHex(hex)); this.mesh.instanceColor.needsUpdate = true;
+    this.c[j] = this.col.r; this.c[j + 1] = this.col.g; this.c[j + 2] = this.col.b;
+  }
+  kill(i) { this.st[i] = 0; this.mesh.setMatrixAt(i, ZERO_M); this.free.push(i); }
+  clear() { for (let i = 0; i < this.max; i++) if (this.st[i]) this.kill(i); this.mesh.instanceMatrix.needsUpdate = true; }
+}
+const woodChips = new ChipPool(6000, new THREE.BoxGeometry(0.06, 0.012, 0.03), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .85 }), false);
+const metalChips = new ChipPool(400, new THREE.BoxGeometry(0.06, 0.008, 0.008), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .35, metalness: .85 }), true);
+const aluChips = new ChipPool(1200, new THREE.BoxGeometry(0.06, 0.006, 0.035), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .3, metalness: .85 }), false);
+aluChips.muDef = .7;
+// coeficiente de rozamiento estático del triturado (el dinámico es el 75 %): fibras, caucho y textil se enganchan más
+const KIND_MU = { tireCar: .95, tireTruck: .95, bag: .95, box: .9, crate: .8, sofa: .95, mattress: .95, branch: .95, pruning: 1.0, log: .85 };
+const METAL_COLS = [0x8d9196, 0x6d7075, 0xa9a39a, 0x8a5a3c];
+
+/* ---------- estado de la trituración ---------- */
+const shred = { stream: 'wood', shaft: 'universal', bar: 'simple', clock: 0, samples: [], ready: false, auto: false, phase: 'idle', t: 0, items: [], queue: [], metalKg: 0, mixKg: 0, curIncl: 33 * DEG, prevAng: 0, statT: 0 };
+let CANNON = null, world = null, binBody = null;
+const pm = {};
+
+const WOODS = {
+  pine:    { color: 0xdcb57e, grain: true },
+  pallet:  { color: 0xc4a06a, grain: true },
+  oak:     { color: 0xb98a52, grain: true },
+  walnut:  { color: 0x6f4b2e, grain: true },
+  mel:     { color: 0xece8df, rough: .45 },
+  melDark: { color: 0xd6cfc1, rough: .45 },
+  bark:    { color: 0x4f3b29, grain: true, rough: .95 },
+  end:     { color: 0xdcbf8b },
+  iron:    { color: 0x8a8d90, metal: true },
+  alu:        { color: 0xc9ccd0, metal: true, rough: .28 },
+  aluDark:    { color: 0x9ea3a8, metal: true, rough: .35 },
+  cans:       { color: 0xffffff, map: 'cans', metal: true, rough: .35 },
+  tire:       { color: 0xffffff, map: 'tread', rough: .88 },
+  leaf:       { color: 0x4f7a2e, rough: .8 },
+  twine:      { color: 0xc9a86a, rough: .9 },
+  bag:        { color: 0x1c1e21, rough: .35 },
+  bagGrey:    { color: 0x5d6166, rough: .35 },
+  bagGreen:   { color: 0x2f5d34, rough: .35 },
+  cardboard:  { color: 0xb48c5c, rough: .9 },
+  tape:       { color: 0xc9b48a, rough: .4 },
+  crate:      { color: 0xffffff, map: 'crate', rough: .5 },
+  fabric:     { color: 0x56677a, map: 'fabric', rough: .95 },
+  fabricLight:{ color: 0x6d7f93, map: 'fabric', rough: .95 },
+  mattress:   { color: 0xffffff, map: 'quilt', rough: .9 },
+};
+const ITEM_TEX = {};
+function itemTex(name) {
+  if (ITEM_TEX[name]) return ITEM_TEX[name];
+  const draw = {
+    cans: (g, w, h) => {
+      g.fillStyle = '#9aa0a6'; g.fillRect(0, 0, w, h);
+      const cols = ['#c9ccd0', '#b8343a', '#2f5fa8', '#d8b23a', '#e8eaec', '#6d7278', '#3f8f4a'];
+      for (let i = 0; i < 260; i++) { g.save(); g.translate(Math.random() * w, Math.random() * h); g.rotate(Math.random() * 6.3); g.fillStyle = cols[Math.random() * cols.length | 0]; g.fillRect(-10, -6, 12 + Math.random() * 18, 8 + Math.random() * 10); g.restore(); }
+    },
+    tread: (g, w, h) => {
+      g.fillStyle = '#232427'; g.fillRect(0, 0, w, h); g.strokeStyle = '#0b0b0c'; g.lineWidth = 6;
+      for (let x = -32; x < w + 32; x += 22) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 14, h / 2); g.lineTo(x, h); g.stroke(); }
+    },
+    crate: (g, w, h) => {
+      g.fillStyle = '#2f5fa8'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c3a66';
+      for (let y = 14; y < h - 10; y += 26) for (let x = 10; x < w - 10; x += 22) g.fillRect(x, y, 12, 16);
+    },
+    fabric: (g, w, h) => {
+      g.fillStyle = '#d6d6d6'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < w; i += 3) { g.fillStyle = `rgba(0,0,0,${.04 + Math.random() * .06})`; g.fillRect(i, 0, 1, h); g.fillRect(0, i, w, 1); }
+    },
+    quilt: (g, w, h) => {
+      g.fillStyle = '#efece5'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9c3b5'; g.lineWidth = 3;
+      for (let k = -h; k < w + h; k += 42) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k + h, 0); g.lineTo(k, h); g.stroke(); }
+    },
+  }[name];
+  const t = canvasTex(128, name === 'tread' ? 64 : 128, draw, { repeat: true });
+  if (name === 'tread') t.repeat.set(10, 1);
+  return (ITEM_TEX[name] = t);
+}
+function woodMat(k) {
+  const w = WOODS[k];
+  const map = w.map ? itemTex(w.map) : (w.grain ? grainTex : null);
+  return new THREE.MeshStandardMaterial({ color: w.color, map, roughness: w.rough ?? .78, metalness: w.metal ? .8 : 0 });
+}
+// paletas de color del material triturado
+const ALU = [0xd6d9dc, 0xb9bdc2, 0x9fa4aa, 0xe8eaec];
+const RUB = [0x1b1b1d, 0x26272a, 0x313236, 0x3a3b3f];
+const GREEN = [0x6b8f3a, 0x4f7a2e, 0xc7a571, 0x4e3a28, 0x8c6b45];
+const RSU = [0x2a2a2a, 0xe0e0e0, 0x3a6fb0, 0xc23b2a, 0x6aa84f, 0xd9c7a0, 0x1d1f22, 0xb48c5c];
+const SOFA = [0x56677a, 0xd9c79a, 0x8a6a4a, 0x3f4b57, 0xe6dcc2];
+// mass kg · vf velocidad de mordida m/s · metal fracción férrea en masa · vol m³ de material macizo
+// bulk esponjamiento del triturado · pool 'alu' = virutas brillantes no magnéticas · th grosor relativo de la partícula
+const KINDS = {
+  pallet:  { name: 'Palé de madera', info: 'Pino · 22 kg · con clavos', mass: 22, vf: .35, metal: .015, chips: [0xc9a571, 0xb08d5c, 0xdcc191, 0x8f7148] },
+  chair:   { name: 'Silla', info: 'Nogal macizo · 6 kg', mass: 6, vf: .45, metal: .03, chips: [0x7a5233, 0x5e3f26, 0x9a7046, 0xc39a6a] },
+  table:   { name: 'Mesa', info: 'Roble · 25 kg', mass: 25, vf: .32, metal: .01, chips: [0xc49359, 0xa87a45, 0xdcb27c, 0x8b6236] },
+  plank:   { name: 'Tablón', info: 'Pino de 1,8 m · 8 kg', mass: 8, vf: .42, metal: 0, chips: [0xe0bf88, 0xcda672, 0xeed4a6] },
+  log:     { name: 'Tronco', info: 'Pino con corteza · 38 kg', mass: 38, vf: .22, metal: 0, chips: [0xdcbf8b, 0xc7a571, 0x4e3a28, 0x6b5038] },
+  cabinet: { name: 'Cajonera', info: 'Aglomerado melaminado · 18 kg · herrajes', mass: 18, vf: .3, metal: .03, vol: .038, chips: [0xebe7dd, 0xc9a77a, 0xd6c3a0, 0xb9966a] },
+  board:   { name: 'Puerta de armario', info: 'Aglomerado melaminado · 12 kg · bisagras', mass: 12, vf: .4, metal: .03, chips: [0xe9e4d8, 0xc8a57a, 0xb99569] },
+  aluProfile: { name: 'Perfiles de aluminio', info: 'Perfilería de carpintería · 7 kg', mass: 7, vf: .45, metal: .01, vol: .0026, bulk: 4.5, pool: 'alu', th: .5, chips: ALU },
+  aluWindow:  { name: 'Ventana de aluminio', info: 'Marco sin vidrio · 10 kg · tornillería', mass: 10, vf: .4, metal: .03, vol: .0037, bulk: 4.5, pool: 'alu', th: .5, chips: ALU },
+  aluSheet:   { name: 'Chapa de aluminio', info: 'Chapa plegada · 6 kg', mass: 6, vf: .45, metal: 0, vol: .0022, bulk: 5, pool: 'alu', th: .4, chips: ALU },
+  canBale:    { name: 'Bala de latas', info: 'Latas de aluminio prensadas · 30 kg', mass: 30, vf: .3, metal: .02, vol: .011, bulk: 6, pool: 'alu', th: .6, chips: [...ALU, 0xb8343a, 0x2f5fa8, 0xd8b23a] },
+  tireCar:    { name: 'Neumático de turismo', info: 'Caucho con malla de acero · 9 kg', mass: 9, vf: .25, metal: .15, vol: .0078, bulk: 2.4, rubber: true, th: 1.6, chips: RUB },
+  tireTruck:  { name: 'Neumático de camión', info: 'Caucho con malla de acero · 50 kg', mass: 50, vf: .18, metal: .2, vol: .04, bulk: 2.4, rubber: true, th: 1.6, chips: RUB },
+  branch:     { name: 'Rama', info: 'Poda verde con hojas · 12 kg', mass: 12, vf: .5, metal: 0, bulk: 3.2, chips: GREEN },
+  pruning:    { name: 'Haz de poda', info: 'Ramillas atadas · 8 kg', mass: 8, vf: .55, metal: 0, vol: .012, bulk: 3.5, chips: GREEN },
+  bag:        { name: 'Bolsa de RSU', info: 'Residuo urbano mezclado · 8 kg · latas', mass: 8, vf: .6, metal: .05, vol: .03, bulk: 2.2, th: .6, chips: RSU },
+  box:        { name: 'Caja de cartón', info: 'Cartón con contenido · 4 kg', mass: 4, vf: .6, metal: 0, vol: .006, bulk: 3.5, th: .4, chips: [0xb48c5c, 0xc9a47a, 0x8a6a45, 0xe8e0cc] },
+  crate:      { name: 'Caja de plástico', info: 'Polipropileno · 2 kg', mass: 2, vf: .55, metal: 0, vol: .0025, bulk: 3.5, th: .5, chips: [0x2f5fa8, 0x3a6fb0, 0x24497f] },
+  sofa:       { name: 'Sofá', info: 'Madera, espuma, tela y muelles · 45 kg', mass: 45, vf: .3, metal: .08, vol: .12, bulk: 1.8, chips: SOFA },
+  mattress:   { name: 'Colchón de muelles', info: 'Tejido, espuma y muelles · 25 kg', mass: 25, vf: .35, metal: .18, vol: .09, bulk: 1.6, chips: [0xe9e6df, 0xd9c79a, 0xbfb8a8, 0xf2efe8] },
+  wardrobe:   { name: 'Armario', info: 'Aglomerado chapado · 55 kg · herrajes', mass: 55, vf: .28, metal: .02, vol: .07, bulk: 2.8, chips: [0x6f4b2e, 0xc8a57a, 0xb99569, 0x8a6a4a] },
+};
+// corrientes de material: qué se carga y cuántas piezas por carga
+const STREAMS = {
+  wood:  { label: 'Madera',          n: 4, pool: ['pallet', 'pallet', 'chair', 'chair', 'table', 'plank', 'plank', 'cabinet', 'board'] },
+  alu:   { label: 'Aluminio',        n: 5, pool: ['aluProfile', 'aluProfile', 'aluWindow', 'aluSheet', 'canBale'] },
+  tire:  { label: 'Neumáticos',      n: 5, pool: ['tireCar', 'tireCar', 'tireCar', 'tireCar', 'tireTruck'] },
+  green: { label: 'Troncos y poda',  n: 4, pool: ['log', 'log', 'branch', 'branch', 'pruning'] },
+  msw:   { label: 'RSU',             n: 6, pool: ['bag', 'bag', 'bag', 'bag', 'box', 'crate'] },
+  bulky: { label: 'Voluminosos',     n: 2, pool: ['sofa', 'mattress', 'wardrobe', 'sofa', 'mattress'] },
+};
+
+function buildItem(kind) {
+  const K = KINDS[kind], g = new THREE.Group();
+  g.userData.part = { name: K.name, info: K.info };
+  const body = new CANNON.Body({ mass: K.mass, material: K.rubber ? pm.rubber : pm.wood, linearDamping: .04, angularDamping: .12,
+    collisionFilterGroup: G_ITEM, collisionFilterMask: G_STATIC | G_ROTOR | G_ITEM | G_BIN });
+  const mats = new Map(), M = k => { if (!mats.has(k)) mats.set(k, woodMat(k)); return mats.get(k); };
+  let vol = 0;
+  const part = (w, h, d, x, y, z, k, phys = true) => {
+    mesh(new THREE.BoxGeometry(w, h, d), M(k), g, x, y, z); vol += w * h * d;
+    if (phys) body.addShape(new CANNON.Box(new CANNON.Vec3(w / 2, h / 2, d / 2)), new CANNON.Vec3(x, y, z));
+  };
+  const rpart = (w, h, d, x, y, z, rx, ry, rz, k, phys = true) => {
+    const m = mesh(new THREE.BoxGeometry(w, h, d), M(k), g, x, y, z); m.rotation.set(rx, ry, rz); vol += w * h * d;
+    if (phys) { const q = new CANNON.Quaternion(); q.setFromEuler(rx, ry, rz); body.addShape(new CANNON.Box(new CANNON.Vec3(w / 2, h / 2, d / 2)), new CANNON.Vec3(x, y, z), q); }
+  };
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  const cylAB = (r1, r2, A, Bp, k, phys = true, seg = 10) => {
+    const a = new THREE.Vector3(...A), b = new THREE.Vector3(...Bp), dir = b.clone().sub(a), len = dir.length();
+    const q3 = new THREE.Quaternion().setFromUnitVectors(yAxis, dir.normalize()), c = a.add(b).multiplyScalar(.5);
+    const m = mesh(new THREE.CylinderGeometry(r2, r1, len, seg), M(k), g, c.x, c.y, c.z); m.quaternion.copy(q3);
+    vol += Math.PI * ((r1 + r2) / 2) ** 2 * len;
+    if (phys) body.addShape(new CANNON.Cylinder(r2, r1, len, 8), new CANNON.Vec3(c.x, c.y, c.z), new CANNON.Quaternion(q3.x, q3.y, q3.z, q3.w));
+  };
+  const leaves = (x, y, z, rr) => { const m = mesh(new THREE.IcosahedronGeometry(rr, 1), M('leaf'), g, x, y, z); m.scale.set(1, .7, 1); };
+  switch (kind) {
+    case 'pallet': {
+      const xs = [-0.5275, 0, 0.5275], zs = [-0.3275, 0, 0.3275];
+      [[-0.3275, .145], [-0.165, .1], [0, .145], [0.165, .1], [0.3275, .145]].forEach(([z, w]) => part(1.2, .022, w, 0, .061, z, 'pallet', false));
+      xs.forEach(x => part(.145, .022, .8, x, .039, 0, 'pallet', false));
+      xs.forEach(x => zs.forEach(z => part(.145, .078, .12, x, -.011, z, 'pallet', false)));
+      zs.forEach(z => part(1.2, .022, .145, 0, -.061, z, 'pallet', false));
+      body.addShape(new CANNON.Box(new CANNON.Vec3(.6, .072, .4)));
+      break;
+    }
+    case 'chair': {
+      part(.45, .035, .45, 0, 0, 0, 'walnut');
+      for (const z of [-.19, .19]) { part(.04, .44, .04, .19, -.2375, z, 'walnut'); part(.04, .96, .04, -.19, .02, z, 'walnut'); }
+      part(.025, .07, .36, -.19, .28, 0, 'walnut', false); part(.025, .07, .36, -.19, .42, 0, 'walnut', false);
+      part(.02, .02, .36, .19, -.33, 0, 'walnut', false); part(.02, .02, .36, -.19, -.33, 0, 'walnut', false);
+      break;
+    }
+    case 'table': {
+      part(1.2, .03, .7, 0, .36, 0, 'oak');
+      for (const x of [-.53, .53]) for (const z of [-.28, .28]) part(.06, .72, .06, x, -.015, z, 'oak');
+      for (const z of [-.3, .3]) part(1.0, .08, .02, 0, .305, z, 'oak', false);
+      for (const x of [-.53, .53]) part(.02, .08, .5, x, .305, 0, 'oak', false);
+      break;
+    }
+    case 'plank': part(1.8, .045, .2, 0, 0, 0, 'pine'); break;
+    case 'log': {
+      const r = .13, L = 1.5, geo = new THREE.CylinderGeometry(r, r * 1.08, L, 18); geo.rotateZ(Math.PI / 2);
+      mesh(geo, [M('bark'), M('end'), M('end')], g, 0, 0, 0);
+      const br = mesh(new THREE.CylinderGeometry(.035, .045, .38, 8), M('bark'), g, .25, .17, 0); br.rotation.z = -.55;
+      vol = Math.PI * r * r * L;
+      const q = new CANNON.Quaternion(); q.setFromAxisAngle(new CANNON.Vec3(0, 0, 1), Math.PI / 2);
+      body.addShape(new CANNON.Cylinder(r, r * 1.08, L, 12), new CANNON.Vec3(), q);
+      break;
+    }
+    case 'cabinet': {
+      part(.5, .7, .45, 0, 0, 0, 'mel');
+      for (let k = 0; k < 3; k++) { const y = -.23 + k * .23; part(.014, .21, .42, .257, y, 0, 'melDark', false); part(.02, .02, .14, .272, y + .05, 0, 'iron', false); }
+      break;
+    }
+    case 'board': {
+      part(1.6, .025, .5, 0, 0, 0, 'mel');
+      for (const x of [-.6, .6]) part(.06, .01, .035, x, .017, .22, 'iron', false);
+      break;
+    }
+    /* aluminio */
+    case 'aluProfile': {
+      for (let k = 0; k < 4; k++) part(1.7, .05, .06, rnd(.04), (k % 2) * .052 - .026, (k >> 1) * .065 - .032, k % 2 ? 'aluDark' : 'alu', false);
+      body.addShape(new CANNON.Box(new CANNON.Vec3(.87, .055, .07)));
+      break;
+    }
+    case 'aluWindow': {
+      part(1.2, .06, .06, 0, .47, 0, 'alu'); part(1.2, .06, .06, 0, -.47, 0, 'alu');
+      part(.06, 1.0, .06, .57, 0, 0, 'alu'); part(.06, 1.0, .06, -.57, 0, 0, 'alu');
+      part(.04, .88, .05, 0, 0, 0, 'aluDark', false);
+      break;
+    }
+    case 'aluSheet': {
+      rpart(.8, .012, .7, -.36, 0, 0, 0, 0, .35, 'alu');
+      rpart(.8, .012, .7, .36, 0, 0, 0, 0, -.35, 'alu');
+      break;
+    }
+    case 'canBale': {
+      part(.6, .45, .45, 0, 0, 0, 'cans');
+      for (const x of [-.15, .15]) part(.012, .47, .47, x, 0, 0, 'iron', false);
+      break;
+    }
+    /* neumáticos */
+    case 'tireCar': case 'tireTruck': {
+      const big = kind === 'tireTruck', R = big ? .36 : .24, rr = big ? .14 : .095;
+      mesh(new THREE.TorusGeometry(R, rr, 14, 36), M('tire'), g, 0, 0, 0);
+      const q = new CANNON.Quaternion(); q.setFromEuler(Math.PI / 2, 0, 0);
+      body.addShape(new CANNON.Cylinder(R + rr, R + rr, 2 * rr, 14), new CANNON.Vec3(), q);
+      break;
+    }
+    /* troncos y poda */
+    case 'branch': {
+      cylAB(.07, .045, [-.85, 0, 0], [.85, 0, 0], 'bark');
+      for (const [x, dx, dy, dz] of [[-.35, .35, .35, .3], [.05, .3, .3, -.35], [.4, .4, .25, .25]]) {
+        cylAB(.035, .018, [x, 0, 0], [x + dx, dy, dz], 'bark');
+        leaves(x + dx, dy + .05, dz, .2);
+      }
+      leaves(.85, .05, 0, .22);
+      break;
+    }
+    case 'pruning': {
+      for (let k = 0; k < 7; k++) { const z = rnd(.1), y = rnd(.08); cylAB(.022, .012, [-.65, y, z], [.65, y + rnd(.05), z + rnd(.08)], 'bark', false); }
+      for (let k = 0; k < 5; k++) leaves(-.3 + k * .2, .12, rnd(.1), .16);
+      part(.04, .2, .22, -.2, 0, 0, 'twine', false);
+      body.addShape(new CANNON.Box(new CANNON.Vec3(.66, .12, .14)));
+      break;
+    }
+    /* RSU */
+    case 'bag': {
+      const geo = new THREE.IcosahedronGeometry(.3, 3), pa = geo.attributes.position, v = new THREE.Vector3(), seed = Math.random() * 10;
+      for (let i = 0; i < pa.count; i++) {
+        v.fromBufferAttribute(pa, i);
+        v.multiplyScalar(1 + .12 * Math.sin(v.x * 9 + seed) * Math.cos(v.z * 7 + seed) + .06 * Math.sin(v.y * 13));
+        v.y *= .85; pa.setXYZ(i, v.x, v.y, v.z);
+      }
+      geo.computeVertexNormals();
+      const bk = ['bag', 'bagGrey', 'bagGreen'][Math.random() * 3 | 0];
+      mesh(geo, M(bk), g, 0, 0, 0);
+      mesh(new THREE.ConeGeometry(.06, .14, 8), M(bk), g, 0, .3, 0);
+      body.addShape(new CANNON.Sphere(.27));
+      break;
+    }
+    case 'box': {
+      part(.5, .35, .4, 0, 0, 0, 'cardboard');
+      part(.07, .356, .406, 0, 0, 0, 'tape', false);
+      break;
+    }
+    case 'crate': part(.6, .3, .4, 0, 0, 0, 'crate'); break;
+    /* voluminosos */
+    case 'sofa': {
+      part(1.9, .42, .85, 0, -.15, 0, 'fabric');
+      part(1.9, .5, .2, 0, .3, -.33, 'fabric');
+      for (const x of [-.85, .85]) part(.2, .6, .85, x, -.05, 0, 'fabric');
+      for (const x of [-.37, .37]) part(.72, .14, .62, x, .13, .08, 'fabricLight', false);
+      for (const x of [-.8, .8]) for (const z of [-.35, .35]) part(.05, .08, .05, x, -.4, z, 'walnut', false);
+      break;
+    }
+    case 'mattress': part(1.9, .22, .9, 0, 0, 0, 'mattress'); break;
+    case 'wardrobe': {
+      part(1.0, 1.8, .55, 0, 0, 0, 'walnut');
+      for (const x of [-.25, .25]) { part(.47, 1.7, .015, x, 0, .283, 'oak', false); part(.02, .15, .02, x > 0 ? .04 : -.04, 0, .3, 'iron', false); }
+      break;
+    }
+  }
+  if (K.vol) vol = K.vol;
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return { kind, K, g, body, mats: [...mats.values()], vol, state: 'free', t: 0, jt: 0 };
+}
+
+function initPhysics() {
+  world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0) });
+  world.broadphase = new CANNON.SAPBroadphase(world);
+  world.allowSleep = false;
+  world.solver.iterations = 12;
+  pm.steel = new CANNON.Material('acero'); pm.slick = new CANNON.Material('acero-pulido');
+  pm.wood = new CANNON.Material('madera'); pm.ground = new CANNON.Material('suelo'); pm.rubber = new CANNON.Material('caucho');
+  // El rozamiento interno de cannon-es exagera mucho la adherencia, así que se desactiva y se aplica
+  // rozamiento de Coulomb propio en cada contacto: |Ft| ≤ μ·N, con N la fuerza normal que resuelve el motor.
+  // Madera–acero μ 0,35 · madera–acero pulido 0,10 · madera–madera 0,50 · madera–suelo 0,60
+  world.defaultContactMaterial.friction = 0;
+  world.addContactMaterial(new CANNON.ContactMaterial(pm.wood, pm.steel, { friction: 0, restitution: .08 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(pm.wood, pm.slick, { friction: 0, restitution: .05 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(pm.wood, pm.wood, { friction: 0, restitution: .05 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(pm.wood, pm.ground, { friction: 0, restitution: .1 }));
+  for (const [m2, e] of [[pm.steel, .15], [pm.slick, .12], [pm.wood, .12], [pm.rubber, .2], [pm.ground, .25]])
+    world.addContactMaterial(new CANNON.ContactMaterial(pm.rubber, m2, { friction: 0, restitution: e }));   // el caucho rebota
+  // los objetos no leñosos usan 'madera' como material genérico; el caucho tiene el suyo
+  const MU = { 'acero|madera': .35, 'acero-pulido|madera': .1, 'madera|madera': .5, 'madera|suelo': .6,
+    'acero|caucho': .7, 'acero-pulido|caucho': .3, 'caucho|madera': .6, 'caucho|caucho': .9, 'caucho|suelo': .8 };
+  const muOf = (a, b) => MU[[a?.name, b?.name].sort().join('|')] ?? .4;
+  const vr = new CANNON.Vec3(), tv = new CANNON.Vec3(), wi = new CANNON.Vec3(), wj = new CANNON.Vec3(), J = new CANNON.Vec3();
+  world.addEventListener('postStep', () => {
+    const h = world.dt;
+    for (const c of world.contacts) {
+      const N = c.multiplier; if (!(N > 0)) continue;
+      const bi = c.bi, bj = c.bj, im = bi.invMass + bj.invMass; if (im <= 0) continue;
+      bi.angularVelocity.cross(c.ri, wi); bj.angularVelocity.cross(c.rj, wj);
+      vr.set(bi.velocity.x + wi.x - bj.velocity.x - wj.x, bi.velocity.y + wi.y - bj.velocity.y - wj.y, bi.velocity.z + wi.z - bj.velocity.z - wj.z);
+      const vn = vr.dot(c.ni);
+      tv.set(vr.x - vn * c.ni.x, vr.y - vn * c.ni.y, vr.z - vn * c.ni.z);
+      const vt = tv.length(); if (vt < 1e-6) continue;
+      const j = Math.min(muOf(bi.material, bj.material) * N * h, vt / im);   // deslizamiento o adherencia
+      tv.scale(-j / vt, J);
+      if (bi.invMass > 0) bi.applyImpulse(J, c.ri);
+      if (bj.invMass > 0) { J.negate(J); bj.applyImpulse(J, c.rj); }
+    }
+  });
+
+  const sBody = (mat, grp) => new CANNON.Body({ mass: 0, material: mat, collisionFilterGroup: grp, collisionFilterMask: G_ITEM });
+  const sBox = (hx, hy, hz, x, y, z, rx = 0, rz = 0, mat = pm.steel, grp = G_STATIC) => {
+    const b = sBody(mat, grp); b.addShape(new CANNON.Box(new CANNON.Vec3(hx, hy, hz)));
+    b.position.set(x, y, z); b.quaternion.setFromEuler(rx, 0, rz); world.addBody(b); return b;
+  };
+  // placa en el perfil lateral, con grosor hacia un lado (side +1 = normal izquierda)
+  const slabXY = (x1, y1, x2, y2, t, hz, side, mat) => {
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * side, ny = dx / L * side;
+    sBox(L / 2, t / 2, hz, (x1 + x2) / 2 + nx * t / 2, (y1 + y2) / 2 + ny * t / 2, 0, 0, Math.atan2(dy, dx), mat);
+  };
+  slabXY(0.36, 2.47, 3.38, 1.99, .3, 1.12, -1, pm.slick);     // fondo de tolva (chapa pulida)
+  slabXY(0.5, 2.18, 0.08, 3.05, .3, 1.2, 1, pm.steel);        // pared trasera
+  for (const s of SIDES) {
+    sBox(2.75, .575, .15, 2.75, 2.475, s * 1.25);              // laterales de tolva
+    sBox(1.03, .55, .15, 4.365, 1.35, s * 1.05);                // paredes de la cámara
+    const z1 = s * .86, y1 = 1.86, z2 = s * 1.1, y2 = 2.3, L = Math.hypot(y2 - y1, z2 - z1), ph = Math.atan2(z2 - z1, y2 - y1);
+    const b = sBody(pm.steel, G_STATIC); b.addShape(new CANNON.Box(new CANNON.Vec3(1.03, L / 2, .075)));
+    b.position.set(4.365, (y1 + y2) / 2 - s * Math.sin(ph) * .075, (z1 + z2) / 2 + s * Math.cos(ph) * .075);
+    b.quaternion.setFromEuler(ph, 0, 0); world.addBody(b);  // deflectores
+  }
+  sBox(.15, 1.1, 1.25, 5.55, 1.95, 0);                          // pared frontal
+  sBox(1.0, .2, .9, 4.37, CUT_Y - .2, 0, 0, 0, pm.steel, G_ROTOR); // superficie de los rotores
+  sBox(1.6, 1.0, 1.1, 1.7, 1.0, 0);                             // carrocería del motor
+  const gb = sBody(pm.ground, G_STATIC); gb.addShape(new CANNON.Plane()); gb.quaternion.setFromEuler(-Math.PI / 2, 0, 0); world.addBody(gb);
+
+  // caja basculante: cuerpo cinemático que sigue al modelo
+  binBody = new CANNON.Body({ type: CANNON.Body.KINEMATIC, material: pm.steel, collisionFilterGroup: G_BIN, collisionFilterMask: G_ITEM });
+  binBody.addShape(new CANNON.Box(new CANNON.Vec3(FL / 2, .1, FT)), new CANNON.Vec3(-FL / 2, -.085, 0));
+  const phi = Math.atan2(FT - FW, FHt), Lw = (FHt + .1) / Math.cos(phi);
+  for (const s of SIDES) {
+    const q = new CANNON.Quaternion(); q.setFromEuler(s * phi, 0, 0);
+    binBody.addShape(new CANNON.Box(new CANNON.Vec3(FL / 2, Lw / 2, .075)),
+      new CANNON.Vec3(-FL / 2, Math.cos(phi) * Lw / 2 - Math.sin(phi) * .075, s * (FW + Math.sin(phi) * Lw / 2 + Math.cos(phi) * .075)), q);
+  }
+  binBody.addShape(new CANNON.Box(new CANNON.Vec3(.075, (FHt + .15) / 2, FT + .1)), new CANNON.Vec3(-FL - .075, (FHt + .15) / 2 - .05, 0));
+  binBody.position.set(FX, FY, 0);
+  world.addBody(binBody);
+}
+
+function spawnItem(kind, x, y, z) {
+  const it = buildItem(kind), b = it.body;
+  b.position.set(x, y, z);
+  b.quaternion.setFromEuler(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+  b.angularVelocity.set(rnd(1.5), rnd(1.5), rnd(1.5));
+  b.velocity.set(rnd(.3), -1 - Math.random(), rnd(.3));
+  world.addBody(b); root.add(it.g); shred.items.push(it);
+  it.g.position.copy(b.position); it.g.quaternion.copy(b.quaternion);
+}
+function dropBatch() {
+  if (!shred.ready || state.modeTarget !== 0) return;
+  const intoBin = state.binDeg < 5, S = STREAMS[shred.stream];
+  for (let k = 0; k < S.n; k++) {
+    shred.queue.push({
+      t: k * 0.55, kind: S.pool[Math.random() * S.pool.length | 0],
+      x: intoBin ? 0.9 + Math.random() * 1.7 : 4.15 + Math.random() * 0.6,
+      y: (intoBin ? 4.0 : 4.6) + Math.random() * 0.5, z: rnd(.35),
+    });
+  }
+}
+function removeItem(i) {
+  const it = shred.items[i];
+  world.removeBody(it.body); root.remove(it.g);
+  it.g.traverse(o => { if (o.isMesh) o.geometry.dispose(); });
+  it.mats.forEach(m => m.dispose());
+  shred.items.splice(i, 1);
+}
+function startFeed(it) {
+  const b = it.body;
+  it.state = 'feed';
+  b.type = CANNON.Body.KINEMATIC; b.mass = 0; b.updateMassProperties();
+  b.collisionFilterMask = G_ITEM;
+  b.velocity.set(0, 0, 0); b.angularVelocity.set(0, 0, 0);
+  b.updateAABB();
+  it.h0 = Math.max(.05, b.aabb.upperBound.y - CUT_Y);
+  // la barra define el tamaño de salida: trozos más grandes = menos piezas y más esponjamiento
+  const BT = BAR_TYPES[shred.bar];
+  const bulk = (it.K.bulk ?? 2.8) * BT.bulk / 2.8;
+  it.sfx = shaftEffect(it.K, it.kind);
+  // nº de trozos para que su volumen geométrico real (con 45 % de huecos) iguale el volumen esponjado
+  const pool = it.K.pool === 'alu' ? aluChips : woodChips, cs = BT.chip * it.sfx.size, thk = BT.thick * (it.K.th ?? 1);
+  const vchip = 8 * pool.hx * pool.hy * pool.hz * 1.202 * cs ** 3 * thk / (1 - POROSITY);
+  it.total = clamp(Math.round(it.vol * bulk / vchip), 8, 1500);
+  it.per = it.vol * bulk / it.total; it.emitted = 0;
+  // cada partícula férrea representa 60 g: clavos, muelles, alambre de talón y herrajes
+  it.metalTotal = Math.min(60, Math.round(it.K.mass * it.K.metal / METAL_KG)); it.metalEmitted = 0;
+  it.mats.forEach(m => { m.clippingPlanes = [cutPlane]; m.clipShadows = true; m.side = THREE.DoubleSide; m.needsUpdate = true; });
+}
+function emitChip(it) {
+  const p = it.body.position, x = clamp(p.x, 3.5, 5.25) + rnd(.3), z = clamp(p.z, -.4, .4) + rnd(.3);
+  const hex = it.K.chips[Math.random() * it.K.chips.length | 0];
+  const BT = BAR_TYPES[shred.bar], sz = BT.chip * (it.sfx?.size ?? 1) * (.55 + Math.random() * .9), th = BT.thick * (it.K.th ?? 1);
+  const pool = it.K.pool === 'alu' ? aluChips : woodChips;
+  // cuanto más cerrada la barra, más material recircula y salta sobre los rotores
+  const mu = KIND_MU[it.kind];
+  if (Math.random() < BT.spray) pool.spawn(x, CUT_Y + .05, z, rnd(.6), .8 + Math.random() * 1.6, rnd(.6), it.per, hex, sz, th, mu);
+  else pool.spawn(x, 0.95 + Math.random() * .15, z, rnd(.3), -.5 - Math.random(), rnd(.3), it.per, hex, sz, th, mu);
+}
+function emitMetal(it) {
+  const p = it.body.position;
+  metalChips.spawn(clamp(p.x, 3.5, 5.25) + rnd(.3), 1.05, rnd(.35), rnd(.2), -.8, rnd(.2), METAL_VOL, METAL_COLS[Math.random() * 4 | 0]);
+}
+function updateItems(dt, working) {
+  const rotOn = state.rotors && working;
+  for (let i = shred.items.length - 1; i >= 0; i--) {
+    const it = shred.items[i], b = it.body, p = b.position;
+    if (it.state === 'free') {
+      b.updateAABB(); const a = b.aabb;
+      // los dientes enganchan la pieza en cuanto apoya o sobresale sobre los rotores
+      const onRotor = a.lowerBound.y < CUT_Y + .07 && a.upperBound.x > 3.42;
+      const overEdge = a.lowerBound.y < CUT_Y + .3 && a.upperBound.x > 3.25;
+      if ((onRotor || overEdge) && a.lowerBound.x < 5.35 && Math.abs(p.z) < 1 && p.y < 3.4) startFeed(it);
+      else if (p.y < 1.3) { it.state = 'lost'; it.t = 0; }
+      else if (p.y < 2.9 && p.x > .3 && p.x < 3.4 && Math.abs(p.z) < 1.1 && b.velocity.length() < .03) {
+        // pieza parada en el fondo de la tolva: empuje hacia los rotores (como la pala del operario)
+        it.t += dt;
+        if (it.t > 3) { it.t = 0; b.velocity.set(.7, .25, -p.z * .3); }
+      } else it.t = 0;
+    }
+    if (it.state === 'feed') {
+      if (rotOn) {
+        b.velocity.set((clamp(p.x, 3.65, 5.1) - p.x) * 1.6, -it.K.vf * BAR_TYPES[shred.bar].prod * it.sfx.vf, -p.z * 1.6);
+        it.jt -= dt;
+        if (it.jt <= 0) { it.jt = .12 + Math.random() * .15; b.angularVelocity.set(rnd(.7), rnd(.35), rnd(.7)); }
+      } else { b.velocity.set(0, 0, 0); b.angularVelocity.set(0, 0, 0); }
+      b.updateAABB();
+      const up = b.aabb.upperBound.y, prog = clamp(1 - (up - CUT_Y) / it.h0, 0, 1);
+      const done = up < CUT_Y - .01;
+      const want = done ? it.total : Math.floor(prog * it.total);
+      while (it.emitted < want) { emitChip(it); it.emitted++; }
+      const wantM = done ? it.metalTotal : Math.floor(prog * it.metalTotal);
+      while (it.metalEmitted < wantM) { emitMetal(it); it.metalEmitted++; }
+      if (done) { removeItem(i); continue; }
+    }
+    if (it.state === 'lost') { it.t += dt; if (it.t > 25) { removeItem(i); continue; } }
+    it.g.position.copy(p); it.g.quaternion.copy(b.quaternion);
+    if (it.state === 'feed' && rotOn) { it.g.position.x += rnd(.012); it.g.position.y += rnd(.01); it.g.position.z += rnd(.012); }
+  }
+}
+
+/* ---------- recorrido de astillas: rotor → cinta → tiro parabólico → acopio ---------- */
+const _cp = new THREE.Vector3(), _cq = new THREE.Quaternion(), _ce = new THREE.Euler(), _one = new THREE.Vector3(1, 1, 1), _cm = new THREE.Matrix4(), _lv = new THREE.Vector3();
+function beltPos(s, h, z, out) {
+  if (s < L0) { out.set(3.3 + s, 0.82 + h, z); return 0; }
+  const u = s - L0, a = shred.curIncl;
+  out.set(P1.x + u * Math.cos(a) - h * Math.sin(a), P1.y + u * Math.sin(a) + h * Math.cos(a), z);
+  return a;
+}
+const groundAt = (x, z) => Math.max(0, woodPile.heightAt(x, z), metalPile.heightAt(x, z));
+/* Trozos en reposo: se dibujan exactamente donde y como se pararon; no se mueven nunca más. */
+const _sm = new THREE.Matrix4(), _scol = new THREE.Color(), _yUp = new THREE.Vector3(0, 1, 0);
+class SettledLayer {
+  constructor(pool, max) {
+    this.max = max; this.next = 0; this.lo = Infinity; this.hi = -1; this.full = false;
+    this.mesh = new THREE.InstancedMesh(pool.mesh.geometry, pool.mesh.material, max);
+    this.mesh.frustumCulled = false; this.mesh.castShadow = true; this.mesh.receiveShadow = true;
+    const white = new THREE.Color(1, 1, 1);
+    for (let i = 0; i < max; i++) { this.mesh.setMatrixAt(i, ZERO_M); this.mesh.setColorAt(i, white); }
+    scene.add(this.mesh);
+  }
+  add(pos, quat, scl, r, g, b) {
+    const i = this.next; this.next = (this.next + 1) % this.max;
+    this.mesh.setMatrixAt(i, _sm.compose(pos, quat, scl));
+    this.mesh.setColorAt(i, _scol.setRGB(r, g, b));
+    if (i < this.lo) this.lo = i; if (i > this.hi) this.hi = i;
+  }
+  flush() {   // sube a la GPU solo el tramo de instancias nuevas
+    if (this.hi < 0) return;
+    for (const at of [this.mesh.instanceMatrix, this.mesh.instanceColor]) {
+      const w = at.itemSize; at.clearUpdateRanges(); at.addUpdateRange(this.lo * w, (this.hi - this.lo + 1) * w); at.needsUpdate = true;
+    }
+    this.lo = Infinity; this.hi = -1;
+  }
+  clear() {
+    for (let i = 0; i < this.max; i++) this.mesh.setMatrixAt(i, ZERO_M);
+    this.next = 0; this.lo = 0; this.hi = this.max - 1; this.flush();
+  }
+}
+const settledWood = new SettledLayer(woodChips, 60000);
+const settledAlu = new SettledLayer(aluChips, 12000);
+const settledFe = new SettledLayer(metalChips, 6000);
+
+const G = 9.81, _n3 = new THREE.Vector3(), _hv = new THREE.Vector3(), _qa = new THREE.Quaternion(), _qy = new THREE.Quaternion(), _ps = new THREE.Vector3();
+function surfNormal(x, z, out) {
+  const e = .045, fx = (groundAt(x + e, z) - groundAt(x - e, z)) / (2 * e), fz = (groundAt(x, z + e) - groundAt(x, z - e)) / (2 * e);
+  return out.set(-fx, 1, -fz).normalize();
+}
+const chipHalf = (pool, i, out) => { const s = pool.sc[i * 2]; return out.set(pool.hx * s, pool.hy * s * pool.sc[i * 2 + 1], pool.hz * s); };
+// contabiliza el material la primera vez que toca el acopio
+function account(pool, i, x, z) {
+  const s = pool.sc[i * 2], v = 8 * pool.hx * pool.hy * pool.hz * s * s * s * pool.sc[i * 2 + 1] / (1 - POROSITY);
+  if (woodPile.contains(x, z)) { woodPile.vol += v; if (pool.metal) shred.mixKg += METAL_KG; }
+  else if (metalPile.contains(x, z)) { metalPile.vol += v; if (pool.metal) shred.metalKg += METAL_KG; }
+}
+// choque contra la superficie: restitución + impulso de rozamiento de Coulomb (Δvt ≤ μk·(1+e)·|vn|)
+function chipImpact(pool, i, j) {
+  const P = pool.p, V = pool.v;
+  if (!pool.cnt[i]) { pool.cnt[i] = 1; account(pool, i, P[j], P[j + 2]); }
+  surfNormal(P[j], P[j + 2], _n3);
+  const vn = V[j] * _n3.x + V[j + 1] * _n3.y + V[j + 2] * _n3.z;
+  if (vn >= 0) return false;
+  const mu = pool.mu[i], e = (mu > .9 ? .22 : .12) + Math.random() * .08;
+  let tx = V[j] - vn * _n3.x, ty = V[j + 1] - vn * _n3.y, tz = V[j + 2] - vn * _n3.z;
+  const vt = Math.hypot(tx, ty, tz);
+  if (vt > 1e-6) { const k = Math.max(0, 1 - mu * .75 * (1 + e) * -vn / vt); tx *= k; ty *= k; tz *= k; }
+  const kick = -vn * .07;                      // una arista o una esquina del trozo desvía el rebote
+  tx += rnd(kick); tz += rnd(kick);
+  const out = -vn * e;
+  V[j] = tx + out * _n3.x; V[j + 1] = ty + out * _n3.y; V[j + 2] = tz + out * _n3.z;
+  return out > .6;                             // sale rebotado: sigue en vuelo
+}
+// reposo definitivo: postura alineada con la superficie y forma grabada en el acopio
+function freezeChip(pool, i, j) {
+  const x = pool.p[j], z = pool.p[j + 2];
+  surfNormal(x, z, _n3); chipHalf(pool, i, _hv);
+  _qa.setFromUnitVectors(_yUp, _n3).multiply(_qy.setFromAxisAngle(_yUp, pool.r[j + 1]));
+  const gy = groundAt(x, z);
+  _ps.set(x + _n3.x * _hv.y, gy + _n3.y * _hv.y, z + _n3.z * _hv.y);
+  const surf = woodPile.contains(x, z) ? woodPile : metalPile.contains(x, z) ? metalPile : null;
+  if (surf) surf.stamp(_ps, _qa, _hv);
+  const L = pool === aluChips ? settledAlu : pool.metal ? settledFe : settledWood, sz = pool.sc[i * 2];
+  L.add(_ps, _qa, _one.set(sz, sz * pool.sc[i * 2 + 1], sz), pool.c[j], pool.c[j + 1], pool.c[j + 2]);
+  pool.kill(i);
+}
+function updatePool(pool, dt, run, magOn) {
+  const P = pool.p, V = pool.v, R = pool.r, W = pool.w, S = pool.st;
+  let any = false;
+  for (let i = 0; i < pool.max; i++) {
+    const st = S[i]; if (!st) continue;
+    any = true; const j = i * 3;
+    if (st === 1) {                     // cae desde los rotores hasta la cinta
+      V[j + 1] -= 9.81 * dt;
+      P[j] += V[j] * dt; P[j + 1] += V[j + 1] * dt; P[j + 2] += V[j + 2] * dt;
+      if (P[j] < 3.42) { P[j] = 3.42; V[j] *= -.3; } else if (P[j] > 5.33) { P[j] = 5.33; V[j] *= -.3; }
+      if (Math.abs(P[j + 2]) > .8) { P[j + 2] = Math.sign(P[j + 2]) * .8; V[j + 2] *= -.3; }
+      R[j] += W[j] * dt; R[j + 1] += W[j + 1] * dt; R[j + 2] += W[j + 2] * dt;
+      if (P[j + 1] <= .82 + pool.h[i]) { S[i] = 2; pool.s[i] = P[j] - 3.3; }
+    } else if (st === 2) {              // viaja sobre la banda
+      if (run) pool.s[i] += BELT_V * dt;
+      const s = pool.s[i];
+      if (s >= L0 + L1) {
+        const a = beltPos(L0 + L1, pool.h[i], P[j + 2], _cp);
+        P[j] = _cp.x; P[j + 1] = _cp.y + .04;
+        V[j] = BELT_V * Math.cos(a) + rnd(.15); V[j + 1] = BELT_V * Math.sin(a) + rnd(.15); V[j + 2] = rnd(.25);
+        S[i] = 3;
+      } else {
+        const a = beltPos(s, pool.h[i], P[j + 2], _cp);
+        P[j] = _cp.x; P[j + 1] = _cp.y; R[j] = 0; R[j + 2] = a;
+        if (pool.metal && magOn && s > L0 + .8 && s < L0 + 1.9) {
+          _lv.set(P[j], P[j + 1], P[j + 2]); gMag.worldToLocal(_lv);
+          V[j] = clamp(_lv.x, -.36, .36); V[j + 1] = _lv.y; V[j + 2] = _lv.z; S[i] = 4;
+        }
+      }
+    } else if (st === 3) {              // vuelo libre (tiro parabólico o rebote)
+      V[j + 1] -= G * dt; V[j] *= 1 - .05 * dt; V[j + 2] *= 1 - .05 * dt;
+      P[j] += V[j] * dt; P[j + 1] += V[j + 1] * dt; P[j + 2] += V[j + 2] * dt;
+      R[j] += W[j] * dt; R[j + 1] += W[j + 1] * dt; R[j + 2] += W[j + 2] * dt;
+      chipHalf(pool, i, _hv);
+      const gnd = groundAt(P[j], P[j + 2]);
+      if (P[j + 1] <= gnd + _hv.y) {
+        P[j + 1] = gnd + _hv.y;
+        if (!chipImpact(pool, i, j)) { S[i] = 7; pool.s[i] = 0; pool.h[i] = 0; }
+        W[j] *= .4; W[j + 1] *= .4; W[j + 2] *= .4;
+      }
+    } else if (st === 7) {              // deslizamiento sobre el acopio con rozamiento de Coulomb
+      const nsub = dt > .02 ? 2 : 1, h = dt / nsub, mu = pool.mu[i];
+      let frozen = false;
+      for (let k = 0; k < nsub && !frozen; k++) {
+        surfNormal(P[j], P[j + 2], _n3);
+        const ny = _n3.y;
+        const vn = V[j] * _n3.x + V[j + 1] * _n3.y + V[j + 2] * _n3.z;
+        V[j] -= vn * _n3.x; V[j + 1] -= vn * _n3.y; V[j + 2] -= vn * _n3.z;
+        // componente de la gravedad paralela a la superficie: g − (g·n)·n
+        const gx = G * ny * _n3.x, gy = -G + G * ny * ny, gz = G * ny * _n3.z, gt = Math.hypot(gx, gy, gz);
+        const sp = Math.hypot(V[j], V[j + 1], V[j + 2]);
+        if (sp < .05 && gt <= mu * G * ny) {   // adherencia estática: tanθ ≤ μs
+          V[j] = V[j + 1] = V[j + 2] = 0; pool.h[i] += h;
+          if (pool.h[i] > .12) frozen = true;
+        } else {
+          pool.h[i] = 0;
+          V[j] += gx * h; V[j + 1] += gy * h; V[j + 2] += gz * h;
+          const s2 = Math.hypot(V[j], V[j + 1], V[j + 2]), fr = mu * .75 * G * ny * h;   // rozamiento dinámico μk = 0,75·μs
+          if (s2 <= fr) { V[j] = V[j + 1] = V[j + 2] = 0; } else { const f = 1 - fr / s2; V[j] *= f; V[j + 1] *= f; V[j + 2] *= f; }
+          P[j] += V[j] * h; P[j + 2] += V[j + 2] * h;
+        }
+      }
+      pool.s[i] += dt;
+      if (frozen || pool.s[i] > 6) { freezeChip(pool, i, j); continue; }
+      surfNormal(P[j], P[j + 2], _n3); chipHalf(pool, i, _hv);
+      P[j + 1] = groundAt(P[j], P[j + 2]) + _hv.y * _n3.y;
+      _qa.setFromUnitVectors(_yUp, _n3).multiply(_qy.setFromAxisAngle(_yUp, R[j + 1]));
+      const sz = pool.sc[i * 2];
+      _cp.set(P[j], P[j + 1], P[j + 2]); _one.set(sz, sz * pool.sc[i * 2 + 1], sz);
+      pool.mesh.setMatrixAt(i, _cm.compose(_cp, _qa, _one));
+      continue;
+    } else {                            // 4: atraído por el imán · 5: arrastrado por la banda del imán
+      if (st === 4) { V[j + 1] += 3.2 * dt; if (V[j + 1] >= -.17) { V[j + 1] = -.17; S[i] = 5; } }
+      else if (magOn) V[j + 2] += MAG_V * dt;
+      _lv.set(V[j], V[j + 1], V[j + 2]); gMag.localToWorld(_lv);
+      P[j] = _lv.x; P[j + 1] = _lv.y; P[j + 2] = _lv.z;
+      if (!magOn || V[j + 2] > 1.12) {
+        V[j] = 0; V[j + 1] = -.2; V[j + 2] = magOn ? MAG_V : 0; S[i] = 3;
+      }
+    }
+    _cp.set(P[j], P[j + 1], P[j + 2]); _cq.setFromEuler(_ce.set(R[j], R[j + 1], R[j + 2]));
+    const sz = pool.sc[i * 2]; _one.set(sz, sz * pool.sc[i * 2 + 1], sz);
+    pool.mesh.setMatrixAt(i, _cm.compose(_cp, _cq, _one));
+  }
+  if (any) pool.mesh.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- ciclo automático: bajar caja → cargar → bascular → triturar ---------- */
+function setBin(up) { state.binUp = up; setPressed('#tBin', up); }
+function autoUpdate(dt) {
+  if (!shred.auto) return;
+  shred.t += dt;
+  const go = ph => { shred.phase = ph; shred.t = 0; };
+  switch (shred.phase) {
+    case 'lower': if (state.binDeg <= .01 && shred.t > .4) { dropBatch(); go('load'); } break;
+    case 'load': if (!shred.queue.length && shred.t > 4.5) { setBin(true); go('tip'); } break;
+    case 'tip': if (state.binDeg >= 65.9 && shred.t > 5) go('feed'); break;
+    case 'feed': {
+      const waiting = shred.items.filter(it => it.state === 'free').length;
+      if ((waiting === 0 && shred.t > 1.5) || shred.t > 16) { setBin(false); go('lower'); }
+      break;
+    }
+  }
+}
+function ensureRunning() {
+  if (!state.rotors) { state.rotors = true; setPressed('#tRot', true); }
+  if (!state.belt) { state.belt = true; setPressed('#tBelt', true); }
+}
+function setShred(on) {
+  if (on && (!shred.ready || state.modeTarget !== 0)) return;
+  shred.auto = on; setPressed('#tShred', on);
+  if (on) { ensureRunning(); setBin(false); shred.phase = 'lower'; shred.t = 0; }
+}
+function shredReset() {
+  setShred(false);
+  shred.queue.length = 0;
+  if (world) for (let i = shred.items.length - 1; i >= 0; i--) removeItem(i);
+  woodChips.clear(); metalChips.clear(); aluChips.clear();
+}
+function shredUpdate(dt, working, inclRad, flapRad) {
+  shred.curIncl = inclRad;
+  if (shred.ready) {
+    for (let k = shred.queue.length - 1; k >= 0; k--) {
+      const q = shred.queue[k]; q.t -= dt;
+      if (q.t <= 0) { spawnItem(q.kind, q.x, q.y, q.z); shred.queue.splice(k, 1); }
+    }
+    const ang = -flapRad;
+    binBody.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 0, 1), ang);
+    binBody.angularVelocity.set(0, 0, dt > 0 ? (ang - shred.prevAng) / dt : 0);
+    shred.prevAng = ang;
+    if (shred.items.length) world.step(1 / 120, dt, 8);
+    updateItems(dt, working);
+    autoUpdate(dt);
+  }
+  updatePool(woodChips, dt, state.belt && working, state.mag && working);
+  updatePool(metalChips, dt, state.belt && working, state.mag && working);
+  updatePool(aluChips, dt, state.belt && working, state.mag && working);
+  settledWood.flush(); settledAlu.flush(); settledFe.flush();
+  shred.statT += dt; shred.clock += dt;
+  if (shred.statT > .25 && shred.ready) {
+    shred.statT = 0;
+    // rendimiento: volumen suelto acumulado en los últimos 30 s, expresado en m³/h
+    const S = shred.samples; S.push([shred.clock, woodPile.vol]);
+    while (S.length > 2 && S[0][0] < shred.clock - 30) S.shift();
+    const span = S[S.length - 1][0] - S[0][0];
+    const rate = span > 5 ? (S[S.length - 1][1] - S[0][1]) / span * 3600 : 0;
+    const f = (n, d) => n.toFixed(d).replace('.', ',');
+    $('#prod').textContent = `Acopio ${f(woodPile.vol, 2)} m³ · ${f(rate, 0)} m³/h · Fe ${f(shred.metalKg, 1)} kg` + (shred.mixKg > 0 ? ` · Fe en astilla ${f(shred.mixKg, 1)} kg` : '');
+  }
+}
+function updateShaftOut() {
+  const T = SHAFT_TYPES[shred.shaft], out = $('#shaftOut');
+  const bad = shred.shaft === 'alligator' && !['wood', 'green'].includes(shred.stream);
+  const light = shred.shaft === 'helical' && !['tire', 'alu', 'green'].includes(shred.stream);
+  out.textContent = bad ? 'Alligator: solo madera · rendimiento 45 %'
+    : light ? 'Pensado para alta densidad · rendimiento 85 %'
+    : shred.shaft === 'helical' ? 'Alta densidad · rendimiento 130 %' : T.use;
+  out.style.color = bad ? '#ff9b6a' : light ? '#f3cd1c' : '';
+}
+function setStream(k) {
+  if (!STREAMS[k]) return;
+  shred.stream = k;
+  document.querySelectorAll('[data-stream]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stream === k)));
+  updateShaftOut();
+}
+function setShaft(type, fly = true) {
+  const T = SHAFT_TYPES[type]; if (!T) return;
+  shred.shaft = type;
+  shafts.forEach(({ dir, off, content }) => buildShaftContent(content, dir, off, type));
+  gRotor.userData.part.info = `Ejes ${T.label} · ${T.info} · ejes de 2 000 mm`;
+  document.querySelectorAll('[data-shaft]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.shaft === type)));
+  $('#specShaft').textContent = T.label;
+  updateShaftOut();
+  if (fly) goView('rotor');
+}
+document.querySelectorAll('[data-shaft]').forEach(b => b.addEventListener('click', () => setShaft(b.dataset.shaft)));
+document.querySelectorAll('[data-stream]').forEach(b => b.addEventListener('click', () => setStream(b.dataset.stream)));
+function setBar(type, fly = true) {
+  const BT = BAR_TYPES[type]; if (!BT) return;
+  shred.bar = type;
+  gComb.visible = type === 'comb'; gGrate.visible = type === 'grate';
+  gBar.userData.part.info = `${BT.label} · granulometría ${BT.size} · producción ${Math.round(BT.prod * 100)} %`;
+  document.querySelectorAll('[data-bar]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bar === type)));
+  $('#barOut').textContent = `Producción ${Math.round(BT.prod * 100)} %`;
+  $('#specBar').textContent = `${BT.label.split(' ').slice(-1)[0].replace(/[()]/g, '').replace(/^\w/, c => c.toUpperCase())} · ${BT.size.replace(' mm', '')}`;
+  shred.samples.length = 0;
+  if (fly) {
+    if (!state.xray) { state.xray = true; setPressed('#tXray', true); setXray(true); }
+    goView('bar');
+  }
+}
+document.querySelectorAll('[data-bar]').forEach(b => b.addEventListener('click', () => setBar(b.dataset.bar)));
+setBar('simple', false);
+$('#tShred').addEventListener('click', () => setShred(!shred.auto));
+$('#bDrop').addEventListener('click', () => { ensureRunning(); dropBatch(); });
+$('#bClear').addEventListener('click', () => {
+  woodPile.clear(); metalPile.clear(); settledWood.clear(); settledAlu.clear(); settledFe.clear();
+  for (const pl of [woodChips, aluChips, metalChips]) { for (let i = 0; i < pl.max; i++) if (pl.st[i] === 3 || pl.st[i] === 7) pl.kill(i); pl.mesh.instanceMatrix.needsUpdate = true; }
+  shred.metalKg = 0; shred.mixKg = 0;
+});
+import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js').then(mod => {
+  CANNON = mod; initPhysics(); shred.ready = true;
+  $('#tShred').disabled = false; $('#bDrop').disabled = false;
+  $('#prod').textContent = 'Acopio 0,00 m³ · Fe 0,0 kg';
+}).catch(() => { $('#prod').textContent = 'Física no disponible'; });
+
+/* redimensionado */
+function onResize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); labelRenderer.setSize(w, h);
+}
+addEventListener('resize', onResize);
+
+/* bucle */
+const clock = new THREE.Clock();
+const va = new THREE.Vector3(), vb = new THREE.Vector3();
+let first = true;
+updateDims(state.angle); setDims(false); updateAngleOut();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  // modo trabajo ↔ transporte
+  const step = dt / 3.2;
+  if (state.p !== state.modeTarget) {
+    state.p = state.modeTarget > state.p ? Math.min(1, state.p + step) : Math.max(0, state.p - step);
+    if (state.p === 0 && state.dims) setDims(true);
+  }
+  const p = state.p;
+  const binTarget = state.binUp ? 66 : 0;
+  if (state.binDeg !== binTarget) {
+    const st = 20 * dt;
+    state.binDeg = state.binDeg < binTarget ? Math.min(binTarget, state.binDeg + st) : Math.max(binTarget, state.binDeg - st);
+  }
+  const flapDeg = state.binDeg * (1 - smooth(clamp(p / 0.4, 0, 1)));
+  const inclDeg = state.angle + (33 - state.angle) * smooth(clamp((p - 0.3) / 0.3, 0, 1));
+  const foldDeg = 146 * easeIO(clamp((p - 0.42) / 0.58, 0, 1));
+  gFlap.rotation.z = -flapDeg * DEG;
+  incl.rotation.z = inclDeg * DEG;
+  head.rotation.z = foldDeg * DEG;
+  const working = p < 0.001;
+  if (state.rotors && working) shafts.forEach(({ sh, dir }) => { sh.rotation.x += dir * 1.5 * dt; });
+  if (state.belt && working) beltTex.offset.x -= 1.6 * dt / 0.6;
+  if (state.mag && working) { magS += 1.1 * dt; placeMagCleats(); }
+  if (state.rotors || state.belt) fan.rotation.x += 16 * dt;
+
+  root.updateMatrixWorld(true);
+  for (const r of rams) { r.a.getWorldPosition(va); r.b.getWorldPosition(vb); r.r.update(va, vb); }
+  shredUpdate(dt, working, inclDeg * DEG, flapDeg * DEG);
+
+  if (tween) {
+    tween.k = Math.min(1, tween.k + dt / tween.dur);
+    const e = easeIO(tween.k);
+    controls.target.lerpVectors(tween.t0, tween.t1, e);
+    _sph.set(tween.r0 + (tween.r1 - tween.r0) * e, tween.ph0 + (tween.ph1 - tween.ph0) * e, tween.th0 + tween.dth * e);
+    camera.position.copy(controls.target).add(_off.setFromSpherical(_sph));
+    if (tween.k >= 1) tween = null;
+  }
+  keyNav(dt);
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+  if (first) { first = false; $('#loading').hidden = true; goView('iso'); }
+}
+renderer.setAnimationLoop(frame);
+</script>
+
+</html>

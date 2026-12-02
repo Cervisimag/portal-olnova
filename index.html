@@ -22,12 +22,13 @@ small{display:block;font-size:12px;margin-top:2px;opacity:.85}.up{color:var(--up
 @media(max-width:600px){.comp{grid-template-columns:1fr auto}.comp label:first-child{grid-column:1/-1}td,th{padding:6px;font-size:13px;min-width:100px}td:first-child,th:first-child{min-width:90px}}
 a{color:var(--n)}@media(prefers-color-scheme:dark){a{color:var(--r)}}
 .viewer iframe{width:100%;height:calc(100vh - 70px);border:0;background:#fff;border-radius:8px}#viewer{position:fixed;inset:0;z-index:9;background:#000d;padding:12px 16px;margin:0}#viewer a{color:#fff}
+.simf iframe{display:block;width:100%;height:calc(100vh - 210px);min-height:480px;border:0;border-radius:8px;background:#14171a}
 footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.75}h2{border-left:5px solid var(--r);padding-left:8px}.filter{max-width:360px;margin:8px 0}
 @media print{nav,.ctl,#viewer,.filter,.noprint{display:none!important}body,:root{background:#fff;color:#000;--c:#fff;--t:#000}main>div[hidden]{display:none}th{background:#191919!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td:first-child,th:first-child{position:static}.tw{overflow:visible}td,th{min-width:0;font-size:11px}footer{opacity:1}}
 </style>
 <header><span class=brand>OLNOVA<span>.</span></span><img src="img/logo_cervisimag.png" alt="Cervisimag"></header>
-<nav><button data-v=cat class=on>Catálogo</button><button data-v=cmp>Comparador</button><button data-v=pres>Presentaciones</button></nav>
-<main><div id=cat></div><div id=cmp hidden></div><div id=pres hidden></div></main>
+<nav><button data-v=cat class=on>Catálogo</button><button data-v=cmp>Comparador</button><button data-v=pres>Presentaciones</button><button data-v=sim>Simulador 3D</button></nav>
+<main><div id=cat></div><div id=cmp hidden></div><div id=pres hidden></div><div id=sim hidden><h2>Simulador 3D · OLNOVA 75 DK</h2><p>Modelo a escala real con física: elige material, tipo de ejes y barra quebrantadora, y míralo triturar. Arrastra para girar, rueda para zoom.</p><p><a class=btn href="simulador/75dk.html" target=_blank rel=noopener>Abrir a pantalla completa</a></p><div class=simf><iframe title="Simulador 3D de la OLNOVA 75 DK" allow="fullscreen"></iframe></div></div></main>
 <div id=viewer class=viewer hidden><p><button class="btn vclose">Cerrar visor</button> <a class=vopen target=_blank>Abrir en pestaña nueva</a></p><iframe allowfullscreen title="Visor de documentos"></iframe></div>
 <footer>Datos técnicos orientativos, recopilados de las fichas y webs públicas de cada fabricante (OLNOVA y competencia). Pueden variar según versión, configuración y mercado; confirme siempre con la ficha oficial antes de tomar una decisión. Marcas y modelos pertenecen a sus respectivos propietarios. Última actualización: <span id=upd></span>.</footer>
 <script src="data/data.js"></script>
@@ -46,7 +47,7 @@ const fvp=p=>p?p.v.toLocaleString('es-ES')+' '+p.u:'—';
 
 // Catálogo OLNOVA por tipo de accionamiento/montaje
 const MOUNTS=[['Orugas','Sobre orugas (DK)'],['Multilift','Multilift (D)'],['Estacionaria','Estacionarias (E y SE)']];
-const card=m=>`<div class=card><h3>${esc(m.model)}</h3>${fvp(pw(m))} · ${(m.weight_kg/1000).toLocaleString('es-ES')} t<br>Ejes: ${esc(m.rpm_text)}<p>${esc(m.desc)}</p><p>${m.pdf?`<a href="${m.pdf}" data-p="${m.pdf}">Ver ficha técnica</a>`:`<a href="${m.url}" target=_blank rel=noopener>Ver en olnova.eu</a>`} · <a href="#" data-c="${esc(m.model)}">Comparar</a></p></div>`;
+const card=m=>`<div class=card><h3>${esc(m.model)}</h3>${fvp(pw(m))} · ${(m.weight_kg/1000).toLocaleString('es-ES')} t<br>Ejes: ${esc(m.rpm_text)}<p>${esc(m.desc)}</p><p>${m.pdf?`<a href="${m.pdf}" data-p="${m.pdf}">Ver ficha técnica</a>`:`<a href="${m.url}" target=_blank rel=noopener>Ver en olnova.eu</a>`} · <a href="#" data-c="${esc(m.model)}">Comparar</a>${m.model=='OLNOVA 75 DK'?' · <a href="#sim" data-s=1>Ver en 3D</a>':''}</p></div>`;
 $('#cat').innerHTML=filt+MOUNTS.map(([k,t])=>`<section><h2>${t}</h2><div class=grid>`+OL.filter(m=>m.mount==k).map(card).join('')+'</div></section>').join('');
 
 // Comparador: OLNOVA frente a marcas de la competencia (datos en data/tech/<marca>.json)
@@ -138,9 +139,10 @@ getJ('data/presentaciones.json').then(p=>{const a=p.t||[];$('#pres').innerHTML='
 $('#upd').textContent=new Date(document.lastModified).toLocaleDateString('es-ES');
 
 // Navegación
-function show(v){['cat','cmp','pres'].forEach(id=>$('#'+id).hidden=id!=v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+function show(v){['cat','cmp','pres','sim'].forEach(id=>$('#'+id).hidden=id!=v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+ const f=$('#sim iframe');if(v=='sim'&&!f.getAttribute('src'))f.src='simulador/75dk.html'} // el simulador (WebGL) solo se carga al abrir su pestaña
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-show('cat');
+show(location.hash=='#sim'?'sim':'cat');
 
 // Buscador del catálogo
 document.addEventListener('input',e=>{if(!e.target.classList.contains('filter'))return;const t=e.target.value.trim().toLowerCase(),box=e.target.parentElement;
@@ -151,6 +153,7 @@ const vsrc=f=>/\.pptx?$/.test(f)?'https://view.officeapps.live.com/op/embed.aspx
 const closeV=()=>{$('#viewer iframe').src='about:blank';$('#viewer').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeV()});
 document.addEventListener('click',e=>{const t=e.target,p=t.dataset?.p,c=t.dataset?.c;
+ if(t.dataset?.s){e.preventDefault();show('sim');return}
  if(p){e.preventDefault();const v=$('#viewer');v.querySelector('iframe').src=vsrc(p);v.querySelector('.vopen').href=p;v.hidden=false;return}
  if(t.classList.contains('vclose'))return closeV();
  if(c){e.preventDefault();cmp.set(c);show('cmp')}});
