@@ -36,7 +36,8 @@ footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.75}h2{b
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]); // no-cache: revalida con el servidor
-const BR=["Arjes","Doppstadt","Edge","Eggersmann","Hammel","Pronar","Tana","Terex Ecotec"];   // marcas con modelos que cumplen potencia, peso y tolva
+const BRB=["Arjes","Doppstadt","Edge","Eggersmann","Hammel","Haas","Komptech","Pronar","Tana","Terex Ecotec","Untha","Weima"]; // todas las marcas de la competencia
+let BR=[]; // marcas con al menos un modelo (se rellena al cargar los datos)
 const OLM=Object.fromEntries(OL.map(m=>[m.model,m]));
 const filt='<input class=filter type=search placeholder="Buscar modelo…" aria-label="Buscar modelo">';
 // Potencia: diésel en CV, eléctrica en kW (la comparación interna sigue en kW)
@@ -75,7 +76,7 @@ function makeCmp(root){
   const b=row.querySelector('.bs').value,z=zref(),zm=z.power_kw;
   const d=c=>c.power_kw&&zm?Math.abs(c.power_kw-zm)/zm:9;
   const list=CT.filter(c=>c.brand==b).sort((x,y)=>d(x)-d(y));
-  const opt=c=>`<option value="${CT.indexOf(c)}">${d(c)<=TOL?'★ ':''}${esc(c.model)}${c.power_kw?` (${fvp(pw(c))})`:''}`;
+  const opt=c=>`<option value="${CT.indexOf(c)}">${d(c)<=TOL?'★ ':''}${esc(c.model)}${c.power_kw?` (${fvp(pw(c))})`:''}${c.parcial?' · datos parciales':''}`;
   const s=row.querySelector('.cs');s.innerHTML=TIPOS.map(t=>{const a=list.filter(c=>(c.category||'Sin clasificar')==t);return a.length?`<optgroup label="${t}">`+a.map(opt).join('')+'</optgroup>':''}).join('');
   if(pick!=null)s.value=pick;
  }
@@ -122,8 +123,11 @@ function makeCmp(root){
   if(t.classList.contains('del')){t.closest('.comp').remove();upd();render()}
   if(t.classList.contains('share')){const u=location.href.split('#')[0]+link();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{t.textContent='Enlace copiado ✓';setTimeout(()=>t.textContent='Copiar enlace',2000)},()=>prompt('Copia este enlace:',u))}
   if(t.classList.contains('print'))print()});
- Promise.all(BR.map(b=>getJ(`data/tech/${b.toLowerCase().replace(/ /g,"-")}.json`))).then(a=>{
-  CT=a.flat().filter(c=>c.power_kw&&c.weight_kg&&c.hopper_m3); // solo modelos con potencia, peso y tolva
+ const slug=b=>b.toLowerCase().replace(/ /g,"-");
+ Promise.all([...BRB.map(b=>getJ(`data/tech/${slug(b)}.json`)),...BRB.map(b=>getJ(`data/tech-parciales/${slug(b)}.json`))]).then(a=>{
+  const n=BRB.length; // completos: potencia, peso y tolva; parciales: el resto de configuraciones publicadas, marcadas
+  CT=a.slice(0,n).flat().concat(a.slice(n).flat());
+  BR=BRB.filter(b=>CT.some(c=>c.brand==b));
   // enlace compartido: #c/OLNOVA%2075%20DK/Doppstadt|DW3060/...
   const h=location.hash.slice(1).split('/').map(decodeURIComponent);
   if(h[0]=='c'&&OLM[h[1]]){q('.zs').value=h[1];h.slice(2,2+MAXC).filter(Boolean).forEach(x=>{const [b,m]=x.split('|'),i=CT.findIndex(c=>c.brand==b&&c.model==m);if(i>=0)addRow(b,i)});show('cmp')}

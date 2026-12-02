@@ -1,0 +1,2285 @@
+[
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 3400 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21100,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 250/330 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 3842 mm a 35° (hook). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 3400 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23900,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 250/330 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4250 mm a 35° (trailer). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 3400 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 25000,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 250/330 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4151 mm a 35° (track). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 3400 S [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21900,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 250/330 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 3842 mm a 35° (hook). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 3400 S [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24700,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 250/330 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4250 mm a 35° (trailer). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 3400 S [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 25800,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 250/330 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4151 mm a 35° (track). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 5000 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21300,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 340/460 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 3842 mm a 35° (hook). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 5000 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24100,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 340/460 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4250 mm a 35° (trailer). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 5000 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 25200,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 340/460 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4151 mm a 35° (track). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 5000 S [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22100,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 32 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 340/460 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 3842 mm a 35° (hook). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 5000 S [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24900,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 32 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 340/460 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4250 mm a 35° (trailer). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 5000 S [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 26000,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 32 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 340/460 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4151 mm a 35° (track). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 6000 S [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22600,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "Max. 37 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 447/608 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 3842 mm a 35° (hook). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 6000 S [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 25500,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "Max. 37 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 447/608 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4250 mm a 35° (trailer). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator mobile 6000 S [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 26500,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "Max. 37 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-mobile/",
+  "notes": "Web Komptech (ficha Terminator mobile, Caterpillar): potencia 447/608 (kW/hp). Peso según equipamiento (publicado 'depending on equipment'). Altura de descarga 4151 mm a 35° (track). Diámetro de tambor 1050 mm y longitud 3000 mm (tambor, no eje). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Modelos S: accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator xtron mobile [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22100,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1170.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 90.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-xtron-mobile/",
+  "notes": "Web Komptech (Terminator xtron mobile, Caterpillar): 340/460 kW/hp. Rodillo máx. 29 min-1, diámetro 1170 mm, longitud 3000 mm. Altura de descarga 3842 mm a 35° (hook). Peso según equipamiento. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-xtron-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator xtron mobile [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24900,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1170.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 90.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-xtron-mobile/",
+  "notes": "Web Komptech (Terminator xtron mobile, Caterpillar): 340/460 kW/hp. Rodillo máx. 29 min-1, diámetro 1170 mm, longitud 3000 mm. Altura de descarga 4250 mm a 35° (trailer). Peso según equipamiento. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-xtron-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator xtron mobile [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 26000,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1170.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 90.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-xtron-mobile/",
+  "notes": "Web Komptech (Terminator xtron mobile, Caterpillar): 340/460 kW/hp. Rodillo máx. 29 min-1, diámetro 1170 mm, longitud 3000 mm. Altura de descarga 4151 mm a 35° (track). Peso según equipamiento. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: publicado 'hasta siete metros cúbicos' (web) / 'más de siete metros cúbicos' (folleto); se registra 7 m³ como cifra publicada. Accionamiento de tambor por ambos lados. Fuente: https://www.komptech.com/en/products/terminator-xtron-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 3400 [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21100,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 160 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 3709 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 3400 [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23900,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 160 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4250 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 3400 [Track]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Track (orugas)",
+  "weight_kg": 25000,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 160 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4151 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 3400 S [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21900,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "Max. 27 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 160 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 3709 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 3400 S [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24700,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "Max. 27 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 160 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4250 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 3400 S [Track]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Track (orugas)",
+  "weight_kg": 25800,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "Max. 27 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 160 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4151 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 5000 [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21300,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 220 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 3709 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 5000 [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24100,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 220 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4250 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 5000 [Track]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Track (orugas)",
+  "weight_kg": 25200,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 220 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4151 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Accionamiento de tambor por un lado. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 5000 S [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22100,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 220 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 3709 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 5000 S [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24900,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 220 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4250 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 5000 S [Track]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Track (orugas)",
+  "weight_kg": 26000,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 220 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4151 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 6000 S [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22600,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "Max. 38 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 280 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 3709 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 6000 S [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 25500,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "Max. 38 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 280 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4250 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile 6000 S [Track]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Track (orugas)",
+  "weight_kg": 26500,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "Max. 38 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 280 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4151 mm a 35°. Diámetro de tambor 1050 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo S: accionamiento de tambor por ambos lados. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile xtron [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22600,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1170.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 280 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 3709 mm a 35°. Diámetro de tambor (xtron) 1170 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo xtron: equipado con unidad V (xtron); 6000 S y xtron comparten potencia y peso en folleto. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile xtron [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 25500,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1170.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 280 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4250 mm a 35°. Diámetro de tambor (xtron) 1170 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo xtron: equipado con unidad V (xtron); 6000 S y xtron comparten potencia y peso en folleto. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator e-mobile xtron [Track]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Track (orugas)",
+  "weight_kg": 26500,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "Max. 29 min-1",
+  "shaft_diameter_mm": 1170.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf",
+  "notes": "Folleto Terminator e-mobile (Q2 2026, PDF): potencia 280 kW, motor asíncrono eléctrico (sin marca publicada). Altura de descarga 4151 mm a 35°. Diámetro de tambor (xtron) 1170 mm. Web Terminator e-mobile difiere: descarga Hook 3842 mm, longitud/diámetro de tambor 2820/610 mm, velocidades 30/27/29/29/38; se usa el folleto. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Modelo xtron: equipado con unidad V (xtron); 6000 S y xtron comparten potencia y peso en folleto. Fuentes: https://www.komptech.com/wp-content/uploads/2024/09/terminator-e-mobile-e-04-2024-web-lq.pdf ; https://www.komptech.com/en/products/terminator-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator stationary 2200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 15100,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 132.0,
+  "power_text": "132 kW",
+  "rpm_text": "max. 27 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 30.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-stationary/",
+  "notes": "Web Komptech (Terminator stationary, motor asíncrono eléctrico, 132 kW). Tambor 3000 x 1050 mm. Peso de equipamiento (t) según web. Altura de descarga, tolva y tamaño de entrada no publicados en la web para esta gama estacionaria. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator stationary 3400",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 15500,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-stationary/",
+  "notes": "Web Komptech (Terminator stationary, motor asíncrono eléctrico, 160 kW). Tambor 3000 x 1050 mm. Peso de equipamiento (t) según web. Altura de descarga, tolva y tamaño de entrada no publicados en la web para esta gama estacionaria. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator stationary 3400 S",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 16500,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "max. 27 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 50.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-stationary/",
+  "notes": "Web Komptech (Terminator stationary, motor asíncrono eléctrico, 160 kW). Tambor 3000 x 1050 mm. Peso de equipamiento (t) según web. Altura de descarga, tolva y tamaño de entrada no publicados en la web para esta gama estacionaria. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator stationary 5000",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 15800,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "max. 29 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-stationary/",
+  "notes": "Web Komptech (Terminator stationary, motor asíncrono eléctrico, 220 kW). Tambor 3000 x 1050 mm. Peso de equipamiento (t) según web. Altura de descarga, tolva y tamaño de entrada no publicados en la web para esta gama estacionaria. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator stationary 6000 S",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 17100,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "max. 38 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-stationary/",
+  "notes": "Web Komptech (Terminator stationary, motor asíncrono eléctrico, 280 kW). Tambor 3000 x 1050 mm. Peso de equipamiento (t) según web. Altura de descarga, tolva y tamaño de entrada no publicados en la web para esta gama estacionaria. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct stationary 1700",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 13600,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 75.0,
+  "power_text": "75 kW",
+  "rpm_text": "14/10 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 15.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-stationary/",
+  "notes": "Web Komptech (Terminator direct stationary, accionamiento mecánico del tambor, motor asíncrono). Potencia 75 kW. Velocidades de tambor según web: 14/10 min-1 (dos velocidades, sin más detalle). Tambor 3000 x 1050 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct stationary 2200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 13600,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 132.0,
+  "power_text": "132 kW",
+  "rpm_text": "17/13 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 20.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-stationary/",
+  "notes": "Web Komptech (Terminator direct stationary, accionamiento mecánico del tambor, motor asíncrono). Potencia 132 kW. Velocidades de tambor según web: 17/13 min-1 (dos velocidades, sin más detalle). Tambor 3000 x 1050 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct stationary 3400",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 14000,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "19/14 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 30.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-stationary/",
+  "notes": "Web Komptech (Terminator direct stationary, accionamiento mecánico del tambor, motor asíncrono). Potencia 160 kW. Velocidades de tambor según web: 19/14 min-1 (dos velocidades, sin más detalle). Tambor 3000 x 1050 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct stationary 5000 S",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 15300,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "2 x 110 kW",
+  "rpm_text": "20/14 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-stationary/",
+  "notes": "Web Komptech (Terminator direct stationary, accionamiento mecánico del tambor, motor asíncrono). Potencia 2 x 110 kW. Velocidades de tambor según web: 20/14 min-1 (dos velocidades, sin más detalle). Tambor 3000 x 1050 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct stationary 6000 S",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 15800,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 320.0,
+  "power_text": "2 x 160 kW",
+  "rpm_text": "28/20 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 75.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-stationary/",
+  "notes": "Web Komptech (Terminator direct stationary, accionamiento mecánico del tambor, motor asíncrono). Potencia 2 x 160 kW. Velocidades de tambor según web: 28/20 min-1 (dos velocidades, sin más detalle). Tambor 3000 x 1050 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct SL stationary 5200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 16800,
+  "engine": "Synchronous reluctance motor",
+  "power_kw": 220.0,
+  "power_text": "2 x 110 kW",
+  "rpm_text": "max. 30 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-sl-stationary/",
+  "notes": "Web Komptech (Terminator direct SL stationary, accionamiento eléctrico todo eléctrico con control SL): motor de reluctancia síncrona, 2 x 110 kW. Velocidad de tambor máx. 30 min-1. Tambor 3000 x 1050 mm. Accionamiento de tambor por ambos lados. Altura de descarga, tolva y tamaño de entrada no publicados. Alimentación 3 x 2 m citada en web (no es volumen de tolva). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-sl-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Terminator direct SL stationary 6200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 17100,
+  "engine": "Synchronous reluctance motor",
+  "power_kw": 264.0,
+  "power_text": "2 x 132 kW",
+  "rpm_text": "max. 30 min-1",
+  "shaft_diameter_mm": 1050.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/terminator-direct-sl-stationary/",
+  "notes": "Web Komptech (Terminator direct SL stationary, accionamiento eléctrico todo eléctrico con control SL): motor de reluctancia síncrona, 2 x 132 kW. Velocidad de tambor máx. 30 min-1. Tambor 3000 x 1050 mm. Accionamiento de tambor por ambos lados. Altura de descarga, tolva y tamaño de entrada no publicados. Alimentación 3 x 2 m citada en web (no es volumen de tolva). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/terminator-direct-sl-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 3400 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21000,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "max. 35 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 250/330 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 3842 mm a 35° (hook); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Folleto 2024 indica 250/340 kW/hp para 3400 (potencia kW igual). Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 3400 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23300,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "max. 35 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 250/330 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 4250 mm a 35° (trailer); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Folleto 2024 indica 250/340 kW/hp para 3400 (potencia kW igual). Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 3400 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 24400,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/330 (kW/hp)",
+  "rpm_text": "max. 35 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 250/330 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 4151 mm a 35° (track); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Folleto 2024 indica 250/340 kW/hp para 3400 (potencia kW igual). Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 5000 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21300,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "max. 32 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 340/460 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 3842 mm a 35° (hook); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 5000 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23500,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "max. 32 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 340/460 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 4250 mm a 35° (trailer); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 5000 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 24600,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "max. 32 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 340/460 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 4151 mm a 35° (track); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 6000 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21700,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "max. 39 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 447/608 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 3842 mm a 35° (hook); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 6000 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23900,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "max. 39 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 447/608 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 4250 mm a 35° (trailer); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo mobile 6000 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 25000,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "max. 39 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-mobile/",
+  "notes": "Web Komptech (Crambo mobile, Caterpillar, accionamiento hidráulico del tambor): potencia 447/608 (kW/hp). Tambores de 2820 mm de longitud y 610 mm de diámetro. Altura de descarga 4151 mm a 35° (track); el folleto 2024 da un rango 10°-35° (Hook 1520-3842 mm). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 4200 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21000,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/340 (kW/hp)",
+  "rpm_text": "1a marcha 20 min-1 / 2a marcha 30 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 250/340 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 3842 mm a 35° (hook). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 4200 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23300,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/340 (kW/hp)",
+  "rpm_text": "1a marcha 20 min-1 / 2a marcha 30 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 250/340 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 4250 mm a 35° (trailer). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 4200 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 24400,
+  "engine": "Caterpillar",
+  "power_kw": 250.0,
+  "power_text": "250/340 (kW/hp)",
+  "rpm_text": "1a marcha 20 min-1 / 2a marcha 30 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 250/340 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 4151 mm a 35° (track). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 5200 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21300,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "1a marcha 22 min-1 / 2a marcha 34 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 340/460 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 3842 mm a 35° (hook). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 5200 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23500,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "1a marcha 22 min-1 / 2a marcha 34 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 340/460 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 4250 mm a 35° (trailer). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 5200 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 24600,
+  "engine": "Caterpillar",
+  "power_kw": 340.0,
+  "power_text": "340/460 (kW/hp)",
+  "rpm_text": "1a marcha 22 min-1 / 2a marcha 34 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 340/460 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 4151 mm a 35° (track). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 6200 [Hook]",
+  "category": "Multilift",
+  "drive": "Diésel",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21700,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "1a marcha 28 min-1 / 2a marcha 42 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3842,
+  "throughput_t_h": {
+   "min": null,
+   "max": 120.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 447/608 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 3842 mm a 35° (hook). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 6200 [Trailer]",
+  "category": "Sin clasificar",
+  "drive": "Diésel",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 23900,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "1a marcha 28 min-1 / 2a marcha 42 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 120.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 447/608 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 4250 mm a 35° (trailer). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct mobile 6200 [Track]",
+  "category": "Cadenas",
+  "drive": "Diésel",
+  "mount": "Track (orugas)",
+  "weight_kg": 25000,
+  "engine": "Caterpillar",
+  "power_kw": 447.0,
+  "power_text": "447/608 (kW/hp)",
+  "rpm_text": "1a marcha 28 min-1 / 2a marcha 42 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4151,
+  "throughput_t_h": {
+   "min": null,
+   "max": 120.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-mobile/",
+  "notes": "Web Komptech (Crambo direct mobile, Caterpillar, accionamiento mecánico con transmisión de 2 marchas): potencia 447/608 (kW/hp). Tambores 2820 x 610 mm. Altura de descarga 4151 mm a 35° (track). Capacidad web: 55/80/120 t/h; el folleto 2024 indicaba 45/60/120 t/h para 4200/5200/6200 (se usa la web). Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva: folleto indica 'más de siete metros cúbicos'; se registra 7 m³ como cifra publicada. Fuentes: https://www.komptech.com/en/products/crambo-direct-mobile/ ; folleto https://www.komptech.com/wp-content/uploads/2024/09/crambo-mobile-e-04-2024-web-lq.pdf Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_model",
+   "throughput_t_h_min",
+   "max_input_size_mm",
+   "hopper_m3"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo e-mobile 3400 [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 21700,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "31 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-e-mobile/",
+  "notes": "Web Komptech (Crambo e-mobile, motor asíncrono eléctrico 160 kW). Tambores 2820 x 610 mm. Velocidad de tambor según web: 31 min-1 (sin 'máx.'). Altura de descarga 3709 mm a 35° (hook). Peso publicado solo para Hook y Trailer; no se publica versión Track. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada en la web para el e-mobile (sí figura 'más de siete metros cúbicos' en el folleto de Crambo mobile diésel). Fuente: https://www.komptech.com/en/products/crambo-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo e-mobile 3400 [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24000,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "31 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-e-mobile/",
+  "notes": "Web Komptech (Crambo e-mobile, motor asíncrono eléctrico 160 kW). Tambores 2820 x 610 mm. Velocidad de tambor según web: 31 min-1 (sin 'máx.'). Altura de descarga 4250 mm a 35° (trailer). Peso publicado solo para Hook y Trailer; no se publica versión Track. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada en la web para el e-mobile (sí figura 'más de siete metros cúbicos' en el folleto de Crambo mobile diésel). Fuente: https://www.komptech.com/en/products/crambo-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo e-mobile 5000 [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22000,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "31 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 75.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-e-mobile/",
+  "notes": "Web Komptech (Crambo e-mobile, motor asíncrono eléctrico 220 kW). Tambores 2820 x 610 mm. Velocidad de tambor según web: 31 min-1 (sin 'máx.'). Altura de descarga 3709 mm a 35° (hook). Peso publicado solo para Hook y Trailer; no se publica versión Track. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada en la web para el e-mobile (sí figura 'más de siete metros cúbicos' en el folleto de Crambo mobile diésel). Fuente: https://www.komptech.com/en/products/crambo-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo e-mobile 5000 [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24300,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "31 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 75.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-e-mobile/",
+  "notes": "Web Komptech (Crambo e-mobile, motor asíncrono eléctrico 220 kW). Tambores 2820 x 610 mm. Velocidad de tambor según web: 31 min-1 (sin 'máx.'). Altura de descarga 4250 mm a 35° (trailer). Peso publicado solo para Hook y Trailer; no se publica versión Track. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada en la web para el e-mobile (sí figura 'más de siete metros cúbicos' en el folleto de Crambo mobile diésel). Fuente: https://www.komptech.com/en/products/crambo-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo e-mobile 6000 [Hook]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Hook (hook lift)",
+  "weight_kg": 22300,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "38 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 3709,
+  "throughput_t_h": {
+   "min": null,
+   "max": 90.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-e-mobile/",
+  "notes": "Web Komptech (Crambo e-mobile, motor asíncrono eléctrico 280 kW). Tambores 2820 x 610 mm. Velocidad de tambor según web: 38 min-1 (sin 'máx.'). Altura de descarga 3709 mm a 35° (hook). Peso publicado solo para Hook y Trailer; no se publica versión Track. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada en la web para el e-mobile (sí figura 'más de siete metros cúbicos' en el folleto de Crambo mobile diésel). Fuente: https://www.komptech.com/en/products/crambo-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo e-mobile 6000 [Trailer]",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Trailer (remolque 3 ejes)",
+  "weight_kg": 24600,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "38 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": 4250,
+  "throughput_t_h": {
+   "min": null,
+   "max": 90.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-e-mobile/",
+  "notes": "Web Komptech (Crambo e-mobile, motor asíncrono eléctrico 280 kW). Tambores 2820 x 610 mm. Velocidad de tambor según web: 38 min-1 (sin 'máx.'). Altura de descarga 4250 mm a 35° (trailer). Peso publicado solo para Hook y Trailer; no se publica versión Track. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada en la web para el e-mobile (sí figura 'más de siete metros cúbicos' en el folleto de Crambo mobile diésel). Fuente: https://www.komptech.com/en/products/crambo-e-mobile/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo stationary 3400",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 16000,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "max. 32 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 45.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-stationary/",
+  "notes": "Web Komptech (Crambo stationary, motor asíncrono eléctrico 160 kW). Peso 'zusammengebaute Einheit' (unidad montada) según web. Tambores 2820 x 610 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/crambo-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo stationary 5000",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 16800,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 220.0,
+  "power_text": "220 kW",
+  "rpm_text": "max. 32 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 60.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-stationary/",
+  "notes": "Web Komptech (Crambo stationary, motor asíncrono eléctrico 220 kW). Peso 'zusammengebaute Einheit' (unidad montada) según web. Tambores 2820 x 610 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/crambo-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo stationary 6000",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": 17100,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "max. 39 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 100.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-stationary/",
+  "notes": "Web Komptech (Crambo stationary, motor asíncrono eléctrico 280 kW). Peso 'zusammengebaute Einheit' (unidad montada) según web. Tambores 2820 x 610 mm. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/crambo-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct stationary 4200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": null,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 160.0,
+  "power_text": "160 kW",
+  "rpm_text": "29 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 55.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-stationary/",
+  "notes": "Web Komptech (Crambo direct stationary, motor asíncrono eléctrico 160 kW, accionamiento mecánico). Velocidad de tambor según web: 29 min-1. Tambores 2820 x 610 mm. Peso no publicado para esta versión. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/crambo-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "weight_kg",
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct stationary 5200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": null,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 200.0,
+  "power_text": "200 kW",
+  "rpm_text": "34 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 80.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-stationary/",
+  "notes": "Web Komptech (Crambo direct stationary, motor asíncrono eléctrico 200 kW, accionamiento mecánico). Velocidad de tambor según web: 34 min-1. Tambores 2820 x 610 mm. Peso no publicado para esta versión. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/crambo-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "weight_kg",
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ },
+ {
+  "brand": "Komptech",
+  "model": "Crambo direct stationary 6200",
+  "category": "Eléctrico",
+  "drive": "Eléctrico",
+  "mount": "Estacionario",
+  "weight_kg": null,
+  "engine": "Motor asíncrono (tipo publicado; sin marca ni modelo)",
+  "power_kw": 280.0,
+  "power_text": "280 kW",
+  "rpm_text": "44 min-1",
+  "shaft_diameter_mm": 610.0,
+  "hopper_m3": null,
+  "discharge_height_mm": null,
+  "throughput_t_h": {
+   "min": null,
+   "max": 120.0
+  },
+  "max_input_size_mm": null,
+  "source": "https://www.komptech.com/en/products/crambo-direct-stationary/",
+  "notes": "Web Komptech (Crambo direct stationary, motor asíncrono eléctrico 280 kW, accionamiento mecánico). Velocidad de tambor según web: 44 min-1. Tambores 2820 x 610 mm. Peso no publicado para esta versión. Altura de descarga, tolva y tamaño de entrada no publicados. Capacidad: solo se publica 'up to' (máximo); mínimo no publicado. Tamaño máximo de entrada no publicado. Tolva no publicada para esta configuración. Fuente: https://www.komptech.com/en/products/crambo-direct-stationary/ Tolva por máquina: no publicada en fuentes oficiales Komptech (la frase 'más de/hasta siete metros cúbicos' aparece como cifra de familia en la web Terminator mobile/xtron/e-mobile y en los folletos Terminator e-mobile, Crambo mobile y Crambo e-mobile; no se usa). Búsqueda de fuentes secundarias sin cifra por máquina; hopper_m3 = null.",
+  "no_publicado": [
+   "weight_kg",
+   "engine_make",
+   "hopper_m3",
+   "discharge_height_mm",
+   "throughput_t_h_min",
+   "max_input_size_mm"
+  ],
+  "parcial": true
+ }
+]
