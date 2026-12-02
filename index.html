@@ -36,7 +36,7 @@ footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.75}h2{b
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]); // no-cache: revalida con el servidor
-const BR=["Arjes","Doppstadt","Eggersmann","Haas","Hammel","Komptech","Pronar","Terex Ecotec","Untha","Weima"];   // marcas de la competencia: data/tech/<marca>.json
+const BR=["Arjes","Doppstadt","Edge","Eggersmann","Haas","Hammel","Komptech","Pronar","Tana","Terex Ecotec","Untha","Weima"];   // marcas de la competencia: data/tech/<marca>.json
 const OLM=Object.fromEntries(OL.map(m=>[m.model,m]));
 const filt='<input class=filter type=search placeholder="Buscar modelo…" aria-label="Buscar modelo">';
 // Potencia: diésel en CV, eléctrica en kW (la comparación interna sigue en kW)
