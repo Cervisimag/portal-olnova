@@ -501,7 +501,34 @@
     return { filas, equilibrio, tieneRenting: !!(R && R.ok) };
   }
 
-  const API = { compararFinanciacion, sustitucion, horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
+  // Enfoque A (demanda fija) frente a enfoque B (potencial productivo).
+  // p.tonAnuales = demanda base. Solo se contabilizan ingresos por la demanda adicional si se declara (adicional > 0).
+  // «A plena capacidad» es un dato hipotético y no se suma al resultado B: no hay demanda justificada para esas toneladas.
+  function enfoqueDemanda(p, adicional) {
+    const base = pos(p.tonAnuales), add = pos(adicional);
+    const rA = calcular(Object.assign({}, p, { tonAnuales: base }));
+    if (!rA.ok) return { ok: false, errores: rA.errores };
+    const rB = calcular(Object.assign({}, p, { tonAnuales: base + add }));
+    const cap = rA.horas.cap;
+    const tratA = rA.horas.trat, tratB = rB.horas.trat;
+    const pleno = cap > base ? calcular(Object.assign({}, p, { tonAnuales: cap })) : rA;
+    const conIng = pos(p.precioServicio) > 0;
+    return {
+      ok: true, rA, rB, pleno, cap, base, adicional: add,
+      tratA, tratB,
+      noAtendidaA: Math.max(0, base - tratA), noAtendidaB: Math.max(0, base + add - tratB),
+      ociosaA: Math.max(0, cap - tratA), ociosaB: Math.max(0, cap - tratB),
+      ocupacionA: cap > 0 ? tratA / cap : null, ocupacionB: cap > 0 ? tratB / cap : null,
+      adicionalTratado: Math.max(0, tratB - tratA),
+      ingresosAdicionales: rB.anios[0].ingresos - rA.anios[0].ingresos,
+      vanA: rA.indicadores.van, vanB: rB.indicadores.van, deltaVan: rB.indicadores.van - rA.indicadores.van,
+      vanPleno: pleno.ok ? pleno.indicadores.van : null,
+      necesariaParaOcupar: Math.max(0, cap - base),
+      conIngresos: conIng
+    };
+  }
+
+  const API = { enfoqueDemanda, compararFinanciacion, sustitucion, horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.Motor = API;
 })(typeof window !== 'undefined' ? window : globalThis);

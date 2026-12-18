@@ -340,3 +340,50 @@ test('compararFinanciacion: datos obligatorios ausentes devuelven error por opci
   const c = M.compararFinanciacion({ ...base, precio: 0, rentaAnual: 50000 });
   assert.ok(c.filas.filter(f => f.tipo !== 'renting').every(f => !f.ok));   // sin precio no hay compra posible
 });
+
+/* ---------- Enfoque de demanda A / B ---------- */
+test('enfoque B sin demanda adicional es idéntico a A: no inventa ingresos por poder triturar más', () => {
+  const e = M.enfoqueDemanda({ ...base, precioServicio: 12, tonAnuales: 30000 }, 0);
+  assert.equal(e.vanA, e.vanB);
+  assert.equal(e.ingresosAdicionales, 0);
+  assert.equal(e.tratA, e.tratB);
+  assert.ok(e.ociosaA > 0 && e.necesariaParaOcupar > 0);
+});
+
+test('enfoque B con demanda adicional justificada: más toneladas, ingresos y VAN; costes variables proporcionales', () => {
+  const p = { ...base, precioServicio: 12, tonAnuales: 30000 };
+  const e = M.enfoqueDemanda(p, 20000);
+  assert.equal(e.tratB, 50000);
+  assert.equal(e.adicionalTratado, 20000);
+  assert.ok(Math.abs(e.ingresosAdicionales - 20000 * 12) < 1e-6);
+  assert.ok(e.rB.anios[0].opex > e.rA.anios[0].opex);          // trabajar más horas cuesta
+  assert.ok(e.deltaVan > 0);
+  assert.ok(e.ocupacionB > e.ocupacionA);
+});
+
+test('enfoque B: la demanda adicional no puede superar la capacidad (se recorta y queda demanda no atendida)', () => {
+  const p = { ...base, precioServicio: 12, tonAnuales: 30000 };
+  const e = M.enfoqueDemanda(p, 500000);
+  assert.equal(e.tratB, e.cap);
+  assert.ok(e.noAtendidaB > 0);
+  assert.ok(e.ociosaB < 1e-6);
+});
+
+test('enfoque B: el VAN a plena capacidad es solo informativo y no altera el resultado contabilizado', () => {
+  const p = { ...base, precioServicio: 12, tonAnuales: 30000 };
+  const e = M.enfoqueDemanda(p, 0);
+  assert.ok(e.vanPleno > e.vanA);
+  assert.equal(e.vanB, e.vanA);
+});
+
+test('enfoque B: producción nula o datos ausentes devuelven error sin dividir por cero', () => {
+  const e = M.enfoqueDemanda({ ...base, tphEfectivo: 0 }, 1000);
+  assert.equal(e.ok, false);
+});
+
+test('enfoque B con demanda base mayor que la capacidad: A y B tratan lo mismo y la capacidad ociosa es cero', () => {
+  const e = M.enfoqueDemanda({ ...base, precioServicio: 12, tonAnuales: 500000 }, 10000);
+  assert.equal(e.tratA, e.tratB);
+  assert.equal(e.deltaVan, 0);
+  assert.ok(e.ociosaA < 1e-6);
+});

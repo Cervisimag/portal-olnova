@@ -69,7 +69,8 @@
       ['Fecha', new Date().toLocaleDateString('es-ES')], ['Escenario', EcoAPI.ETQ_ESC[c.escenario]], ['Tipo de informe', completo ? 'Financiero completo' : 'Comercial simplificado']]) });
 
     A.push({ k: 'material', t: 'Material y volumen de trabajo', h: tabla(['Parámetro', 'Valor'], [
-      ['Material', esc(dem.material)], ['Toneladas anuales disponibles', f.nf(dem.tonAnuales) + ' t'], ['Horas de trabajo al día', f.nf(dem.horasDia)],
+      ['Material', esc(dem.material)], ['Toneladas anuales disponibles (demanda base)', f.nf(c.SHARED.tonAnuales.v) + ' t'],
+      ['Enfoque de demanda', c.SHARED.enfoque.v === 'B' ? 'B · Potencial productivo: se suman ' + f.nf(c.SHARED.demandaAdicional.v || 0) + ' t/año de demanda adicional' + (String(c.SHARED.justificacionDemanda.v || '').trim() ? ' (justificación: ' + esc(c.SHARED.justificacionDemanda.v) + ')' : ' (SIN JUSTIFICAR)') : 'A · Demanda fija: todas las máquinas procesan la misma demanda'], ['Horas de trabajo al día', f.nf(dem.horasDia)],
       ['Días de trabajo al año', f.nf(dem.diasAnio)], ['Disponibilidad mecánica', f.nf(dem.disponibilidad, 1) + ' %'], ['Utilización efectiva', f.nf(dem.utilizacion, 1) + ' %'],
       ['Horizonte de análisis', f.nf(dem.horizonte) + ' años'], ['Forma de adquisición', ETQ_FIN[dem.financiacion] || dem.financiacion]]) });
 

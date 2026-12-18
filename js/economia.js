@@ -27,7 +27,10 @@
   const SECCIONES = [
     { titulo: 'Trabajo', campos: [
       { k: 'material', label: 'Material', tipo: 'sel', opts: MATERIALES, def: 'RSU', src: 'hipótesis' },
-      { k: 'tonAnuales', label: 'Toneladas anuales disponibles', unit: 't/año', def: 30000, src: 'hipótesis' },
+      { k: 'tonAnuales', label: 'Toneladas anuales disponibles (demanda base)', unit: 't/año', def: 30000, src: 'hipótesis' },
+      { k: 'enfoque', label: 'Enfoque de demanda', tipo: 'sel', opts: [['A', 'A · Demanda fija (todas procesan lo mismo)'], ['B', 'B · Potencial productivo (suma la demanda adicional justificada)']], def: 'A', src: 'hipótesis' },
+      { k: 'demandaAdicional', label: 'Demanda comercial adicional justificada (solo enfoque B)', unit: 't/año', def: 0, src: 'sin dato' },
+      { k: 'justificacionDemanda', label: 'Justificación de esa demanda (cliente, contrato, oferta…)', tipo: 'txt', def: '', src: 'sin dato' },
       { k: 'horasDia', label: 'Horas de trabajo al día', unit: 'h', def: 10, src: 'hipótesis' },
       { k: 'diasAnio', label: 'Días de trabajo al año', unit: 'días', def: 220, src: 'hipótesis' },
       { k: 'disponibilidad', label: 'Disponibilidad mecánica', unit: '%', def: 85, src: 'hipótesis' },
@@ -131,6 +134,8 @@
     p.tphNominal = sel.tph;
     p.mantPct = SHARED.mantPct.v; p.mantModo = SHARED.mantModo.v;
     p.financiacion = SHARED.financiacion.v;
+    // Enfoque B: la demanda adicional justificada se suma a la base; el enfoque A usa solo la base.
+    if (SHARED.enfoque.v === 'B') p.tonAnuales = (+SHARED.tonAnuales.v || 0) + Math.max(0, +SHARED.demandaAdicional.v || 0);
     if (sel.envejecimiento != null) p.envejecimientoMant = sel.envejecimiento;
     if (sel.residual != null) p.residualPct = sel.residual;
     p.eventos = (sel.eventos || []).filter(e => e && e.anio > 0);
@@ -149,6 +154,8 @@
     if (c.tipo === 'sel') {
       const opts = c.opts.map(o => (Array.isArray(o) ? o : [o, o]));
       input = `<select id="${id}" data-k="${c.k}">${opts.map(([val, txt]) => `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(txt)}</option>`).join('')}</select>`;
+    } else if (c.tipo === 'txt') {
+      input = `<input id="${id}" data-k="${c.k}" data-txt="1" type="text" value="${v == null ? '' : esc(v)}">`;
     } else if (c.tipo === 'bool') {
       input = `<input type="checkbox" id="${id}" data-k="${c.k}"${v ? ' checked' : ''}>`;
     } else {
@@ -324,6 +331,49 @@
       <div class="eco-leyenda">${series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`;
   }
 
+  function enfoqueHTML() {
+    const tit = '<h3>Enfoque de demanda: fija o potencial productivo</h3>';
+    const base0 = +SHARED.tonAnuales.v || 0, add0 = Math.max(0, +SHARED.demandaAdicional.v || 0);
+    const filas = SEL.map(s => {
+      const pb = Object.assign({}, parametros(s), { tonAnuales: base0 });
+      const pt = Object.assign({}, parametros(s), { tonAnuales: base0 + add0 });
+      const A = Motor.aplicarEscenario(pb, ESCENARIO.nombre), T = Motor.aplicarEscenario(pt, ESCENARIO.nombre);
+      const e = Motor.enfoqueDemanda(A, Math.max(0, T.tonAnuales - A.tonAnuales));
+      return { s, e, n: nombreMaq(s) };
+    });
+    const ok = filas.filter(f => f.e.ok);
+    if (!ok.length) return tit + '<p class="eco-nota">Complete los datos obligatorios de al menos una máquina para ver el enfoque de demanda.</p>';
+    const sinJust = add0 > 0 && !String(SHARED.justificacionDemanda.v || '').trim();
+    const aviso = sinJust ? '<div class="eco-aviso"><strong>Demanda adicional sin justificar.</strong> Indique de dónde sale (cliente, contrato, oferta). Mientras no esté justificada, no debe presentarse como ingreso al cliente.</div>' : '';
+    const activo = SHARED.enfoque.v === 'B' ? 'B (potencial productivo)' : 'A (demanda fija)';
+    const cab = filas.map(f => `<th>${esc(f.n)}</th>`).join('');
+    const fila = (l, fn) => `<tr><th>${l}</th>${filas.map(f => `<td>${f.e.ok ? fn(f.e) : '<span class="eco-falta">Faltan datos</span>'}</td>`).join('')}</tr>`;
+    const conIng = ok.some(f => f.e.conIngresos);
+    const mA = conIng ? ok.slice().sort((a, b) => b.e.vanA - a.e.vanA)[0] : null, mB = conIng ? ok.slice().sort((a, b) => b.e.vanB - a.e.vanB)[0] : null;
+    let concl = '';
+    if (!conIng) concl = '<p class="eco-nota">Sin precio de venta del servicio no hay ingresos y el enfoque B no aporta nada que comparar: indíquelo para ver el efecto.</p>';
+    else if (add0 === 0) concl = '<p>No se ha declarado demanda adicional, así que <strong>B coincide con A</strong>: poder triturar más no genera ingresos por sí solo. La capacidad ociosa y el VAN a plena capacidad se muestran abajo como información, sin contabilizarse.</p>';
+    else concl = `<p>Con ${nf(add0)} t/año de demanda adicional${sinJust ? ' (sin justificar)' : ''}: ${mA === mB ? `la de mayor VAN no cambia (<strong>${esc(mA.n)}</strong>)` : `la de mayor VAN pasa de <strong>${esc(mA.n)}</strong> (enfoque A) a <strong>${esc(mB.n)}</strong> (enfoque B)`}.</p>`;
+    return `${tit}
+      <p class="eco-nota">A: todas las máquinas procesan la misma demanda base (${nf(base0)} t/año), si tienen capacidad. B: cada máquina puede tratar hasta su capacidad, pero <b>solo se contabilizan ingresos por la demanda adicional que usted declare y justifique</b>; no se asignan ingresos ficticios por poder triturar más. Enfoque aplicado a los resultados de arriba: <b>${activo}</b>.</p>
+      ${aviso}${concl}
+      <div class="eco-tabla"><table><thead><tr><th>Concepto</th>${cab}</tr></thead><tbody>
+        ${fila('Capacidad efectiva anual', e => nf(e.cap) + ' t')}
+        ${fila('Toneladas tratadas · enfoque A', e => nf(e.tratA) + ' t')}
+        ${fila('Toneladas tratadas · enfoque B', e => nf(e.tratB) + ' t')}
+        ${fila('Ocupación de la máquina · A / B', e => `${porc(e.ocupacionA)} / ${porc(e.ocupacionB)}`)}
+        ${fila('Capacidad ociosa · B', e => nf(e.ociosaB) + ' t')}
+        ${fila('Demanda no atendida · B', e => e.noAtendidaB > 0 ? `<span class="eco-falta">${nf(e.noAtendidaB)} t</span>` : '0 t')}
+        ${fila('Ingresos adicionales (año 1) · B − A', e => eur(e.ingresosAdicionales))}
+        ${conIng ? fila('VAN · enfoque A', e => eur(e.vanA)) : ''}
+        ${conIng ? fila('VAN · enfoque B', e => `<b>${eur(e.vanB)}</b>`) : ''}
+        ${conIng ? fila('Diferencia de VAN (B − A)', e => eur(e.deltaVan)) : ''}
+        ${fila('Demanda adicional necesaria para ocupar la máquina', e => nf(e.necesariaParaOcupar) + ' t')}
+        ${conIng ? fila('VAN a plena capacidad (hipotético, no contabilizado)', e => `<i>${eur(e.vanPleno)}</i>`) : ''}
+      </tbody></table></div>
+      <p class="eco-nota">«Plena capacidad» solo indica el techo teórico si existiera demanda para ocupar la máquina: no es una previsión ni se incluye en el resultado B.</p>`;
+  }
+
   function comprarAlquilarHTML() {
     const s = SEL[0];
     if (!s) return '';
@@ -438,6 +488,7 @@
       <div class="eco-tabla"><table><thead><tr><th>Año</th><th>Ingresos</th><th>OPEX</th><th>EBITDA</th><th>Amortiz.</th><th>Gasto fin.</th><th>Beneficio neto</th><th>Flujo proyecto</th></tr></thead><tbody>${filas}</tbody></table></div>
       <p class="eco-nota">Punto de equilibrio operativo: <b>${I.puntoEquilibrio == null ? '—' : nf(I.puntoEquilibrio) + ' t/año'}</b> · con amortización e intereses: <b>${I.puntoEquilibrioAmortizacion == null ? '—' : nf(I.puntoEquilibrioAmortizacion) + ' t/año'}</b></p>
       ${sensibilidadHTML(s)}
+      ${enfoqueHTML()}
       ${comprarAlquilarHTML()}
       ${sustitucionHTML()}`;
   }
@@ -527,6 +578,7 @@
       const k = t.dataset.k;
       if (t.type === 'checkbox') SHARED[k] = { v: t.checked, src: 'manual' };
       else if (t.tagName === 'SELECT') SHARED[k] = { v: t.value, src: 'manual' };
+      else if (t.dataset.txt) SHARED[k] = { v: t.value, src: 'manual' };
       else {
         const v = leer(t);
         SHARED[k] = { v, src: 'manual' };
