@@ -80,18 +80,19 @@ test('combustible: indica si baja con «baja» y exige el porcentaje', () => {
   assert.match(A.responder('¿y el gasóleo?', c3).recomendaciones.join(' '), /porcentaje/);
 });
 
-test('comprar o alquilar: sin cuota de renting lo pide en vez de inventarla', () => {
+test('comprar o alquilar: sin cuota de renting no la inventa y da la cuota de equilibrio', () => {
   const r = A.responder('¿Es más rentable comprar o alquilar?', ctx([A2]));
   assert.match(r.hechos.join(' '), /No se ha indicado la cuota/);
+  const eq = M.compararFinanciacion(A2.p).equilibrio.find(e => e.contra === 'contado').porVan;
+  assert.match(r.hechos.join(' '), new RegExp('iguala el VAN de la compra al contado: ' + Math.round(eq).toLocaleString('es-ES').replace('.', '\\.')));
 });
 
-test('comprar o alquilar con cuota: compara VAN y TCO', () => {
+test('comprar o alquilar con cuota: cita los VAN del accionista del motor', () => {
   const m = maq('M-75', { rentaAnual: 90000 });
   const r = A.responder('¿Es más rentable comprar o alquilar?', ctx([m]));
-  const compra = M.calcular(Object.assign({}, m.p, { financiacion: 'contado' })).indicadores;
-  const ren = M.calcular(Object.assign({}, m.p, { financiacion: 'renting' })).indicadores;
-  assert.ok(r.hechos.some(h => h.includes('VAN ' + Math.round(compra.van).toLocaleString('es-ES'))));
-  assert.ok(r.hechos.some(h => h.includes('VAN ' + Math.round(ren.van).toLocaleString('es-ES'))));
+  const c = M.compararFinanciacion(m.p);
+  for (const f of c.filas.filter(x => x.ok)) assert.ok(r.hechos.some(h => h.includes('VAN del accionista ' + Math.round(f.van).toLocaleString('es-ES'))), f.tipo);
+  assert.ok(r.hechos.some(h => /resulta mejor/.test(h)));
 });
 
 test('sustituir: sin máquina existente explica qué hace falta; con ella da la conclusión del motor', () => {

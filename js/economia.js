@@ -307,6 +307,70 @@
   const pos0 = x => (typeof x === 'number' && isFinite(x) ? Math.max(0, x) : 0);
   const nombreMaq = s => { const m = porId(s.id) || {}; return (m.modelo || '').toUpperCase().startsWith((m.marca || '').toUpperCase()) ? m.modelo : (m.marca || '') + ' ' + (m.modelo || ''); };
 
+  const ETQ_FIN = { contado: 'Compra al contado', prestamo: 'Préstamo', leasing: 'Leasing', renting: 'Renting / alquiler' };
+  const COL_FIN = { contado: '#191919', prestamo: '#e87722', leasing: '#2a7fba', renting: '#2e9e5b' };
+
+  function svgMulti(series, etiquetas) {
+    const w = 520, h = 230, padL = 78, padB = 26, padT = 10;
+    const todos = series.flatMap(s => s.v);
+    const max = Math.max(1, ...todos), min = Math.min(0, ...todos), rango = (max - min) || 1;
+    const x = i => padL + (w - padL - 10) * i / Math.max(1, etiquetas.length - 1);
+    const y = v => padT + (h - padT - padB) * (1 - (v - min) / rango);
+    return `<svg viewBox="0 0 ${w} ${h}" class="eco-svg" role="img" aria-label="Flujo de caja acumulado del accionista por forma de adquisición">
+      <line x1="${padL}" x2="${w - 10}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>
+      ${series.map(s => `<polyline points="${s.v.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.4"/>`).join('')}
+      ${etiquetas.map((e, i) => `<text x="${x(i)}" y="${h - 8}" font-size="11" text-anchor="middle">${esc(e)}</text>`).join('')}
+      <text x="4" y="${y(max) + 4}" font-size="11">${eur(max)}</text><text x="4" y="${y(min) + 4}" font-size="11">${eur(min)}</text></svg>
+      <div class="eco-leyenda">${series.map(s => `<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div>`;
+  }
+
+  function comprarAlquilarHTML() {
+    const s = SEL[0];
+    if (!s) return '';
+    const tit = '<h3>Comprar o alquilar</h3>';
+    if (s.estado === 'existente') return tit + '<p class="eco-nota">La máquina principal ya está en propiedad. Para decidir si cambiarla use el análisis de sustitución; para esta comparación marque la máquina principal como nueva o usada.</p>';
+    const p = Motor.aplicarEscenario(parametros(s), ESCENARIO.nombre);
+    const c = Motor.compararFinanciacion(p);
+    const ok = c.filas.filter(f => f.ok);
+    if (!ok.length) return tit + `<div class="eco-aviso eco-err"><strong>Faltan datos para comparar:</strong><ul>${[...new Set(c.filas.flatMap(f => f.errores))].map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+    const nombre = nombreMaq(s);
+    const cab = ok.map(f => `<th>${ETQ_FIN[f.tipo]}</th>`).join('');
+    const fila = (l, fn) => `<tr><th>${l}</th>${ok.map(f => `<td>${fn(f)}</td>`).join('')}</tr>`;
+    const mejor = (arr, fn, asc) => arr.slice().sort((a, b) => asc ? fn(a) - fn(b) : fn(b) - fn(a))[0];
+    const conIng = p.precioServicio > 0;
+    const best = conIng ? mejor(ok, f => f.van, false) : mejor(ok, f => f.tco, true);
+    const concl = conIng
+      ? `Por VAN del accionista resulta mejor: <strong>${ETQ_FIN[best.tipo]}</strong> (${eur(best.van)}).`
+      : `Sin precio de venta del servicio solo se compara el coste: menor TCO con <strong>${ETQ_FIN[best.tipo]}</strong> (${eur(best.tco)}).`;
+    const sinRent = !c.tieneRenting
+      ? `<p class="eco-nota">No se ha indicado la <strong>cuota anual de renting o alquiler</strong> (campo «Cuota anual de renting o alquiler operativo», en Financiación). Abajo se calcula la cuota máxima que haría igual de rentable el alquiler.</p>` : '';
+    const eq = c.equilibrio.map(e => `<tr><th>Frente a ${ETQ_FIN[e.contra].toLowerCase()}</th><td>${e.porVan == null ? 'No hay cuota en el rango razonable' : eur(e.porVan) + '/año'}</td><td>${e.porTco == null ? '—' : eur(e.porTco) + '/año'}</td></tr>`).join('');
+    const etiq = ['Inicio'].concat(Array.from({ length: ok[0].acumulado.length - 1 }, (_, i) => 'Año ' + (i + 1)));
+    return `${tit}
+      <p class="eco-nota">Mismas condiciones de trabajo para <b>${esc(nombre)}</b>. Se comparan los flujos del accionista: entrada, cuotas, intereses e impuestos incluidos. Los importes no incluyen IVA.</p>
+      ${sinRent}
+      <p>${concl}</p>
+      <div class="eco-tabla"><table><thead><tr><th>Concepto</th>${cab}</tr></thead><tbody>
+        ${fila('Desembolso inicial', f => eur(f.desembolsoInicial))}
+        ${fila('Pago anual (año 1)', f => eur(f.pagoAnual1))}
+        ${fila('Pagos totales en el horizonte', f => eur(f.pagosTotales))}
+        ${fila('Coste financiero total', f => eur(f.costeFinanciero))}
+        ${fila('Valor de venta al final', f => eur(f.valorFinal))}
+        ${fila('OPEX año 1 (incl. cuota de renting)', f => eur(f.opexAnio1))}
+        ${fila('EBITDA año 1', f => eur(f.ebitdaAnio1))}
+        ${fila('TCO', f => eur(f.tco))}
+        ${fila('TCO por tonelada', f => eur2(f.tcoTon) + '/t')}
+        ${conIng ? fila('VAN del accionista', f => `<b>${eur(f.van)}</b>`) : ''}
+        ${conIng ? fila('TIR del accionista', f => f.desembolsoInicial <= 0 ? 'Sin inversión inicial' : f.tir == null ? 'Sin solución' : porc(f.tir)) : ''}
+        ${conIng ? fila('Payback', f => f.desembolsoInicial <= 0 ? 'Sin inversión inicial' : anios(f.payback)) : ''}
+        ${fila('Flujo acumulado final', f => eur(f.acumuladoFinal))}
+      </tbody></table></div>
+      ${svgMulti(ok.map(f => ({ n: ETQ_FIN[f.tipo], c: COL_FIN[f.tipo], v: f.acumulado })), etiq)}
+      <h4>Cuota anual de renting que iguala a la compra</h4>
+      <div class="eco-tabla"><table><thead><tr><th>Comparación</th><th>Iguala el VAN</th><th>Iguala el TCO</th></tr></thead><tbody>${eq}</tbody></table></div>
+      <p class="eco-nota">Si la cuota ofrecida es inferior, el renting resulta más rentable que esa forma de compra; si es superior, resulta peor. Criterios y límites: en renting la cuota es gasto operativo, sin valor residual ni inversión; en leasing se paga la opción de compra y no se valora la venta posterior de la máquina (criterio prudente); el tratamiento contable real depende del contrato. Compare también liquidez, mantenimiento incluido y condiciones de fin de contrato.</p>`;
+  }
+
   function sustitucionHTML() {
     const ia = SEL.findIndex(s => s.estado === 'existente');
     const ib = SEL.findIndex((s, i) => i !== ia && s.estado !== 'existente');
@@ -374,6 +438,7 @@
       <div class="eco-tabla"><table><thead><tr><th>Año</th><th>Ingresos</th><th>OPEX</th><th>EBITDA</th><th>Amortiz.</th><th>Gasto fin.</th><th>Beneficio neto</th><th>Flujo proyecto</th></tr></thead><tbody>${filas}</tbody></table></div>
       <p class="eco-nota">Punto de equilibrio operativo: <b>${I.puntoEquilibrio == null ? '—' : nf(I.puntoEquilibrio) + ' t/año'}</b> · con amortización e intereses: <b>${I.puntoEquilibrioAmortizacion == null ? '—' : nf(I.puntoEquilibrioAmortizacion) + ' t/año'}</b></p>
       ${sensibilidadHTML(s)}
+      ${comprarAlquilarHTML()}
       ${sustitucionHTML()}`;
   }
 

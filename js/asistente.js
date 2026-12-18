@@ -153,26 +153,27 @@
   function comprarOAlquilar(ctx, ev) {
     const x = buenas(ev)[0], hip = hipBase(ctx, ev);
     if (!x) return { titulo: 'Comprar o alquilar', hechos: [], hipotesis: hip, recomendaciones: ['Complete los datos que faltan.'], faltan: faltantes(ev) };
-    if (!(x.p.rentaAnual > 0)) return { titulo: 'Comprar o alquilar', hechos: [`No se ha indicado la cuota anual de renting o alquiler de ${x.nombre}.`], hipotesis: hip, recomendaciones: ['Introduzca la cuota anual en «Cuota anual de renting o alquiler operativo» para compararla con la compra.'], faltan: [] };
-    const propiedad = ['renting', 'operativo'].includes(x.p.financiacion) ? 'contado' : x.p.financiacion;
-    const compra = M.calcular(Object.assign({}, x.p, { financiacion: propiedad }));
-    const alquiler = M.calcular(Object.assign({}, x.p, { financiacion: 'renting' }));
+    const c = M.compararFinanciacion(x.p);
+    const ET = { contado: 'compra al contado', prestamo: 'compra con préstamo', leasing: 'leasing', renting: 'renting' };
+    const ok = c.filas.filter(f => f.ok);
     const rec = recBase.slice();
-    if (!compra.ok || !alquiler.ok) return { titulo: 'Comprar o alquilar', hechos: [], hipotesis: hip, recomendaciones: ['Faltan datos para comparar.'], faltan: faltantes([{ nombre: x.nombre, r: compra.ok ? alquiler : compra }]) };
-    const nombreCompra = { contado: 'compra al contado', prestamo: 'compra con préstamo', leasing: 'leasing', personalizada: 'financiación personalizada' }[propiedad] || propiedad;
-    const A = compra.indicadores, B = alquiler.indicadores;
-    const hechos = [
-      `${x.nombre}: ${nombreCompra}: VAN ${eur(A.van)}, TCO ${eur(A.tco)} (${eur2(A.tcoTon)}/t), EBITDA ${eur(A.ebitdaAnio1)}.`,
-      `${x.nombre}: renting (${eur(x.p.rentaAnual)}/año): VAN ${eur(B.van)}, TCO ${eur(B.tco)} (${eur2(B.tcoTon)}/t), EBITDA ${eur(B.ebitdaAnio1)}.`
-    ];
-    if (x.p.precioServicio > 0) {
-      hechos.push(A.van >= B.van ? `Por VAN resulta mejor la ${nombreCompra} (diferencia ${eur(A.van - B.van)}).` : `Por VAN resulta mejor el renting (diferencia ${eur(B.van - A.van)}).`);
-      const c = M.umbral(Object.assign({}, x.p, { financiacion: 'renting' }), 'rentaAnual', { metrica: 'van', objetivo: A.van, lo: 0, hi: Math.max(1, x.p.rentaAnual * 10) });
-      if (c != null) hechos.push(`La cuota anual de renting que iguala el VAN de la compra es ${eur(c)}.`);
+    const hechos = ok.map(f => `${x.nombre}, ${ET[f.tipo]}: desembolso inicial ${eur(f.desembolsoInicial)}, TCO ${eur(f.tco)} (${eur2(f.tcoTon)}/t)${x.p.precioServicio > 0 ? `, VAN del accionista ${eur(f.van)}` : ''}.`);
+    hip.push('Se comparan los flujos del accionista (entrada, cuotas, intereses e impuestos). En el renting la cuota es gasto operativo, sin valor residual ni inversión; el tratamiento contable real depende del contrato. En leasing no se valora la venta posterior de la máquina.');
+    if (!c.tieneRenting) {
+      hechos.push(`No se ha indicado la cuota anual de renting o alquiler de ${x.nombre}: no puedo compararla sin inventarla.`);
+      rec.unshift('Introduzca la cuota anual en «Cuota anual de renting o alquiler operativo» para compararla con la compra.');
     }
-    hip.push('En el renting la cuota se trata como gasto operativo y la máquina no es propia: sin valor residual ni inversión inicial. El tratamiento contable real depende del contrato.');
-    rec.unshift('Compare con liquidez, riesgo de obsolescencia, mantenimiento incluido en el contrato y condiciones de fin de contrato.');
-    return { titulo: 'Comprar o alquilar', hechos, hipotesis: hip, recomendaciones: rec, faltan: faltantes(ev) };
+    c.equilibrio.forEach(e => {
+      if (e.porVan != null) hechos.push(`Cuota anual de renting que iguala el VAN de la ${ET[e.contra]}: ${eur(e.porVan)} (iguala el TCO: ${e.porTco == null ? '—' : eur(e.porTco)}).`);
+    });
+    if (c.tieneRenting && x.p.precioServicio > 0 && ok.length > 1) {
+      const m = ok.slice().sort((a, b) => b.van - a.van)[0];
+      hechos.push(`Por VAN del accionista resulta mejor: ${ET[m.tipo]} (${eur(m.van)}).`);
+    }
+    if (!ok.length) hechos.push('No se puede calcular ninguna opción.');
+    rec.unshift('Compare también liquidez, riesgo de obsolescencia, mantenimiento incluido en el contrato y condiciones de fin de contrato.');
+    const faltan = c.filas.filter(f => !f.ok && !f.sinCuota).map(f => `${ET[f.tipo]}: ${f.errores.join('; ')}`);
+    return { titulo: 'Comprar o alquilar', hechos, hipotesis: hip, recomendaciones: rec, faltan };
   }
 
   function sustituir(ctx, ev) {

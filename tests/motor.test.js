@@ -282,3 +282,61 @@ test('sustitución: sin datos obligatorios devuelve error y no calcula', () => {
   const s = M.sustitucion({ ...base, precio: 0 }, base);
   assert.equal(s.ok, false);
 });
+
+/* ---------- Comprar frente a alquilar ---------- */
+test('compararFinanciacion: contado = VAN del proyecto; préstamo y leasing difieren del contado', () => {
+  const p = { ...base, precioServicio: 12, rentaAnual: 60000, impuesto: 25, residualPct: 10 };
+  const c = M.compararFinanciacion(p);
+  const por = t => c.filas.find(f => f.tipo === t);
+  assert.ok(c.filas.every(f => f.ok));
+  assert.ok(Math.abs(por('contado').van - M.calcular({ ...p, financiacion: 'contado' }).indicadores.van) < 1e-6);
+  assert.notEqual(Math.round(por('prestamo').van), Math.round(por('contado').van));
+  assert.ok(por('prestamo').costeFinanciero > 0 && por('contado').costeFinanciero === 0);
+  assert.ok(por('contado').desembolsoInicial > por('prestamo').desembolsoInicial);
+  assert.equal(por('renting').desembolsoInicial, 0);
+});
+
+test('compararFinanciacion: conciliación del flujo del accionista (pagos totales y acumulado)', () => {
+  const p = { ...base, precioServicio: 12, rentaAnual: 60000, impuesto: 0, residualPct: 0, horizonte: 5 };
+  const f = M.compararFinanciacion(p).filas.find(x => x.tipo === 'prestamo');
+  const r = f.r;
+  const sumaEbitda = r.anios.reduce((s, a) => s + a.ebitda, 0);
+  // con impuesto 0 y sin residual: acumulado final = EBITDA total − entrada − cuotas − comisiones
+  const cuotas = r.anios.reduce((s, a) => s + a.cuota, 0);
+  assert.ok(Math.abs(f.acumuladoFinal - (sumaEbitda - r.financiacion.entrada - cuotas - r.financiacion.comisiones)) < 1e-4);
+});
+
+test('compararFinanciacion: sin cuota de renting no inventa una y calcula el equilibrio', () => {
+  const p = { ...base, precioServicio: 12, rentaAnual: 0 };
+  const c = M.compararFinanciacion(p);
+  const R = c.filas.find(f => f.tipo === 'renting');
+  assert.equal(R.ok, false); assert.equal(R.sinCuota, true);
+  assert.equal(c.tieneRenting, false);
+  assert.ok(c.equilibrio.length >= 1);
+});
+
+test('cuota de equilibrio: con esa cuota el renting iguala el VAN (y el TCO) de la compra', () => {
+  const p = { ...base, precioServicio: 12, rentaAnual: 0 };
+  const c = M.compararFinanciacion(p);
+  const eq = c.equilibrio.find(e => e.contra === 'contado');
+  assert.ok(eq.porVan > 0 && eq.porTco > 0);
+  const compra = c.filas.find(f => f.tipo === 'contado');
+  const ren = M.calcular({ ...p, financiacion: 'renting', rentaAnual: eq.porVan });
+  assert.ok(Math.abs(ren.indicadores.vanAccionista - compra.van) < 1);
+  const ren2 = M.calcular({ ...p, financiacion: 'renting', rentaAnual: eq.porTco });
+  assert.ok(Math.abs(ren2.indicadores.tco - compra.tco) < 1);
+});
+
+test('renting más barato que el equilibrio gana por VAN; más caro pierde', () => {
+  const p = { ...base, precioServicio: 12, rentaAnual: 0 };
+  const eq = M.compararFinanciacion(p).equilibrio.find(e => e.contra === 'contado').porVan;
+  const van = (renta) => M.compararFinanciacion({ ...p, rentaAnual: renta, financiacion: 'contado' }).filas;
+  const g = f => ({ c: f.find(x => x.tipo === 'contado').van, r: f.find(x => x.tipo === 'renting').van });
+  assert.ok(g(van(eq * 0.8)).r > g(van(eq * 0.8)).c);
+  assert.ok(g(van(eq * 1.2)).r < g(van(eq * 1.2)).c);
+});
+
+test('compararFinanciacion: datos obligatorios ausentes devuelven error por opción', () => {
+  const c = M.compararFinanciacion({ ...base, precio: 0, rentaAnual: 50000 });
+  assert.ok(c.filas.filter(f => f.tipo !== 'renting').every(f => !f.ok));   // sin precio no hay compra posible
+});

@@ -293,6 +293,11 @@
         van: vpn(flujosP, r),
         tir: tirP.valor,
         tirAccionista: tirA.valor,
+        vanAccionista: vpn(flujosA, r),
+        paybackAccionista: payback(flujosA, 0),
+        flujosAccionista: flujosA,
+        flujoAccionistaAcumulado: flujosA.map((c, i, arr) => arr.slice(0, i + 1).reduce((s2, x) => s2 + x, 0)),
+        costeFinanciero: costeFin,
         tco: tcoTotal,
         tcoTon: totalTon > 0 ? tcoTotal / totalTon : null,
         opexPorHoraProgramada: h.hs > 0 ? o1.total / h.hs : null,
@@ -352,7 +357,7 @@
   function valorMetrica(r, m) {
     if (!r.ok) return null;
     const I = r.indicadores;
-    const v = m === 'ebitda' ? I.ebitdaAnio1 : m === 'tcoTon' ? I.tcoTon : m === 'roi' ? I.roi : I.van;
+    const v = m === 'ebitda' ? I.ebitdaAnio1 : m === 'tcoTon' ? I.tcoTon : m === 'roi' ? I.roi : m === 'vanAcc' ? I.vanAccionista : m === 'tco' ? I.tco : I.van;
     return v == null || !isFinite(v) ? null : v;
   }
 
@@ -455,7 +460,48 @@
     };
   }
 
-  const API = { sustitucion, horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
+  // Compra (contado, préstamo, leasing) frente a renting/alquiler bajo las mismas condiciones de trabajo.
+  // Se compara con los flujos del ACCIONISTA (incluyen entrada, cuotas, intereses e impuestos), porque el flujo del proyecto no distingue la financiación.
+  const OPC_FIN = ['contado', 'prestamo', 'leasing', 'renting'];
+  function compararFinanciacion(p, opc) {
+    const o = Object.assign({ opciones: OPC_FIN }, opc || {});
+    const base = Object.assign({}, p);
+    const filas = [];
+    o.opciones.forEach(tipo => {
+      if (tipo === 'renting' && !(pos(base.rentaAnual) > 0)) { filas.push({ tipo, ok: false, sinCuota: true, errores: ['Falta la cuota anual de renting/alquiler'] }); return; }
+      const r = calcular(Object.assign({}, base, { financiacion: tipo }));
+      if (!r.ok) { filas.push({ tipo, ok: false, errores: r.errores }); return; }
+      const I = r.indicadores, f = r.financiacion;
+      const cuotas = r.anios.map(a => (f.propiedad ? a.cuota : f.rentaAnual));
+      filas.push({
+        tipo, ok: true, r,
+        desembolsoInicial: f.entrada + pos(base.capitalCirculante),
+        pagoAnual1: cuotas[0],
+        pagosTotales: cuotas.reduce((s, x) => s + x, 0) + (f.propiedad ? f.entrada : 0),
+        costeFinanciero: I.costeFinanciero,
+        valorFinal: f.venta,
+        opexAnio1: r.anios[0].opex,
+        ebitdaAnio1: I.ebitdaAnio1,
+        tco: I.tco, tcoTon: I.tcoTon,
+        van: I.vanAccionista, tir: I.tirAccionista, payback: I.paybackAccionista,
+        acumulado: I.flujoAccionistaAcumulado,
+        acumuladoFinal: I.flujoAccionistaAcumulado[I.flujoAccionistaAcumulado.length - 1]
+      });
+    });
+    // Cuota anual de renting que iguala a cada forma de compra (por VAN del accionista y por TCO): lo que el cliente puede pagar como máximo.
+    const equilibrio = [];
+    const R = filas.find(f => f.tipo === 'renting');
+    const prensting = Object.assign({}, base, { financiacion: 'renting', rentaAnual: pos(base.rentaAnual) > 0 ? base.rentaAnual : 1 });
+    filas.filter(f => f.ok && f.tipo !== 'renting').forEach(f => {
+      const tope = Math.max(10, f.r.inversion.total);
+      const porVan = umbral(prensting, 'rentaAnual', { metrica: 'vanAcc', objetivo: f.van, lo: 1, hi: tope });
+      const porTco = umbral(prensting, 'rentaAnual', { metrica: 'tco', objetivo: f.tco, lo: 1, hi: tope });
+      equilibrio.push({ contra: f.tipo, porVan, porTco });
+    });
+    return { filas, equilibrio, tieneRenting: !!(R && R.ok) };
+  }
+
+  const API = { compararFinanciacion, sustitucion, horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.Motor = API;
 })(typeof window !== 'undefined' ? window : globalThis);
