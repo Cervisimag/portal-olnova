@@ -45,14 +45,14 @@ footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.75}h2{b
 @media(max-width:600px){.eco-barra label{min-width:100%}}
 #informe{display:none;position:fixed;inset:0;z-index:20;background:#fff;color:#111;overflow:auto}#informe.on{display:block}
 .inf-bar{position:sticky;top:0;background:#191919;padding:10px 16px;display:flex;gap:8px;justify-content:flex-end;z-index:1}
-.inf-doc{max-width:900px;margin:0 auto;padding:24px 28px 40px;font:13px/1.45 system-ui}
+.inf-tw{overflow-x:auto;max-width:100%}.inf-doc{max-width:900px;margin:0 auto;padding:24px 28px 40px;font:13px/1.45 system-ui}
 .inf-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:5px solid #ffce00;padding-bottom:10px}.inf-cab img{height:38px;max-width:40%;object-fit:contain}
 .inf-marca{font:800 24px system-ui;letter-spacing:-1px;color:#191919}.inf-marca span{color:#ffce00;-webkit-text-stroke:.5px #191919}
 .inf-doc h1{font-size:21px;margin:4px 0}.inf-doc h2{font-size:16px;border-left:5px solid #ffce00;padding-left:8px;margin:22px 0 8px;break-after:avoid}.inf-doc h4{margin:10px 0 2px}
 .inf-doc table{width:100%;border-collapse:collapse;margin:6px 0 10px;background:#fff;color:#111}.inf-doc td,.inf-doc th{padding:5px 7px;border-bottom:1px solid #ddd;text-align:left;min-width:0;position:static;font-size:12px;vertical-align:top}
 .inf-doc th{background:#191919;color:#fff}.inf-doc td:first-child,.inf-doc th:first-child{position:static;min-width:0;background:transparent}.inf-doc th:first-child{background:#191919}
 .inf-doc a{color:#191919;word-break:break-all}.inf-n{font-size:12px;color:#444}.inf-pie{margin-top:22px;font-size:11px;color:#555;border-top:1px solid #ddd;padding-top:8px}
-@media print{body.imprimiendo>*:not(#informe){display:none!important}body.imprimiendo #informe{position:static;display:block;overflow:visible;background:#fff}.inf-bar{display:none!important}.inf-doc{padding:0;max-width:none}.inf-doc table{break-inside:avoid}@page{margin:14mm}}
+@media print{.inf-tw{overflow:visible}body.imprimiendo>*:not(#informe){display:none!important}body.imprimiendo #informe{position:static;display:block;overflow:visible;background:#fff}.inf-bar{display:none!important}.inf-doc{padding:0;max-width:none}.inf-doc table{break-inside:avoid}@page{margin:14mm}}
 </style>
 <header><span class=brand>OLNOVA<span>.</span></span><img src="img/logo_cervisimag.png" alt="Cervisimag"></header>
 <nav><button data-v=cat class=on>Catálogo</button><button data-v=cmp>Comparador</button><button data-v=pres>Presentaciones</button><button data-v=sim>Simulador 3D</button><button data-v=eco>Análisis económico</button></nav>

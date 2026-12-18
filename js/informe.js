@@ -7,7 +7,7 @@
   const F = () => EcoAPI.fmt;
   const ETQ_FIN = { contado: 'Compra al contado', prestamo: 'Préstamo bancario', leasing: 'Leasing financiero', renting: 'Renting', operativo: 'Alquiler operativo', personalizada: 'Financiación personalizada' };
 
-  const tabla = (cab, filas, cls) => `<table${cls ? ` class="${cls}"` : ''}><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const tabla = (cab, filas, cls) => `<div class="inf-tw"><table${cls ? ` class="${cls}"` : ''}><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const nombre = m => (m && m.marca ? (m.modelo.toUpperCase().startsWith(m.marca.toUpperCase()) ? m.modelo : m.marca + ' ' + m.modelo) : '—');
   const num = (f, v) => (Number.isInteger(v) ? f.nf(v) : f.nf(v, 2));
 
@@ -160,6 +160,62 @@
       }
       A.push({ k: 'vida', t: 'Ciclo de vida', h: hv });
 
+      // Enfoque de demanda A / B
+      const base0 = +c.SHARED.tonAnuales.v || 0, add0 = Math.max(0, +c.SHARED.demandaAdicional.v || 0);
+      const enf = rs.map(x => {
+        const pb = Motor.aplicarEscenario(Object.assign({}, EcoAPI.parametros(x.s), { tonAnuales: base0 }), c.escenario);
+        const pt = Motor.aplicarEscenario(Object.assign({}, EcoAPI.parametros(x.s), { tonAnuales: base0 + add0 }), c.escenario);
+        return { x, e: Motor.enfoqueDemanda(pb, Math.max(0, pt.tonAnuales - pb.tonAnuales)) };
+      });
+      const enfOk = enf.filter(q => q.e.ok);
+      if (enfOk.length) {
+        const justificada = String(c.SHARED.justificacionDemanda.v || '').trim();
+        const cabE = ['Concepto'].concat(enf.map(q => esc(nombre(q.x.m))));
+        const fE = (l, fn) => [l].concat(enf.map(q => (q.e.ok ? fn(q.e) : 'Faltan datos')));
+        const conIng = enfOk.some(q => q.e.conIngresos);
+        let he = `<p class="inf-n">A: todas las máquinas procesan la misma demanda base (${f.nf(base0)} t/año), si tienen capacidad. B: cada máquina puede tratar hasta su capacidad, pero solo se contabilizan ingresos por la demanda adicional declarada y justificada; no se asignan ingresos ficticios por poder triturar más. Enfoque aplicado al resto del informe: <strong>${c.SHARED.enfoque.v === 'B' ? 'B (potencial productivo)' : 'A (demanda fija)'}</strong>.</p>`;
+        if (add0 > 0) he += `<p>Demanda adicional declarada: ${f.nf(add0)} t/año. ${justificada ? 'Justificación: ' + esc(justificada) + '.' : '<strong>SIN JUSTIFICAR: no debe presentarse como ingreso al cliente.</strong>'}</p>`;
+        else he += '<p>No se ha declarado demanda adicional: el enfoque B coincide con el A.</p>';
+        he += tabla(cabE, [
+          fE('Capacidad efectiva anual', e => f.nf(e.cap) + ' t'),
+          fE('Toneladas tratadas · A', e => f.nf(e.tratA) + ' t'), fE('Toneladas tratadas · B', e => f.nf(e.tratB) + ' t'),
+          fE('Ocupación · A / B', e => f.porc(e.ocupacionA) + ' / ' + f.porc(e.ocupacionB)),
+          fE('Capacidad ociosa · B', e => f.nf(e.ociosaB) + ' t'), fE('Demanda no atendida · B', e => f.nf(e.noAtendidaB) + ' t'),
+          fE('Ingresos adicionales, año 1', e => f.eur(e.ingresosAdicionales))
+        ].concat(conIng ? [fE('VAN · A', e => f.eur(e.vanA)), fE('VAN · B', e => f.eur(e.vanB)), fE('Diferencia de VAN (B − A)', e => f.eur(e.deltaVan)),
+          fE('VAN a plena capacidad (hipotético, no contabilizado)', e => f.eur(e.vanPleno))] : []));
+        he += '<p class="inf-n">«Plena capacidad» es un techo teórico si existiera demanda para ocupar la máquina: no es una previsión ni se incluye en el resultado B.</p>';
+        A.push({ k: 'enfoque', t: 'Enfoque de demanda: fija o potencial productivo', h: he });
+      }
+
+      // Comprar o alquilar (máquina principal)
+      const pr0 = rs[0];
+      if (pr0 && pr0.s.estado !== 'existente') {
+        const cmp = Motor.compararFinanciacion(pr0.p);
+        const okc = cmp.filas.filter(q => q.ok);
+        if (okc.length) {
+          const ETQ4 = { contado: 'Compra al contado', prestamo: 'Préstamo', leasing: 'Leasing', renting: 'Renting / alquiler' };
+          const conIngC = pr0.p.precioServicio > 0;
+          const mejorC = conIngC ? okc.slice().sort((a, b) => b.van - a.van)[0] : okc.slice().sort((a, b) => a.tco - b.tco)[0];
+          let hc = `<p class="inf-n">Mismas condiciones de trabajo para ${esc(nombre(pr0.m))}. Se comparan los flujos del accionista (entrada, cuotas, intereses e impuestos). Importes sin IVA.</p>`;
+          if (!cmp.tieneRenting) hc += '<p><strong>No se ha indicado la cuota anual de renting o alquiler:</strong> no se compara y se calcula la cuota máxima que lo igualaría.</p>';
+          else hc += `<p>${conIngC ? 'Por VAN del accionista resulta mejor' : 'Por menor TCO resulta mejor'}: <strong>${ETQ4[mejorC.tipo]}</strong>.</p>`;
+          hc += tabla(['Concepto'].concat(okc.map(q => ETQ4[q.tipo])), [
+            ['Desembolso inicial'].concat(okc.map(q => f.eur(q.desembolsoInicial))), ['Pago anual (año 1)'].concat(okc.map(q => f.eur(q.pagoAnual1))),
+            ['Pagos totales en el horizonte'].concat(okc.map(q => f.eur(q.pagosTotales))), ['Coste financiero total'].concat(okc.map(q => f.eur(q.costeFinanciero))),
+            ['TCO'].concat(okc.map(q => f.eur(q.tco))), ['TCO por tonelada'].concat(okc.map(q => f.eur2(q.tcoTon) + '/t')),
+            ['EBITDA año 1'].concat(okc.map(q => f.eur(q.ebitdaAnio1)))
+          ].concat(conIngC ? [['VAN del accionista'].concat(okc.map(q => f.eur(q.van))),
+            ['TIR del accionista'].concat(okc.map(q => (q.desembolsoInicial <= 0 ? 'Sin inversión inicial' : q.tir == null ? 'Sin solución' : f.porc(q.tir)))),
+            ['Payback'].concat(okc.map(q => (q.desembolsoInicial <= 0 ? 'Sin inversión inicial' : f.anios(q.payback))))] : [])
+          .concat([['Flujo acumulado final'].concat(okc.map(q => f.eur(q.acumuladoFinal)))]));
+          if (cmp.equilibrio.length) hc += '<p class="inf-n"><strong>Cuota anual de renting que iguala a la compra</strong></p>' + tabla(['Comparación', 'Iguala el VAN', 'Iguala el TCO'],
+            cmp.equilibrio.map(e => ['Frente a ' + ETQ4[e.contra].toLowerCase(), e.porVan == null ? 'Sin cuota en el rango' : f.eur(e.porVan) + '/año', e.porTco == null ? '—' : f.eur(e.porTco) + '/año']));
+          hc += '<p class="inf-n">En renting la cuota es gasto operativo, sin valor residual ni inversión; en leasing se paga la opción de compra y no se valora la venta posterior de la máquina; el tratamiento contable real depende del contrato. Compare también liquidez, mantenimiento incluido y condiciones de fin de contrato.</p>';
+          A.push({ k: 'comprar', t: 'Comprar o alquilar', h: hc });
+        }
+      }
+
       const esc3 = ['conservador', 'base', 'optimista'];
       let h11 = tabla(['Equipo', 'Métrica'].concat(esc3.map(e => EcoAPI.ETQ_ESC[e])), ok.flatMap(x => {
         const rr = esc3.map(e => Motor.calcular(Motor.aplicarEscenario(EcoAPI.parametros(x.s), e)));
@@ -240,8 +296,15 @@
     const eventos = (sel.eventos || []).filter(e => e && e.anio > 0);
     if (eventos.length > 8) alert('El Excel admite hasta 8 eventos por máquina: se exportan los 8 primeros y los resultados de la hoja pueden diferir del portal.');
     const comparativa = c.SEL.map(s => ({ nombre: nombre(EcoAPI.porId(s.id)), r: EcoAPI.resultadoDe(s) }));
+    const base0 = +c.SHARED.tonAnuales.v || 0, add0 = Math.max(0, +c.SHARED.demandaAdicional.v || 0);
+    const enfoques = c.SEL.map(s2 => {
+      const pb = Motor.aplicarEscenario(Object.assign({}, EcoAPI.parametros(s2), { tonAnuales: base0 }), c.escenario);
+      const pt = Motor.aplicarEscenario(Object.assign({}, EcoAPI.parametros(s2), { tonAnuales: base0 + add0 }), c.escenario);
+      return { nombre: nombre(EcoAPI.porId(s2.id)), e: Motor.enfoqueDemanda(pb, Math.max(0, pt.tonAnuales - pb.tonAnuales)) };
+    });
+    const compra = sel.estado === 'existente' ? null : Motor.compararFinanciacion(p);
     const limpio = (maq.modelo || 'modelo').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    ExcelOlnova.exportar({ p, sel, maq, r, escenario: EcoAPI.ETQ_ESC[c.escenario], campos: c.CAMPOS, shared: c.SHARED, comparativa, cliente: d.cliente, proyecto: d.proyecto, eventos,
+    ExcelOlnova.exportar({ p, sel, maq, r, escenario: EcoAPI.ETQ_ESC[c.escenario], campos: c.CAMPOS, shared: c.SHARED, comparativa, enfoques, compra, cliente: d.cliente, proyecto: d.proyecto, eventos,
       nombreArchivo: 'analisis-economico-' + limpio + '.xlsx' });
   }
 

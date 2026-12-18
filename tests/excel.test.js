@@ -39,3 +39,41 @@ test('las celdas de entrada llevan validación de lista donde hay opciones fijas
   const H = construir().find(h => h.nombre === 'Hipotesis');
   assert.ok(H.validaciones.length === 3);
 });
+
+const construirConVistas = () => {
+  const pp = { ...p, rentaAnual: 90000 };
+  const enf = M.enfoqueDemanda({ ...pp, financiacion: 'contado' }, 20000);
+  return X.construir({ p: pp, sel: { src: { precio: 'manual', tph: 'manual', consumo: 'manual' } }, maq: { marca: 'OLNOVA', modelo: '75 DK' },
+    escenario: 'Base', campos, shared: {}, comparativa: [{ nombre: 'A', r: M.calcular(pp) }],
+    compra: M.compararFinanciacion(pp), enfoques: [{ nombre: 'M-75', e: enf }, { nombre: 'Sin datos', e: M.enfoqueDemanda({ ...pp, tphEfectivo: 0 }, 0) }] });
+};
+
+test('con las vistas nuevas el libro añade Comprar-Alquilar y Enfoque-Demanda', () => {
+  assert.deepEqual(construirConVistas().map(h => h.nombre), ['Resumen', 'Hipotesis', 'Calculo', 'Proyeccion', 'Comparador', 'Comprar-Alquilar', 'Enfoque-Demanda']);
+});
+
+test('Enfoque-Demanda tiene fórmulas de capacidad y los VAN del motor', () => {
+  const E = construirConVistas().find(h => h.nombre === 'Enfoque-Demanda');
+  const xml = E.xml();
+  assert.ok((xml.match(/<f>/g) || []).length >= 9);
+  assert.ok(xml.includes('MIN(B4,B5+B6)'));
+  const e = M.enfoqueDemanda({ ...p, rentaAnual: 90000, financiacion: 'contado' }, 20000);
+  assert.ok(xml.includes(`<v>${+e.vanB.toFixed(4)}</v>`));
+  assert.ok(xml.includes('Faltan datos'));
+});
+
+test('Comprar-Alquilar contiene los VAN del accionista, la cuota de equilibrio y el flujo acumulado', () => {
+  const Q = construirConVistas().find(h => h.nombre === 'Comprar-Alquilar');
+  const xml = Q.xml();
+  const c = M.compararFinanciacion({ ...p, rentaAnual: 90000 });
+  for (const f of c.filas.filter(x => x.ok)) assert.ok(xml.includes(`<v>${+f.van.toFixed(6)}</v>`), f.tipo);
+  assert.ok(xml.includes('Sin inversión inicial'));
+  assert.ok(xml.includes('Frente a compra al contado'));
+});
+
+test('el libro con siete hojas genera el zip con todas las entradas', async () => {
+  const buf = Buffer.from(await X.libro(construirConVistas()).arrayBuffer());
+  const t = buf.toString('latin1');
+  assert.ok(t.includes('xl/worksheets/sheet7.xml'));
+  assert.ok(t.includes('Enfoque-Demanda') && t.includes('Comprar-Alquilar'));
+});

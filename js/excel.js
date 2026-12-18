@@ -315,7 +315,91 @@
         if (v == null || !isFinite(v)) K.texto(3 + j, i + 1, '—'); else K.num(3 + j, i + 1, +v.toFixed(6), S.dec2);
       });
     });
-    return [Rz, H, C, P, K];
+    const extra = [];
+    const ETQF = { contado: 'Compra al contado', prestamo: 'Préstamo', leasing: 'Leasing', renting: 'Renting / alquiler' };
+
+    // ----- Hoja Comprar-Alquilar (valores del portal: flujos del accionista) -----
+    if (o.compra && o.compra.filas) {
+      const Q = new Hoja('Comprar-Alquilar', [46, 22, 22, 22, 22]);
+      Q.texto(0, 0, 'Comprar o alquilar: valores calculados en el portal con las mismas condiciones de trabajo (flujos del accionista; importes sin IVA). No se recalculan al editar las otras hojas.', S.titulo);
+      const ok = o.compra.filas.filter(f => f.ok);
+      Q.texto(2, 0, 'Concepto', S.cab);
+      ok.forEach((f, i) => Q.texto(2, i + 1, ETQF[f.tipo] || f.tipo, S.cab));
+      const cuenta = (etq, fn, est) => { const r0 = Q.nextRow = (Q.nextRow == null ? 3 : Q.nextRow + 1) - 0; Q.texto(r0, 0, etq); ok.forEach((f, i) => { const v = fn(f); if (v == null || (typeof v === 'number' && !isFinite(v))) Q.texto(r0, i + 1, '—'); else if (typeof v === 'string') Q.texto(r0, i + 1, v); else Q.num(r0, i + 1, +v.toFixed(6), est || S.dec2); }); };
+      Q.nextRow = null;
+      cuenta('Desembolso inicial (€)', f => f.desembolsoInicial);
+      cuenta('Pago anual, año 1 (€)', f => f.pagoAnual1);
+      cuenta('Pagos totales en el horizonte (€)', f => f.pagosTotales);
+      cuenta('Coste financiero total (€)', f => f.costeFinanciero);
+      cuenta('Valor de venta al final (€)', f => f.valorFinal);
+      cuenta('OPEX año 1, incluida la cuota de renting (€)', f => f.opexAnio1);
+      cuenta('EBITDA año 1 (€)', f => f.ebitdaAnio1);
+      cuenta('TCO (€)', f => f.tco);
+      cuenta('TCO por tonelada (€/t)', f => f.tcoTon);
+      cuenta('VAN del accionista (€)', f => f.van);
+      cuenta('TIR del accionista', f => (f.desembolsoInicial <= 0 ? 'Sin inversión inicial' : f.tir), S.pct);
+      cuenta('Payback (años)', f => (f.desembolsoInicial <= 0 ? 'Sin inversión inicial' : f.payback));
+      cuenta('Flujo acumulado final (€)', f => f.acumuladoFinal);
+      let r1 = (Q.nextRow || 3) + 2;
+      Q.texto(r1, 0, 'Flujo de caja acumulado del accionista (€)', S.negrita);
+      Q.texto(r1 + 1, 0, 'Año', S.cab);
+      ok.forEach((f, i) => Q.texto(r1 + 1, i + 1, ETQF[f.tipo] || f.tipo, S.cab));
+      const n = ok.length ? ok[0].acumulado.length : 0;
+      for (let t = 0; t < n; t++) {
+        Q.num(r1 + 2 + t, 0, t, S.ent0);
+        ok.forEach((f, i) => Q.num(r1 + 2 + t, i + 1, +f.acumulado[t].toFixed(6), S.dec2));
+      }
+      r1 = r1 + 3 + n;
+      Q.texto(r1, 0, 'Cuota anual de renting que iguala a la compra', S.negrita);
+      ['Comparación', 'Iguala el VAN (€/año)', 'Iguala el TCO (€/año)'].forEach((t, i) => Q.texto(r1 + 1, i, t, S.cab));
+      (o.compra.equilibrio || []).forEach((e, j) => {
+        Q.texto(r1 + 2 + j, 0, 'Frente a ' + (ETQF[e.contra] || e.contra).toLowerCase());
+        if (e.porVan == null) Q.texto(r1 + 2 + j, 1, 'Sin cuota en el rango'); else Q.num(r1 + 2 + j, 1, +e.porVan.toFixed(2), S.dec2);
+        if (e.porTco == null) Q.texto(r1 + 2 + j, 2, '—'); else Q.num(r1 + 2 + j, 2, +e.porTco.toFixed(2), S.dec2);
+      });
+      const rn = r1 + 3 + (o.compra.equilibrio || []).length;
+      Q.texto(rn, 0, 'Notas: en renting la cuota es gasto operativo, sin valor residual ni inversión; en leasing se paga la opción de compra y no se valora la venta posterior; el tratamiento contable real depende del contrato.', S.texto);
+      extra.push(Q);
+    }
+
+    // ----- Hoja Enfoque-Demanda (capacidad con fórmulas; VAN calculados en el portal) -----
+    if (o.enfoques && o.enfoques.length) {
+      const E = new Hoja('Enfoque-Demanda', [52, 24, 24, 24, 24, 24]);
+      E.texto(0, 0, 'Enfoque de demanda: A (demanda fija) frente a B (potencial productivo). Solo se contabilizan ingresos por la demanda adicional declarada y justificada. Las celdas amarillas son editables y recalculan las filas con fórmula; los VAN son valores del portal.', S.titulo);
+      E.texto(2, 0, 'Concepto', S.cab);
+      o.enfoques.forEach((x, i) => E.texto(2, i + 1, x.nombre, S.cab));
+      const L = ['Capacidad efectiva anual (t)', 'Demanda base (t/año)', 'Demanda adicional justificada (t/año)', 'Ingreso unitario, año 1 (€/t)',
+        'Toneladas tratadas · enfoque A (t)', 'Toneladas tratadas · enfoque B (t)', 'Ocupación · enfoque A', 'Ocupación · enfoque B', 'Capacidad ociosa · B (t)',
+        'Demanda no atendida · B (t)', 'Ingresos adicionales, año 1 · B − A (€)', 'Demanda adicional necesaria para ocupar la máquina (t)',
+        'VAN · enfoque A (€)', 'VAN · enfoque B (€)', 'Diferencia de VAN (B − A) (€)', 'VAN a plena capacidad (hipotético, no contabilizado) (€)'];
+      L.forEach((t, j) => E.texto(3 + j, 0, t, j < 4 ? S.negrita : S.normal));
+      o.enfoques.forEach((x, i) => {
+        const c = i + 1, cl = colL(c);
+        if (!x.e || !x.e.ok) { E.texto(3, c, 'Faltan datos'); return; }
+        const e = x.e;
+        const ingU = e.tratA > 0 ? e.rA.anios[0].ingresos / e.tratA : 0;
+        E.num(3, c, +e.cap.toFixed(4), S.dec2);
+        E.num(4, c, +e.base.toFixed(4), S.entrada);
+        E.num(5, c, +e.adicional.toFixed(4), S.entrada);
+        E.num(6, c, +ingU.toFixed(6), S.entrada);
+        E.form(7, c, `MIN(${cl}4,${cl}5)`, S.dec2);
+        E.form(8, c, `MIN(${cl}4,${cl}5+${cl}6)`, S.dec2);
+        E.form(9, c, `IF(${cl}4>0,${cl}8/${cl}4,"")`, S.pct);
+        E.form(10, c, `IF(${cl}4>0,${cl}9/${cl}4,"")`, S.pct);
+        E.form(11, c, `MAX(0,${cl}4-${cl}9)`, S.dec2);
+        E.form(12, c, `MAX(0,${cl}5+${cl}6-${cl}9)`, S.dec2);
+        E.form(13, c, `(${cl}9-${cl}8)*${cl}7`, S.dec2);
+        E.form(14, c, `MAX(0,${cl}4-${cl}5)`, S.dec2);
+        if (e.conIngresos) {
+          E.num(15, c, +e.vanA.toFixed(4), S.dec2); E.num(16, c, +e.vanB.toFixed(4), S.dec2);
+          E.form(17, c, `${cl}17-${cl}16`, S.dec2);
+          E.num(18, c, +e.vanPleno.toFixed(4), S.dec2);
+        } else { [15, 16, 17, 18].forEach(r => E.texto(r, c, 'Sin precio de servicio')); }
+      });
+      E.texto(20, 0, 'Notas: «plena capacidad» es un techo teórico si existiera demanda para ocupar la máquina; no es una previsión ni forma parte del resultado B. Importes sin IVA.', S.texto);
+      extra.push(E);
+    }
+    return [Rz, H, C, P, K].concat(extra);
   }
 
   function exportar(o) {
