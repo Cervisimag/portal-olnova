@@ -164,3 +164,47 @@ test('consistencia: flujo acumulado final = suma de flujos del proyecto', () => 
   const ultimo = r.indicadores.flujoAcumulado[r.indicadores.flujoAcumulado.length - 1];
   assert.ok(Math.abs(suma - ultimo) < 1e-6);
 });
+
+test('tornado: ordenado por efecto y con el signo esperado', () => {
+  const p = { ...base, precioServicio: 12 };
+  const s = M.sensibilidad(p, { variacion: 0.1, metrica: 'van' });
+  assert.equal(s.ok, true);
+  for (let i = 1; i < s.filas.length; i++) assert.ok(s.filas[i - 1].swing >= s.filas[i].swing);
+  const ps = s.filas.find(f => f.k === 'precioServicio');
+  assert.ok(ps.alto > ps.bajo);                      // más precio de venta, más VAN
+  const pc = s.filas.find(f => f.k === 'precioCombustible');
+  assert.ok(pc.alto < pc.bajo);                      // más combustible, menos VAN
+  assert.ok(!s.filas.some(f => f.k === 'tin'));      // al contado el interés no influye
+});
+
+test('tornado: sin datos suficientes no calcula', () => {
+  const s = M.sensibilidad({ ...base, precio: 0 });
+  assert.equal(s.ok, false);
+});
+
+test('umbral de toneladas: el VAN en el umbral es cero', () => {
+  const p = { ...base, precioServicio: 12 };
+  const t = M.umbral(p, 'tonAnuales', { lo: 1, hi: M.horas(p).cap });
+  assert.ok(t > 0 && t < M.horas(p).cap);
+  const van = M.calcular({ ...p, tonAnuales: t }).indicadores.van;
+  assert.ok(Math.abs(van) < 1);
+});
+
+test('umbral máximo del combustible: el VAN en el umbral es cero', () => {
+  const p = { ...base, precioServicio: 12 };
+  const c = M.umbral(p, 'precioCombustible', { lo: 0.01, hi: 60 });
+  assert.ok(c > p.precioCombustible);
+  const van = M.calcular({ ...p, precioCombustible: c }).indicadores.van;
+  assert.ok(Math.abs(van) < 1);
+});
+
+test('umbral sin cambio de signo devuelve null', () => {
+  const p = { ...base, precioServicio: 12 };
+  assert.equal(M.umbral(p, 'precioServicio', { lo: 50, hi: 100 }), null);   // VAN siempre positivo en ese rango
+});
+
+test('curva: monótona en toneladas cuando el servicio cubre el coste variable', () => {
+  const p = { ...base, precioServicio: 12 };
+  const c = M.curva(p, 'tonAnuales', { puntos: 5, rango: [0.2, 0.9] });
+  for (let i = 1; i < c.length; i++) assert.ok(c[i].y >= c[i - 1].y);
+});

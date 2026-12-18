@@ -214,6 +214,80 @@
     return `<div class="eco-kpi"><span>${lbl}</span><b>${val}</b>${nota ? `<small>${nota}</small>` : ''}</div>`;
   }
 
+  /* ---------- Sensibilidad: tornado, umbrales y curva ---------- */
+  const SENS = { metrica: 'van', variacion: 0.1 };
+  const FMT_M = { van: eur, ebitda: eur, tcoTon: v => eur2(v) + '/t', roi: porc };
+  const ETQ_M = { van: 'VAN', ebitda: 'EBITDA anual (año 1)', tcoTon: 'TCO por tonelada', roi: 'ROI contable' };
+
+  function svgTornado(sens) {
+    const fm = FMT_M[sens.metrica];
+    const w = 560, rowH = 30, lab = 190, centro = lab + (w - lab) / 2;
+    const maxD = Math.max(1e-9, ...sens.filas.flatMap(f => [Math.abs(f.bajo - sens.base), Math.abs(f.alto - sens.base)]));
+    const esc_ = (w - lab) / 2 - 62;
+    const mejor = d => (sens.metrica === 'tcoTon' ? d < 0 : d > 0);
+    const h = sens.filas.length * rowH + 22;
+    const pc = nf(sens.variacion * 100);
+    const barras = sens.filas.map((f, i) => {
+      const y = 20 + i * rowH;
+      const dl = f.bajo - sens.base, dh = f.alto - sens.base;
+      const seg = (d, etq) => {
+        const ancho = Math.max(1, Math.abs(d) / maxD * esc_);
+        const x = d < 0 ? centro - ancho : centro;
+        const col = mejor(d) ? '#2e7d32' : '#c62828';
+        const tx = d < 0 ? centro - ancho - 4 : centro + ancho + 4;
+        return `<rect x="${x}" y="${y}" width="${ancho}" height="18" fill="${col}"><title>${esc(etq)}: ${esc(fm(sens.base + d))}</title></rect><text x="${tx}" y="${y + 13}" font-size="10.5" text-anchor="${d < 0 ? 'end' : 'start'}">${esc(fm(sens.base + d))}</text>`;
+      };
+      return `<text x="0" y="${y + 13}" font-size="12">${esc(f.label)}</text>${seg(dl, '−' + pc + ' %')}${seg(dh, '+' + pc + ' %')}`;
+    }).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" class="eco-svg" style="max-width:640px" role="img" aria-label="Gráfico tornado de sensibilidad">
+      <text x="${centro}" y="11" font-size="11" text-anchor="middle">Caso base: ${esc(fm(sens.base))}</text>
+      <line x1="${centro}" x2="${centro}" y1="14" y2="${h}" stroke="currentColor" stroke-opacity=".5"/>${barras}</svg>`;
+  }
+
+  function svgCurva(puntos, xEtq, fm) {
+    const pts = puntos.filter(q => q.y != null);
+    if (pts.length < 2) return '<p class="eco-nota">Sin datos suficientes para la curva.</p>';
+    const w = 520, h = 200, padL = 80, padB = 28, padT = 10;
+    const xs = pts.map(q => q.x), ys = pts.map(q => q.y);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(0, ...ys);
+    const X = v => padL + (w - padL - 12) * (v - x0) / ((x1 - x0) || 1);
+    const Y = v => padT + (h - padT - padB) * (1 - (v - y0) / ((y1 - y0) || 1));
+    const l = pts.map(q => `${X(q.x).toFixed(1)},${Y(q.y).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 ${w} ${h}" class="eco-svg" role="img" aria-label="Curva de sensibilidad">
+      <line x1="${padL}" x2="${w - 12}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>
+      <polyline points="${l}" fill="none" stroke="#191919" stroke-width="2.5"/>
+      ${pts.map(q => `<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="3.5" fill="#ffce00" stroke="#191919"/>`).join('')}
+      <text x="${padL}" y="${h - 8}" font-size="11">${nf(x0)}</text><text x="${w - 12}" y="${h - 8}" font-size="11" text-anchor="end">${nf(x1)}</text>
+      <text x="${(padL + w) / 2}" y="${h - 8}" font-size="11" text-anchor="middle">${esc(xEtq)}</text>
+      <text x="4" y="${Y(y1) + 4}" font-size="11">${esc(fm(y1))}</text><text x="4" y="${Y(y0) + 4}" font-size="11">${esc(fm(y0))}</text></svg>`;
+  }
+
+  function sensibilidadHTML(sel) {
+    const p = Motor.aplicarEscenario(parametros(sel), ESCENARIO.nombre);
+    const sens = Motor.sensibilidad(p, { variacion: SENS.variacion, metrica: SENS.metrica });
+    const ctl = `<div class="ctl eco-barra"><label>Métrica<select id="eco-sens-m">${Object.keys(ETQ_M).map(k => `<option value="${k}"${k === SENS.metrica ? ' selected' : ''}>${ETQ_M[k]}</option>`).join('')}</select></label><label>Variación de cada variable<select id="eco-sens-v">${[0.05, 0.1, 0.2, 0.3].map(v => `<option value="${v}"${v === SENS.variacion ? ' selected' : ''}>±${v * 100} %</option>`).join('')}</select></label></div>`;
+    if (!sens.ok) return `<h3>Sensibilidad</h3><p class="eco-nota">Completa los datos obligatorios para calcularla.</p>`;
+    const cap = Motor.horas(p).cap;
+    const tMin = Motor.umbral(p, 'tonAnuales', { lo: 1, hi: Math.max(2, cap) });
+    const fMax = p.energia === 'electrico' ? null : Motor.umbral(p, 'precioCombustible', { lo: 0.01, hi: Math.max(60, pos0(p.precioCombustible) * 20) });
+    const sMin = Motor.umbral(p, 'precioServicio', { lo: 0.01, hi: Math.max(100, pos0(p.precioServicio) * 10) });
+    const tph = pos0(p.tphEfectivo);
+    const costeMaxT = fMax != null && tph > 0 ? fMax * pos0(p.consumoLh) / tph : null;
+    const no = 'no existe en el rango razonable';
+    const curva = Motor.curva(p, 'tonAnuales', { metrica: 'van', puntos: 9, rango: [0.2, Math.max(0.3, Math.min(1.5, cap / Math.max(1, pos0(p.tonAnuales))))] });
+    return `<h3>Sensibilidad y umbrales</h3>
+      <p class="eco-nota">Cada variable se mueve por separado manteniendo el resto. Verde: mejora la métrica; rojo: la empeora. Mide sensibilidad, no probabilidad.</p>
+      ${ctl}${svgTornado(sens)}
+      <div class="eco-kpis">
+        ${tarjeta('Toneladas mínimas anuales (VAN = 0)', tMin == null ? no : nf(tMin) + ' t/año', 'Por debajo la inversión no se recupera')}
+        ${tarjeta('Precio máximo del combustible (VAN = 0)', fMax == null ? (p.energia === 'electrico' ? 'No aplica' : no) : nf(fMax, 2) + ' €/l', 'Con el resto de hipótesis')}
+        ${tarjeta('Coste energético máximo por tonelada', costeMaxT == null ? '—' : eur2(costeMaxT) + '/t', 'Combustible máximo × consumo / producción')}
+        ${tarjeta('Precio mínimo del servicio (VAN = 0)', sMin == null ? no : eur2(sMin) + '/t', 'Para recuperar la inversión en el horizonte')}
+      </div>
+      <h3>Curva del VAN según las toneladas anuales</h3>${svgCurva(curva, 'toneladas anuales tratadas', eur)}`;
+  }
+  const pos0 = x => (typeof x === 'number' && isFinite(x) ? Math.max(0, x) : 0);
+
   function renderResultados() {
     const s = SEL[0];
     const r = resultadoDe(s);
@@ -250,7 +324,8 @@
       ${svgLinea(acum, etiq)}
       <h3>Evolución anual</h3>
       <div class="eco-tabla"><table><thead><tr><th>Año</th><th>Ingresos</th><th>OPEX</th><th>EBITDA</th><th>Amortiz.</th><th>Gasto fin.</th><th>Beneficio neto</th><th>Flujo proyecto</th></tr></thead><tbody>${filas}</tbody></table></div>
-      <p class="eco-nota">Punto de equilibrio operativo: <b>${I.puntoEquilibrio == null ? '—' : nf(I.puntoEquilibrio) + ' t/año'}</b> · con amortización e intereses: <b>${I.puntoEquilibrioAmortizacion == null ? '—' : nf(I.puntoEquilibrioAmortizacion) + ' t/año'}</b></p>`;
+      <p class="eco-nota">Punto de equilibrio operativo: <b>${I.puntoEquilibrio == null ? '—' : nf(I.puntoEquilibrio) + ' t/año'}</b> · con amortización e intereses: <b>${I.puntoEquilibrioAmortizacion == null ? '—' : nf(I.puntoEquilibrioAmortizacion) + ' t/año'}</b></p>
+      ${sensibilidadHTML(s)}`;
   }
 
   /* ---------- Comparador de hasta cinco máquinas (misma demanda y mismas condiciones) ---------- */
@@ -348,6 +423,8 @@
       if (k === 'financiacion' || k === 'seguroActivo') renderFormulario();
       renderResultados(); renderComparador();
     }
+    if (t.id === 'eco-sens-m') { SENS.metrica = t.value; renderResultados(); }
+    if (t.id === 'eco-sens-v') { SENS.variacion = parseFloat(t.value); renderResultados(); }
     if (t.id === 'eco-escenario') { ESCENARIO.nombre = t.value; renderResultados(); renderComparador(); }
     if (t.id === 'eco-sims' && t.value !== '') {
       const s = leerSims()[+t.value];

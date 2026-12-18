@@ -315,7 +315,85 @@
     return q;
   }
 
-  const API = { horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario };
+  /* ---------- 8. Sensibilidad: tornado, umbrales y curvas ---------- */
+  const VARS_SENS = [
+    ['tphEfectivo', 'Producción efectiva (t/h)'], ['tonAnuales', 'Toneladas anuales'], ['precioServicio', 'Precio de venta del servicio'],
+    ['precioCombustible', 'Precio del combustible'], ['precio', 'Precio de adquisición'], ['horasDia', 'Horas de trabajo al día'],
+    ['disponibilidad', 'Disponibilidad mecánica'], ['utilizacion', 'Utilización efectiva'], ['costeHoraPersonal', 'Coste horario de personal'],
+    ['mantenimiento', 'Costes de mantenimiento'], ['tin', 'Tipo de interés'], ['residualPct', 'Valor residual']
+  ];
+
+  function escalar(p, k, f) {
+    const q = Object.assign({}, p);
+    if (k === 'mantenimiento') {
+      q.mantPct = pos(p.mantPct) * f; q.mantEurH = pos(p.mantEurH) * f; q.mantContratoAnual = pos(p.mantContratoAnual) * f;
+    } else {
+      q[k] = pos(p[k]) * f;
+      if (k === 'disponibilidad' || k === 'utilizacion' || k === 'residualPct') q[k] = Math.min(100, q[k]);
+    }
+    return q;
+  }
+
+  function valorMetrica(r, m) {
+    if (!r.ok) return null;
+    const I = r.indicadores;
+    const v = m === 'ebitda' ? I.ebitdaAnio1 : m === 'tcoTon' ? I.tcoTon : m === 'roi' ? I.roi : I.van;
+    return v == null || !isFinite(v) ? null : v;
+  }
+
+  // Tornado: cada variable se mueve ±variacion (0,1 = ±10 %) y se mide el efecto sobre la métrica. Orden: mayor efecto primero.
+  function sensibilidad(p, opc) {
+    const o = Object.assign({ variacion: 0.1, metrica: 'van' }, opc || {});
+    const base = calcular(p);
+    if (!base.ok) return { ok: false, errores: base.errores, filas: [] };
+    const v0 = valorMetrica(base, o.metrica);
+    const filas = [];
+    for (const [k, label] of VARS_SENS) {
+      const bajo = valorMetrica(calcular(escalar(p, k, 1 - o.variacion)), o.metrica);
+      const alto = valorMetrica(calcular(escalar(p, k, 1 + o.variacion)), o.metrica);
+      if (bajo == null || alto == null || v0 == null) continue;
+      const swing = Math.abs(alto - bajo);
+      if (swing > 1e-9) filas.push({ k, label, bajo, alto, swing });
+    }
+    filas.sort((a, b) => b.swing - a.swing);
+    return { ok: true, base: v0, metrica: o.metrica, variacion: o.variacion, filas };
+  }
+
+  // Valor de la variable k para el que la métrica cruza el objetivo (por defecto VAN = 0), por bisección sobre [lo, hi].
+  function umbral(p, k, opc) {
+    const o = Object.assign({ metrica: 'van', objetivo: 0, lo: null, hi: null }, opc || {});
+    const val0 = pos(p[k]);
+    const lo = o.lo == null ? 0 : o.lo;
+    const hi = o.hi == null ? val0 * 10 : o.hi;
+    const f = x => {
+      const q = Object.assign({}, p); q[k] = x;
+      const v = valorMetrica(calcular(q), o.metrica);
+      return v == null ? null : v - o.objetivo;
+    };
+    let a = lo, b = hi, fa = f(a), fb = f(b);
+    if (fa == null || fb == null || Math.sign(fa) === Math.sign(fb)) return null;
+    for (let i = 0; i < 100; i++) {
+      const m = (a + b) / 2, fm = f(m);
+      if (fm == null) return null;
+      if (Math.sign(fm) === Math.sign(fa)) { a = m; fa = fm; } else b = m;
+    }
+    return (a + b) / 2;
+  }
+
+  // Curva de la métrica al variar k entre rango[0] y rango[1] veces su valor actual.
+  function curva(p, k, opc) {
+    const o = Object.assign({ metrica: 'van', puntos: 9, rango: [0.5, 1.5] }, opc || {});
+    const out = [];
+    for (let i = 0; i < o.puntos; i++) {
+      const f = o.rango[0] + (o.rango[1] - o.rango[0]) * i / (o.puntos - 1);
+      const x = pos(p[k]) * f;
+      const q = Object.assign({}, p); q[k] = x;
+      out.push({ x, y: valorMetrica(calcular(q), o.metrica) });
+    }
+    return out;
+  }
+
+  const API = { horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.Motor = API;
 })(typeof window !== 'undefined' ? window : globalThis);
