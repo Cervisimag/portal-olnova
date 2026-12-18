@@ -208,3 +208,77 @@ test('curva: monótona en toneladas cuando el servicio cubre el coste variable',
   const c = M.curva(p, 'tonAnuales', { puntos: 5, rango: [0.2, 0.9] });
   for (let i = 1; i < c.length; i++) assert.ok(c[i].y >= c[i - 1].y);
 });
+
+/* ---------- Ciclo de vida ---------- */
+test('evento extraordinario: aumenta el OPEX solo en su año y baja el EBITDA en la misma cantidad', () => {
+  const sin = M.calcular({ ...base, precioServicio: 12 });
+  const con = M.calcular({ ...base, precioServicio: 12, eventos: [{ anio: 3, tipo: 'sustitucion', importe: 40000 }] });
+  for (let i = 0; i < 5; i++) {
+    const d = con.anios[i].opex - sin.anios[i].opex;
+    assert.ok(Math.abs(d - (i === 2 ? 40000 : 0)) < 1e-6);
+  }
+  assert.ok(Math.abs((sin.anios[2].ebitda - con.anios[2].ebitda) - 40000) < 1e-6);
+});
+
+test('evento fuera del horizonte se ignora', () => {
+  const a = M.calcular({ ...base, precioServicio: 12 });
+  const b = M.calcular({ ...base, precioServicio: 12, eventos: [{ anio: 9, importe: 99999 }] });
+  assert.equal(a.indicadores.van, b.indicadores.van);
+});
+
+test('parada programada: reduce la capacidad y las toneladas solo ese año', () => {
+  const p = { ...base, precioServicio: 12, tonAnuales: 110000 };
+  const r = M.calcular({ ...p, eventos: [{ anio: 2, tipo: 'parada', dias: 40, importe: 0 }] });
+  assert.equal(r.anios[0].trat, 110000);
+  assert.ok(r.anios[1].trat < 110000);
+  assert.equal(r.anios[2].trat, 110000);
+  assert.ok(r.anios[1].ingresos < r.anios[0].ingresos);
+});
+
+test('variación propia del combustible sustituye a la inflación solo en la energía', () => {
+  const p = { ...base, precioServicio: 12, inflacion: 0 };
+  const a = M.calcular(p);
+  const b = M.calcular({ ...p, variacionEnergia: 10 });
+  const energia1 = a.opex.lineas.find(l => l.concepto === 'Combustible').importe;
+  assert.ok(Math.abs((b.anios[2].opex - a.anios[2].opex) - energia1 * (1.1 * 1.1 - 1)) < 1e-6);
+  assert.equal(b.anios[0].opex, a.anios[0].opex);
+});
+
+test('valor de mercado: el residual sigue la curva anual y la amortización contable es coherente', () => {
+  const r = M.calcular({ ...base, precioServicio: 12, depMercadoPct: 10, horizonte: 5 });
+  const C = r.inversion.total;
+  assert.ok(Math.abs(r.financiacion.resid - C * Math.pow(0.9, 5)) < 1e-6);
+  assert.ok(Math.abs(r.financiacion.venta - C * Math.pow(0.9, 5)) < 1e-6);
+  assert.ok(Math.abs(r.anios[0].dep - (C - r.financiacion.resid) / 10) < 1e-6);
+});
+
+test('sustitución: una máquina idéntica no aporta ventaja al sustituir hoy', () => {
+  const pA = { ...base, precioServicio: 12, tonAnuales: 100000 };
+  const s = M.sustitucion(pA, { ...pA });
+  assert.equal(s.ok, true);
+  assert.ok(Math.abs(s.filas[0].delta) < 1e-6);
+  assert.equal(s.mejorY, null);
+});
+
+test('sustitución: una máquina mucho más eficiente compensa y se recomienda sustituir pronto', () => {
+  const pA = { ...base, precioServicio: 12, tonAnuales: 100000, precio: 100000, consumoLh: 60 };
+  const pB = { ...pA, precio: 300000, consumoLh: 10 };
+  const s = M.sustitucion(pA, pB);
+  assert.ok(s.filas[0].delta > 0);
+  assert.equal(s.mejorY, 0);
+  assert.ok(s.ahorroAcumulado[s.ahorroAcumulado.length - 1] > 0);
+  assert.ok(s.incremental.van > 0);
+});
+
+test('sustitución: una máquina peor nunca compensa (se mantiene la actual)', () => {
+  const pA = { ...base, precioServicio: 12, tonAnuales: 100000, precio: 100000, consumoLh: 30 };
+  const pB = { ...pA, precio: 400000, consumoLh: 80 };
+  const s = M.sustitucion(pA, pB);
+  assert.equal(s.mejorY, null);
+  assert.ok(s.filas.every(f => f.delta < 0));
+});
+
+test('sustitución: sin datos obligatorios devuelve error y no calcula', () => {
+  const s = M.sustitucion({ ...base, precio: 0 }, base);
+  assert.equal(s.ok, false);
+});

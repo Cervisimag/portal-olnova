@@ -96,8 +96,11 @@
   function plan(p, inv) {
     const tipo = p.financiacion || 'contado';
     const C = inv.total;
-    const out = { tipo, entrada: 0, principal: 0, filas: [], comisiones: 0, rentaAnual: 0, venta: 0, propiedad: true };
-    const resid = pct(p.residualPct) * C;
+    const out = { tipo, entrada: 0, principal: 0, filas: [], comisiones: 0, rentaAnual: 0, venta: 0, propiedad: true, resid: 0 };
+    const Nh = Math.max(1, Math.min(15, Math.round(pos(p.horizonte))));
+    const dm = pct(p.depMercadoPct);          // pérdida anual de valor de mercado; si es > 0 sustituye al % de residual fijo
+    const resid = dm > 0 ? C * Math.pow(1 - Math.min(dm, 1), Nh) : pct(p.residualPct) * C;
+    out.resid = resid;
 
     if (tipo === 'contado') {
       out.entrada = C;
@@ -214,7 +217,7 @@
     const rev1 = h.trat * ingUnit;
     const owned = fin.propiedad;
     const C = owned ? inv.total : 0;
-    const dep = owned ? C * (1 - pct(p.residualPct)) / vida : 0;
+    const dep = owned ? (C - fin.resid) / vida : 0;
     const wc = pos(p.capitalCirculante);
 
     if (h.insuficiente) avisos.push('La capacidad anual no alcanza la demanda: solo se tratan ' + Math.round(h.trat).toLocaleString('es-ES') + ' t.');
@@ -222,13 +225,25 @@
     if (!p.seguroActivo) avisos.push('Seguros no incluidos: introduzca la póliza para un OPEX completo.');
     if (!(pos(p.precioServicio) > 0)) avisos.push('Sin precio de venta del servicio: los ingresos son cero.');
 
+    const eventos = Array.isArray(p.eventos) ? p.eventos.filter(e => e && num(e.anio) >= 1 && Math.round(num(e.anio)) <= N) : [];
+    const veOk = typeof p.variacionEnergia === 'number' && isFinite(p.variacionEnergia);
     const anios = [];
     for (let t = 1; t <= N; t++) {
       const g = Math.pow(1 + infl, t - 1);
+      const ge = veOk ? Math.pow(1 + p.variacionEnergia / 100, t - 1) : g;   // energía: variación propia si se indica
       const ag = Math.pow(1 + aging, t - 1);
-      const ingresos = rev1 * g;
+      const ev = eventos.filter(e => Math.round(e.anio) === t);
+      const dias = ev.reduce((s, e) => s + pos(e.dias), 0);                  // paradas programadas: días sin producción
+      const extra = ev.reduce((s, e) => s + pos(e.importe), 0);              // sustituciones y reparaciones extraordinarias
+      const ht = dias > 0 ? horas(Object.assign({}, p, { diasAnio: Math.max(0, pos(p.diasAnio) - dias) })) : h;
+      const ot = dias > 0 ? costesAnio1(p, ht, inv) : o1;
+      const ingresos = ht.trat * ingUnit * g;
       let opex = 0;
-      for (const l of o1.lineas) opex += l.importe * g * (l.envejece ? ag : 1);
+      for (const l of ot.lineas) {
+        const energ = l.concepto === 'Combustible' || l.concepto === 'Electricidad';
+        opex += l.importe * (energ ? ge : g) * (l.envejece ? ag : 1);
+      }
+      opex += extra;
       if (!owned) opex += fin.rentaAnual;                     // renting: cuota de alquiler como gasto operativo
       const ebitda = ingresos - opex;
       const depT = t <= vida ? dep : 0;
@@ -241,7 +256,7 @@
       const cierre = t === N ? fin.venta + wc : 0;
       const flujoProyecto = ebitda - imp * Math.max(0, ebit) + cierre;
       const flujoAccionista = ebitda - impuesto - fila.cuota - comis + cierre;
-      anios.push({ t, ingresos, opex, ebitda, dep: depT, ebit, intereses: fila.interes, comisiones: comis,
+      anios.push({ t, ingresos, opex, extra, trat: ht.trat, hUso: ht.hUso, ebitda, dep: depT, ebit, intereses: fila.interes, comisiones: comis,
                    cuota: fila.cuota, ebt, impuesto, bn, flujoProyecto, flujoAccionista });
     }
 
@@ -393,7 +408,54 @@
     return out;
   }
 
-  const API = { horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
+  /* ---------- 9. Sustitución de equipo (análisis incremental) ----------
+     pA: máquina actual (su precio es el valor de mercado de hoy: coste de oportunidad; el precio histórico es coste hundido).
+     pB: máquina de sustitución. Se compara mantener A todo el horizonte frente a venderla en el año Y y comprar B. */
+  function sustitucion(pA, pB) {
+    const rA = calcular(pA), rB0 = calcular(pB);
+    if (!rA.ok || !rB0.ok) return { ok: false, errores: (rA.errores || []).concat(rB0.errores || []) };
+    const H = rA.anios.length;
+    const r = pct(pA.tasaDescuento);
+    const V0 = rA.inversion.total;
+    const dm = pct(pA.depMercadoPct);
+    const valorA = y => (dm > 0 ? V0 * Math.pow(1 - Math.min(dm, 1), y) : V0 * (1 - (1 - pct(pA.residualPct)) * (y / H)));
+    const wcA = pos(pA.capitalCirculante);
+    const npv = f => vpn(f, r);
+    const flujoCon = Y => {
+      const f = rA.flujos.proyecto.slice();
+      if (Y >= H) return f;
+      for (let t = Y + 1; t <= H; t++) f[t] = 0;
+      f[Y] += valorA(Y) + wcA;
+      // la parte terminal de A (venta final y capital circulante) ya no ocurre: solo se conserva hasta el año Y
+      const rB = calcular(Object.assign({}, pB, { horizonte: H - Y }));
+      if (!rB.ok) return null;
+      rB.flujos.proyecto.forEach((c, k) => { f[Y + k] += c; });
+      return f;
+    };
+    const keep = rA.flujos.proyecto;
+    const vanKeep = npv(keep);
+    const filas = [];
+    for (let Y = 0; Y < H; Y++) {
+      const f = flujoCon(Y);
+      if (!f) continue;
+      const v = npv(f);
+      filas.push({ Y, van: v, delta: v - vanKeep });
+    }
+    const mejor = filas.slice().sort((a, b) => b.delta - a.delta)[0];
+    const f0 = flujoCon(0);
+    const inc = f0 ? f0.map((c, t) => c - keep[t]) : [];
+    const rB = calcular(Object.assign({}, pB, { horizonte: H }));
+    const ahorro = [];
+    if (rB.ok) { let acc = 0; rA.anios.forEach((a, i) => { acc += a.opex - rB.anios[i].opex; ahorro.push(acc); }); }
+    return {
+      ok: true, H, vanKeep, filas,
+      mejorY: mejor && mejor.delta > 0 ? mejor.Y : null,
+      incremental: { flujos: inc, van: npv(inc), tir: tir(inc).valor, payback: payback(inc, 0) },
+      ahorroAcumulado: ahorro
+    };
+  }
+
+  const API = { sustitucion, horas, inversion, costesAnio1, cuadro, plan, vpn, tir, payback, validar, calcular, ESCENARIOS, aplicarEscenario, sensibilidad, umbral, curva, VARS_SENS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.Motor = API;
 })(typeof window !== 'undefined' ? window : globalThis);

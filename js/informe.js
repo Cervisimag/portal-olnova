@@ -137,6 +137,28 @@
         filaM('Valor residual', r => '−' + f.eur(r.financiacion.venta)),
         filaM('TCO total', r => f.eur(r.indicadores.tco)), filaM('TCO por tonelada', r => f.eur2(r.indicadores.tcoTon) + '/t')]) });
 
+      const ESTADOS = { nueva: 'Nueva', usada: 'Usada', existente: 'Existente' };
+      const TIPO_EV = { sustitucion: 'Sustitución mayor', reparacion: 'Reparación extraordinaria', parada: 'Parada programada' };
+      let hv = tabla(cabM, [
+        filaM('Estado', (r, x) => ESTADOS[x.s.estado] || 'Nueva'),
+        filaM('Envejecimiento del mantenimiento', (r, x) => f.nf(x.p.envejecimientoMant, 1) + ' % anual'),
+        filaM('Pérdida anual de valor de mercado', (r, x) => (x.p.depMercadoPct > 0 ? f.nf(x.p.depMercadoPct, 1) + ' %' : 'No aplicada (residual fijo)')),
+        filaM('Variación del precio de la energía', (r, x) => (typeof x.p.variacionEnergia === 'number' ? f.nf(x.p.variacionEnergia, 1) + ' % anual' : 'Igual a la inflación')),
+        filaM('Costes extraordinarios del horizonte', r => f.eur(r.anios.reduce((s, a) => s + a.extra, 0)))]);
+      const evFilas = rs.flatMap(x => (x.s.eventos || []).filter(e => e && e.anio > 0).map(e => [esc(nombre(x.m)), 'Año ' + e.anio, TIPO_EV[e.tipo] || esc(e.tipo), e.importe ? f.eur(e.importe) : '—', e.dias ? f.nf(e.dias) + ' días' : '—']));
+      if (evFilas.length) hv += '<p class="inf-n"><strong>Eventos planificados</strong></p>' + tabla(['Equipo', 'Cuándo', 'Tipo', 'Importe', 'Parada'], evFilas);
+      const ia = rs.findIndex(x => x.s.estado === 'existente'), ib = rs.findIndex((x, i) => i !== ia && x.s.estado !== 'existente');
+      if (ia >= 0 && ib >= 0) {
+        const su = Motor.sustitucion(rs[ia].p, rs[ib].p);
+        if (su.ok) {
+          const veredicto = su.mejorY == null ? 'No compensa sustituir dentro del horizonte: mantener la actual da mejor VAN.' : (su.mejorY === 0 ? 'Compensa sustituir ahora.' : 'El mejor momento para sustituir es el año ' + su.mejorY + '.');
+          hv += `<p class="inf-n"><strong>Sustitución de ${esc(nombre(rs[ia].m))} por ${esc(nombre(rs[ib].m))}</strong> (análisis incremental; el precio de compra histórico es un coste hundido).</p>` +
+            `<p>${veredicto} VAN de mantener: ${f.eur(su.vanKeep)}; VAN incremental de sustituir hoy: ${f.eur(su.incremental.van)}; TIR incremental: ${su.incremental.tir == null ? 'sin solución' : f.porc(su.incremental.tir)}; payback incremental: ${f.anios(su.incremental.payback)}.</p>` +
+            tabla(['Año de sustitución', 'VAN del plan', 'Diferencia frente a mantener'], su.filas.map(q => [q.Y === 0 ? 'Hoy' : 'Año ' + q.Y, f.eur(q.van), f.eur(q.delta)]));
+        }
+      }
+      A.push({ k: 'vida', t: 'Ciclo de vida', h: hv });
+
       const esc3 = ['conservador', 'base', 'optimista'];
       let h11 = tabla(['Equipo', 'Métrica'].concat(esc3.map(e => EcoAPI.ETQ_ESC[e])), ok.flatMap(x => {
         const rr = esc3.map(e => Motor.calcular(Motor.aplicarEscenario(EcoAPI.parametros(x.s), e)));
@@ -214,9 +236,11 @@
     if (!r.ok) { alert('Faltan datos para exportar:\n- ' + r.errores.join('\n- ')); return; }
     const d = datosInforme();
     const p = Motor.aplicarEscenario(EcoAPI.parametros(sel), c.escenario);
+    const eventos = (sel.eventos || []).filter(e => e && e.anio > 0);
+    if (eventos.length > 8) alert('El Excel admite hasta 8 eventos por máquina: se exportan los 8 primeros y los resultados de la hoja pueden diferir del portal.');
     const comparativa = c.SEL.map(s => ({ nombre: nombre(EcoAPI.porId(s.id)), r: EcoAPI.resultadoDe(s) }));
     const limpio = (maq.modelo || 'modelo').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    ExcelOlnova.exportar({ p, sel, maq, r, escenario: EcoAPI.ETQ_ESC[c.escenario], campos: c.CAMPOS, shared: c.SHARED, comparativa, cliente: d.cliente, proyecto: d.proyecto,
+    ExcelOlnova.exportar({ p, sel, maq, r, escenario: EcoAPI.ETQ_ESC[c.escenario], campos: c.CAMPOS, shared: c.SHARED, comparativa, cliente: d.cliente, proyecto: d.proyecto, eventos,
       nombreArchivo: 'analisis-economico-' + limpio + '.xlsx' });
   }
 

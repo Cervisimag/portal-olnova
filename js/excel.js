@@ -30,6 +30,7 @@
         const cel = fila.get(c), ref = colL(c) + (r + 1), st = cel.s ? ` s="${cel.s}"` : '';
         if (cel.f != null) x += `<c r="${ref}"${st}><f>${xesc(cel.f)}</f></c>`;
         else if (cel.n != null) x += `<c r="${ref}"${st}><v>${cel.n}</v></c>`;
+        else if (cel.b) x += `<c r="${ref}"${st}/>`;
         else x += `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xesc(cel.t)}</t></is></c>`;
       });
       x += '</row>';
@@ -96,7 +97,7 @@
   function construir(o) {
     const p = o.p;
     // ----- Hoja Hipotesis -----
-    const H = new Hoja('Hipotesis', [48, 18, 22, 44]);
+    const H = new Hoja('Hipotesis', [48, 18, 22, 44, 16]);
     H.texto(0, 0, 'Hipótesis y datos de entrada (celdas amarillas editables)', S.titulo);
     H.texto(1, 0, `Máquina: ${o.maq.marca} ${o.maq.modelo} · Escenario exportado: ${o.escenario} (los valores ya incluyen su ajuste). Importes sin IVA. Porcentajes en %.`, 0);
     ['Concepto', 'Valor', 'Unidad', 'Origen del dato'].forEach((t, i) => H.texto(3, i, t, S.cab));
@@ -104,7 +105,9 @@
     let fila = 4;
     const entrada = (key, etq, valor, unidad, origen) => {
       H.texto(fila, 0, etq);
-      if (typeof valor === 'string') H.texto(fila, 1, valor, S.entrada); else H.num(fila, 1, valor == null ? 0 : valor, S.entrada);
+      if (typeof valor === 'string') H.texto(fila, 1, valor, S.entrada);
+      else if (valor == null && key === 'variacionEnergia') H.set(fila, 1, { b: true, s: S.entrada });   // en blanco = se aplica la inflación
+      else H.num(fila, 1, valor == null ? 0 : valor, S.entrada);
       H.texto(fila, 2, unidad || ''); H.texto(fila, 3, origen || '');
       dir[key] = `Hipotesis!$B$${fila + 1}`;
       fila++;
@@ -125,6 +128,20 @@
       entrada(c.k, c.label, v, c.unit || '', origen);
     });
     H.texto(fila + 1, 0, 'Material de trabajo'); H.texto(fila + 1, 1, String(p.material), S.entrada); H.texto(fila + 1, 3, 'Solo informativo');
+    const evBase = fila + 4;                                   // fila (base 0) de la cabecera de la tabla de eventos
+    H.texto(evBase - 1, 0, 'Eventos del ciclo de vida (hasta 8): sustituciones mayores, reparaciones extraordinarias y paradas programadas', S.negrita);
+    ['Concepto', 'Año', 'Tipo (sustitucion / reparacion / parada)', 'Importe (€)', 'Días de parada'].forEach((t, i) => H.texto(evBase, i, t, S.cab));
+    const evs = (o.eventos || []).slice(0, 8);
+    for (let j = 0; j < 8; j++) {
+      const e = evs[j], r0 = evBase + 1 + j;
+      H.set(r0, 0, e ? { t: String(e.concepto || e.tipo || 'Evento'), s: S.entrada } : { b: true, s: S.entrada });
+      H.set(r0, 1, e ? { n: Math.round(+e.anio || 0), s: S.entrada } : { b: true, s: S.entrada });
+      H.set(r0, 2, e ? { t: String(e.tipo || 'reparacion'), s: S.entrada } : { b: true, s: S.entrada });
+      H.set(r0, 3, e ? { n: +e.importe || 0, s: S.entrada } : { b: true, s: S.entrada });
+      H.set(r0, 4, e ? { n: +e.dias || 0, s: S.entrada } : { b: true, s: S.entrada });
+    }
+    const rg = col => `Hipotesis!$${col}$${evBase + 2}:$${col}$${evBase + 9}`;
+    const evAnio = rg('B'), evImp = rg('D'), evDias = rg('E');
     const lista = (k, valores) => H.validaciones.push({ ref: dir[k].split('!')[1].replace(/\$/g, ''), lista: valores });
     lista('financiacion', 'contado,prestamo,leasing,renting,operativo,personalizada');
     lista('mantModo', 'pct,horas,contrato');
@@ -152,6 +169,7 @@
     calc('hNec', 'Horas necesarias para la demanda', `IF(${h('tphEfectivo')}>0,${h('tonAnuales')}/${h('tphEfectivo')},0)`, 'toneladas disponibles / producción efectiva');
     calc('hUso', 'Horas realmente operadas', `IF(${h('tphEfectivo')}>0,MIN(${R('hp')},${R('hNec')}),0)`, 'mínimo entre capacidad y necesidad');
     calc('trat', 'Toneladas realmente tratadas', `MIN(${R('cap')},${h('tonAnuales')})`, 'mínimo entre capacidad anual y demanda');
+    calc('N', 'Horizonte de análisis (años)', `MAX(1,MIN(15,ROUND(${h('horizonte')},0)))`, '', S.ent0);
     cab('Inversión');
     calc('neto', 'Precio neto de la máquina', `${h('precio')}*(1-MIN(100,${h('descuentoPct')})/100)`, 'precio de lista menos descuento');
     calc('inv', 'Inversión total', `${R('neto')}+${h('transporte')}+${h('puestaEnMarcha')}+${h('formacion')}+${h('opcionales')}`, 'máquina + transporte + puesta en marcha + formación + opcionales');
@@ -176,31 +194,33 @@
     calc('opex1', 'OPEX total año 1', `${R('variable')}+${R('fijo')}`);
     calc('mant', 'Del cual mantenimiento', `${R('mantH')}+${R('mantF')}`);
     calc('otros', 'OPEX sin mantenimiento', `${R('opex1')}-${R('mant')}`);
+    calc('varOtros', 'Variable sin energía ni mantenimiento por hora', `${R('variable')}-${R('energia')}-${R('mantH')}`, 'proporcional a las horas operadas');
+    calc('fijoSinMant', 'Fijo sin mantenimiento', `${R('fijo')}-${R('mantF')}`);
     cab('Ingresos');
     calc('ingU', 'Ingreso por tonelada', `${h('precioServicio')}+${h('ingresoMaterial')}`, 'servicio + valorización', S.dec2);
     calc('rev1', 'Ingresos año 1', `${R('trat')}*${R('ingU')}`);
     cab('Financiación');
     calc('owned', 'Máquina en propiedad (1) o renting/alquiler (0)', `IF(OR(${h('financiacion')}="renting",${h('financiacion')}="operativo"),0,1)`, '', S.ent0);
     calc('C', 'Inversión en propiedad', `${R('owned')}*${R('inv')}`);
+    calc('resid', 'Valor residual al final del horizonte', `IF(${h('depMercadoPct')}>0,${R('C')}*(1-MIN(${h('depMercadoPct')},100)/100)^${R('N')},${h('residualPct')}/100*${R('C')})`, 'curva de valor de mercado si se indica; si no, % fijo');
     calc('entrada', 'Entrada inicial', `IF(${R('owned')}=0,0,IF(${h('financiacion')}="contado",${R('C')},${h('entradaPct')}/100*${R('C')}))`);
     calc('L', 'Capital financiado', `IF(OR(${h('financiacion')}="prestamo",${h('financiacion')}="leasing",${h('financiacion')}="personalizada"),${R('C')}-${R('entrada')},0)`);
     calc('n', 'Plazo (años)', `MAX(1,ROUND(${h('plazo')},0))`, '', S.ent0);
     calc('g', 'Carencia (años)', `MIN(MAX(0,ROUND(${h('carencia')},0)),${R('n')}-1)`, '', S.ent0);
     calc('m', 'Años de amortización', `${R('n')}-${R('g')}`, '', S.ent0);
     calc('r', 'Tipo de interés anual', `${h('tin')}/100`, '', S.dec2);
-    calc('B', 'Pago final (opción de compra o valor residual pactado)', `IF(${h('financiacion')}="leasing",${h('opcionCompraPct')}/100*${R('C')},IF(${h('financiacion')}="personalizada",${h('residualPct')}/100*${R('C')},0))`);
+    calc('B', 'Pago final (opción de compra o valor residual pactado)', `IF(${h('financiacion')}="leasing",${h('opcionCompraPct')}/100*${R('C')},IF(${h('financiacion')}="personalizada",${R('resid')},0))`);
     calc('A', 'Cuota anual del periodo de amortización', `IF(${R('L')}>0,PMT(${R('r')},${R('m')},-${R('L')},${R('B')}),0)`, 'anualidad constante tras la carencia');
     calc('comis', 'Comisión de apertura', `${h('comisionPct')}/100*${R('L')}`);
-    calc('venta', 'Valor de venta/residual al final', `IF(${R('owned')}=0,0,IF(${h('financiacion')}="leasing",0,${h('residualPct')}/100*${R('C')}))`);
+    calc('venta', 'Valor de venta/residual al final', `IF(${R('owned')}=0,0,IF(${h('financiacion')}="leasing",0,${R('resid')}))`);
     calc('vida', 'Vida útil contable (años)', `MAX(1,ROUND(IF(${h('vidaUtil')}>0,${h('vidaUtil')},10),0))`, '', S.ent0);
-    calc('dep', 'Amortización contable anual', `IF(${R('owned')}=1,${R('C')}*(1-${h('residualPct')}/100)/${R('vida')},0)`, 'lineal sobre el valor amortizable');
+    calc('dep', 'Amortización contable anual', `IF(${R('owned')}=1,(${R('C')}-${R('resid')})/${R('vida')},0)`, 'lineal sobre el valor amortizable');
     calc('renta', 'Cuota anual de renting/alquiler (gasto operativo)', `IF(${R('owned')}=0,${h('rentaAnual')},0)`);
-    calc('N', 'Horizonte de análisis (años)', `MAX(1,MIN(15,ROUND(${h('horizonte')},0)))`, '', S.ent0);
 
     // ----- Hoja Proyeccion -----
-    const P = new Hoja('Proyeccion', [8, 10, 16, 16, 16, 14, 16, 16, 14, 16, 16, 16, 12, 16, 14, 16, 16, 16, 16, 16, 16, 12, 12]);
+    const P = new Hoja('Proyeccion', [8, 10, 16, 16, 16, 14, 16, 16, 14, 16, 16, 16, 12, 16, 14, 16, 16, 16, 16, 16, 16, 12, 12, 12, 16, 16, 16, 16, 16, 12]);
     P.texto(0, 0, 'Proyección anual, cuadro de amortización y flujos de caja (hasta 15 años; las filas fuera del horizonte quedan en blanco)', S.titulo);
-    const cabs = ['Año', 'Factor inflación', 'Ingresos', 'OPEX', 'EBITDA', 'Amortización contable', 'EBIT', 'Saldo inicial deuda', 'Intereses', 'Amortización deuda', 'Cuota', 'Saldo final deuda', 'Comisión', 'Beneficio antes de impuestos', 'Impuesto', 'Beneficio neto', 'Flujo del proyecto', 'Flujo del accionista', 'Acumulado proyecto', 'Flujo descontado', 'Acumulado descontado', 'Aux. payback', 'Aux. payback desc.'];
+    const cabs = ['Año', 'Factor inflación', 'Ingresos', 'OPEX', 'EBITDA', 'Amortización contable', 'EBIT', 'Saldo inicial deuda', 'Intereses', 'Amortización deuda', 'Cuota', 'Saldo final deuda', 'Comisión', 'Beneficio antes de impuestos', 'Impuesto', 'Beneficio neto', 'Flujo del proyecto', 'Flujo del accionista', 'Acumulado proyecto', 'Flujo descontado', 'Acumulado descontado', 'Aux. payback', 'Aux. payback desc.', 'Días de parada', 'Eventos extraordinarios', 'Horas productivas del año', 'Capacidad del año', 'Horas operadas del año', 'Toneladas tratadas del año', 'Factor de horas'];
     cabs.forEach((t, i) => P.texto(2, i, t, S.cab));
     const imp = `${h('impuesto')}/100`, disc = `${h('tasaDescuento')}/100`;
     const cierre = k => `IF(A${k}=${R('N')},${R('venta')}+${h('capitalCirculante')},0)`;
@@ -214,8 +234,10 @@
       const si = f => `IF(A${k}>${R('N')},"",${f})`;
       P.num(r0, 0, t, S.ent0);
       P.form(r0, 1, si(`(1+${h('inflacion')}/100)^(A${k}-1)`), S.dec2);
-      P.form(r0, 2, si(`${R('rev1')}*B${k}`), S.dec2);
-      P.form(r0, 3, si(`${R('otros')}*B${k}+${R('mant')}*B${k}*(1+${h('envejecimientoMant')}/100)^(A${k}-1)+${R('renta')}`), S.dec2);
+      P.form(r0, 2, si(`AC${k}*${R('ingU')}*B${k}`), S.dec2);
+      const ge = `IF(ISNUMBER(${h('variacionEnergia')}),(1+${h('variacionEnergia')}/100)^(A${k}-1),B${k})`;
+      const agf = `(1+${h('envejecimientoMant')}/100)^(A${k}-1)`;
+      P.form(r0, 3, si(`AD${k}*(${R('varOtros')}*B${k}+${R('energia')}*${ge}+${R('mantH')}*B${k}*${agf})+${R('fijoSinMant')}*B${k}+${R('mantF')}*B${k}*${agf}+Y${k}+${R('renta')}`), S.dec2);
       P.form(r0, 4, si(`C${k}-D${k}`), S.dec2);
       P.form(r0, 5, si(`IF(A${k}<=${R('vida')},${R('dep')},0)`), S.dec2);
       P.form(r0, 6, si(`E${k}-F${k}`), S.dec2);
@@ -235,6 +257,13 @@
       P.form(r0, 20, si(`U${kp}+T${k}`), S.dec2);
       P.form(r0, 21, si(`IF(AND($Q$4<0,S${kp}<0,S${k}>=0,Q${k}>0),(A${k}-1)+(-S${kp})/Q${k},"")`), S.dec2);
       P.form(r0, 22, si(`IF(AND($Q$4<0,U${kp}<0,U${k}>=0,T${k}>0),(A${k}-1)+(-U${kp})/T${k},"")`), S.dec2);
+      P.form(r0, 23, si(`SUMIFS(${evDias},${evAnio},A${k})`), S.dec2);
+      P.form(r0, 24, si(`SUMIFS(${evImp},${evAnio},A${k})`), S.dec2);
+      P.form(r0, 25, si(`MAX(0,${h('diasAnio')}-X${k})*${h('horasDia')}*${h('disponibilidad')}/100*${h('utilizacion')}/100`), S.dec2);
+      P.form(r0, 26, si(`Z${k}*${h('tphEfectivo')}`), S.dec2);
+      P.form(r0, 27, si(`IF(${h('tphEfectivo')}>0,MIN(Z${k},${R('hNec')}),0)`), S.dec2);
+      P.form(r0, 28, si(`MIN(AA${k},${h('tonAnuales')})`), S.dec2);
+      P.form(r0, 29, si(`IF(${R('hUso')}>0,AB${k}/${R('hUso')},0)`), S.dec2);
     }
 
     // ----- Hoja Resumen -----
@@ -252,6 +281,7 @@
     ind('OPEX por hora operada', `IF(${R('hUso')}>0,${R('opex1')}/${R('hUso')},"")`, 'OPEX / horas operadas');
     ind('OPEX por tonelada', `IF(${R('trat')}>0,${R('opex1')}/${R('trat')},"")`, 'OPEX / toneladas tratadas');
     ind('Coste energético por tonelada', `IF(${R('trat')}>0,${R('energia')}/${R('trat')},"")`, 'combustible o electricidad / toneladas tratadas');
+    ind('Costes extraordinarios del horizonte', 'SUM(Proyeccion!Y5:Y19)', 'sustituciones mayores y reparaciones extraordinarias');
     ind('Inversión total', R('inv'), 'máquina + transporte + puesta en marcha + formación + opcionales');
     ind('EBITDA año 1', 'Proyeccion!E5', 'ingresos − OPEX; sin amortización, intereses ni impuestos');
     ind('Margen EBITDA', `IF(Proyeccion!C5>0,Proyeccion!E5/Proyeccion!C5,"")`, 'EBITDA / ingresos', S.dec2);

@@ -80,7 +80,9 @@
       { k: 'inflacion', label: 'Inflación de costes e ingresos', unit: '% anual', def: 0, src: 'hipótesis' },
       { k: 'envejecimientoMant', label: 'Aumento del mantenimiento por envejecimiento', unit: '% anual', def: 0, src: 'hipótesis' },
       { k: 'tasaDescuento', label: 'Tasa de descuento (VAN)', unit: '%', def: 8, src: 'hipótesis' },
-      { k: 'impuesto', label: 'Tipo de impuesto sobre beneficios', unit: '%', def: 25, src: 'hipótesis' }
+      { k: 'impuesto', label: 'Tipo de impuesto sobre beneficios', unit: '%', def: 25, src: 'hipótesis' },
+      { k: 'variacionEnergia', label: 'Variación anual del precio de la energía (vacío = inflación)', unit: '% anual', def: null, src: 'sin dato' },
+      { k: 'depMercadoPct', label: 'Pérdida anual de valor de mercado (si > 0 sustituye al residual fijo)', unit: '% anual', def: 0, src: 'sin dato' }
     ] }
   ];
   const CAMPOS = SECCIONES.flatMap(s => s.campos);
@@ -114,7 +116,7 @@
     const m = porId(id) || CAT[0];
     const mat = SHARED.material.v;
     const tph = m && m.tph && m.tph[mat] != null ? m.tph[mat] : null;
-    return { id: m ? m.id : null, precio: m ? m.precio : null, consumoLh: m ? m.consumoLh : null, consumoKwh: null,
+    return { id: m ? m.id : null, estado: 'nueva', eventos: [], envejecimiento: null, residual: null, evAbierto: false, precio: m ? m.precio : null, consumoLh: m ? m.consumoLh : null, consumoKwh: null,
       tph, src: { precio: m && m.precio != null ? 'referencia comercial' : 'sin dato', consumo: m && m.consumoLh != null ? 'referencia comercial' : 'sin dato',
                   tph: tph != null ? 'referencia comercial' : 'sin dato' } };
   }
@@ -129,6 +131,10 @@
     p.tphNominal = sel.tph;
     p.mantPct = SHARED.mantPct.v; p.mantModo = SHARED.mantModo.v;
     p.financiacion = SHARED.financiacion.v;
+    if (sel.envejecimiento != null) p.envejecimientoMant = sel.envejecimiento;
+    if (sel.residual != null) p.residualPct = sel.residual;
+    p.eventos = (sel.eventos || []).filter(e => e && e.anio > 0);
+    if (sel.estado === 'existente') p.financiacion = 'contado';   // ya en propiedad: su valor de mercado es el coste de oportunidad
     return p;
   }
 
@@ -155,6 +161,13 @@
     $('#eco-form').innerHTML = SECCIONES.map(s => `<fieldset><legend>${esc(s.titulo)}</legend><div class="eco-campos">${s.campos.map(campoHTML).join('')}</div></fieldset>`).join('');
   }
 
+  const TIPOS_EV = [['sustitucion', 'Sustitución mayor'], ['reparacion', 'Reparación extraordinaria'], ['parada', 'Parada programada']];
+  function eventosHTML(s, i) {
+    const n = (s.eventos || []).length;
+    const filas = (s.eventos || []).map((e, j) => `<div class="eco-evrow"><input data-maq="${i}" data-ev="${j}" data-k="ev_anio" inputmode="decimal" value="${e.anio == null ? '' : esc(e.anio)}" aria-label="Año" placeholder="Año"><select data-maq="${i}" data-ev="${j}" data-k="ev_tipo" aria-label="Tipo">${TIPOS_EV.map(([v, t]) => `<option value="${v}"${v === e.tipo ? ' selected' : ''}>${t}</option>`).join('')}</select><input data-maq="${i}" data-ev="${j}" data-k="ev_importe" inputmode="decimal" value="${e.importe == null ? '' : esc(e.importe)}" placeholder="€" aria-label="Importe"><input data-maq="${i}" data-ev="${j}" data-k="ev_dias" inputmode="decimal" value="${e.dias == null ? '' : esc(e.dias)}" placeholder="días" aria-label="Días de parada"><button class="del" data-act="quitar-ev" data-i="${i}" data-j="${j}" aria-label="Quitar evento">✕</button></div>`).join('');
+    return `<details class="eco-ev"${s.evAbierto || n ? ' open' : ''}><summary>Ciclo de vida: eventos (${n})</summary><p class="eco-nota">Año, tipo, importe (€) y días sin producir. Las paradas restan producción ese año; sustituciones y reparaciones se imputan como coste extraordinario.</p>${filas}<button class="btn" data-act="anadir-ev" data-i="${i}">+ Añadir evento</button></details>`;
+  }
+
   function renderMaquinas() {
     const opts = (sel) => {
       const ol = CAT.filter(m => m.origen === 'olnova');
@@ -169,13 +182,18 @@
       return `<div class="eco-maq" data-i="${i}">
         <div class="eco-maq-h"><strong>${i === 0 ? 'Máquina principal' : 'Competidor ' + i}</strong>${i > 0 ? `<button class="btn" data-act="quitar" data-i="${i}" aria-label="Quitar">✕</button>` : ''}</div>
         <label class="eco-f"><span>Modelo</span><select data-maq="${i}" data-k="id">${opts(s.id)}</select></label>
+        <label class="eco-f"><span>Estado de la máquina</span><select data-maq="${i}" data-k="estado">${[['nueva', 'Nueva'], ['usada', 'Usada'], ['existente', 'Existente (ya en propiedad)']].map(([v, t]) => `<option value="${v}"${v === s.estado ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
         <div class="eco-nota">Datos técnicos ${badge('verificado')}</div>
         <div class="eco-datos">${dato('Potencia', m.potencia == null ? null : nf(m.potencia) + ' kW', '')}${dato('Peso', m.peso == null ? null : nf(m.peso) + ' kg')}${dato('Tolva', m.tolva == null ? null : nf(m.tolva, 2) + ' m³')}${dato('Energía', elec ? 'Eléctrica' : 'Diésel')}</div>
-        <label class="eco-f"><span>Precio de adquisición ${badge(s.src.precio)}</span><input data-maq="${i}" data-k="precio" inputmode="decimal" value="${s.precio == null ? '' : esc(s.precio)}"><small>€ sin IVA</small></label>
+        <label class="eco-f"><span>${s.estado === 'existente' ? 'Valor de mercado actual (coste de oportunidad)' : s.estado === 'usada' ? 'Precio de compra (usada)' : 'Precio de adquisición'} ${badge(s.src.precio)}</span><input data-maq="${i}" data-k="precio" inputmode="decimal" value="${s.precio == null ? '' : esc(s.precio)}"><small>€ sin IVA</small></label>
         ${elec
           ? `<label class="eco-f"><span>Consumo eléctrico ${badge(s.src.consumo)}</span><input data-maq="${i}" data-k="consumoKwh" inputmode="decimal" value="${s.consumoKwh == null ? '' : esc(s.consumoKwh)}"><small>kWh/h</small></label>`
           : `<label class="eco-f"><span>Consumo de combustible ${badge(s.src.consumo)}</span><input data-maq="${i}" data-k="consumoLh" inputmode="decimal" value="${s.consumoLh == null ? '' : esc(s.consumoLh)}"><small>l/h</small></label>`}
         <label class="eco-f"><span>Producción efectiva en ${esc(SHARED.material.v)} ${badge(s.src.tph)}</span><input data-maq="${i}" data-k="tph" inputmode="decimal" value="${s.tph == null ? '' : esc(s.tph)}"><small>t/h</small></label>
+        <label class="eco-f"><span>Envejecimiento del mantenimiento ${badge(s.envejecimiento == null ? 'hipótesis' : 'manual')}</span><input data-maq="${i}" data-k="envejecimiento" inputmode="decimal" placeholder="${esc(SHARED.envejecimientoMant.v)}" value="${s.envejecimiento == null ? '' : esc(s.envejecimiento)}"><small>% anual · vacío = valor general</small></label>
+        <label class="eco-f"><span>Valor residual propio ${badge(s.residual == null ? 'hipótesis' : 'manual')}</span><input data-maq="${i}" data-k="residual" inputmode="decimal" placeholder="${esc(SHARED.residualPct.v)}" value="${s.residual == null ? '' : esc(s.residual)}"><small>% de la inversión · vacío = valor general</small></label>
+        ${eventosHTML(s, i)}
+        ${s.estado === 'existente' ? '<p class="eco-nota">El precio de compra histórico es un coste hundido y no se usa: solo cuentan el valor de mercado actual y los flujos futuros.</p>' : ''}
         ${m.nota ? `<p class="eco-nota">${esc(m.nota)}</p>` : ''}
       </div>`;
     }).join('') + (SEL.length < MAX_M ? `<button class="btn" data-act="anadir">+ Añadir competidor</button>` : '');
@@ -287,6 +305,36 @@
       <h3>Curva del VAN según las toneladas anuales</h3>${svgCurva(curva, 'toneladas anuales tratadas', eur)}`;
   }
   const pos0 = x => (typeof x === 'number' && isFinite(x) ? Math.max(0, x) : 0);
+  const nombreMaq = s => { const m = porId(s.id) || {}; return (m.modelo || '').toUpperCase().startsWith((m.marca || '').toUpperCase()) ? m.modelo : (m.marca || '') + ' ' + (m.modelo || ''); };
+
+  function sustitucionHTML() {
+    const ia = SEL.findIndex(s => s.estado === 'existente');
+    const ib = SEL.findIndex((s, i) => i !== ia && s.estado !== 'existente');
+    if (ia < 0 || ib < 0) return `<h3>Sustitución del equipo actual</h3><p class="eco-nota">Para analizar cuándo compensa sustituir: marque una máquina como «Existente» (con su valor de mercado actual) y añada otra «Nueva» o «Usada» con la que compararla.</p>`;
+    const pA = Motor.aplicarEscenario(parametros(SEL[ia]), ESCENARIO.nombre), pB = Motor.aplicarEscenario(parametros(SEL[ib]), ESCENARIO.nombre);
+    const r = Motor.sustitucion(pA, pB);
+    const nA = nombreMaq(SEL[ia]), nB = nombreMaq(SEL[ib]);
+    if (!r.ok) return `<h3>Sustitución del equipo actual</h3><div class="eco-aviso eco-err"><strong>Faltan datos para comparar:</strong><ul>${[...new Set(r.errores)].map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+    const mejor = r.mejorY;
+    const concl = mejor == null
+      ? `Con estos datos <strong>no compensa sustituir</strong> ${esc(nA)} por ${esc(nB)} dentro del horizonte: mantener la actual da mejor VAN en todos los años.`
+      : (mejor === 0 ? `Compensa sustituir <strong>ahora</strong> ${esc(nA)} por ${esc(nB)}.` : `El mejor momento para sustituir ${esc(nA)} por ${esc(nB)} es el <strong>año ${mejor}</strong>.`);
+    const filas = r.filas.map(f => `<tr${f.Y === mejor ? ' style="font-weight:700"' : ''}><td>${f.Y === 0 ? 'Hoy (año 0)' : 'Año ' + f.Y}</td><td>${eur(f.van)}</td><td>${eur(f.delta)}</td></tr>`).join('');
+    const ahorro = r.ahorroAcumulado.length ? r.ahorroAcumulado[r.ahorroAcumulado.length - 1] : null;
+    return `<h3>Sustitución del equipo actual</h3>
+      <p class="eco-nota">Actual: <b>${esc(nA)}</b> (valor de mercado ${eur(pA.precio)}) · Sustituta: <b>${esc(nB)}</b>. Análisis incremental: solo cuentan los flujos futuros y el valor de venta; el precio de compra histórico es un coste hundido.</p>
+      <p>${concl}</p>
+      <div class="eco-kpis">
+        ${tarjeta('VAN de mantener la actual', eur(r.vanKeep), 'Hasta el final del horizonte')}
+        ${tarjeta('VAN incremental de sustituir hoy', eur(r.incremental.van), 'Sustituir hoy − mantener')}
+        ${tarjeta('TIR incremental', r.incremental.tir == null ? 'Sin solución' : porc(r.incremental.tir), 'De la inversión adicional')}
+        ${tarjeta('Payback incremental', anios(r.incremental.payback), 'Años hasta recuperar lo invertido de más')}
+        ${tarjeta('Ahorro acumulado de OPEX', eur(ahorro), 'Actual − sustituta, sin descontar')}
+      </div>
+      <div class="eco-tabla"><table><thead><tr><th>Año de sustitución</th><th>VAN del plan</th><th>Diferencia frente a mantener</th></tr></thead><tbody>${filas}</tbody></table></div>
+      ${svgCurva(r.filas.map(f => ({ x: f.Y, y: f.delta })), 'año de sustitución (diferencia de VAN frente a mantener)', eur)}
+      <p class="eco-nota">La sustituta se valora en precios del año de compra, sin inflación acumulada hasta entonces; no se consideran impuestos sobre la venta de la actual.</p>`;
+  }
 
   function renderResultados() {
     const s = SEL[0];
@@ -325,14 +373,15 @@
       <h3>Evolución anual</h3>
       <div class="eco-tabla"><table><thead><tr><th>Año</th><th>Ingresos</th><th>OPEX</th><th>EBITDA</th><th>Amortiz.</th><th>Gasto fin.</th><th>Beneficio neto</th><th>Flujo proyecto</th></tr></thead><tbody>${filas}</tbody></table></div>
       <p class="eco-nota">Punto de equilibrio operativo: <b>${I.puntoEquilibrio == null ? '—' : nf(I.puntoEquilibrio) + ' t/año'}</b> · con amortización e intereses: <b>${I.puntoEquilibrioAmortizacion == null ? '—' : nf(I.puntoEquilibrioAmortizacion) + ' t/año'}</b></p>
-      ${sensibilidadHTML(s)}`;
+      ${sensibilidadHTML(s)}
+      ${sustitucionHTML()}`;
   }
 
   /* ---------- Comparador de hasta cinco máquinas (misma demanda y mismas condiciones) ---------- */
   function renderComparador() {
     const res = SEL.map(s => ({ s, r: resultadoDe(s), m: porId(s.id) || {} }));
     const cab = res.map(x => `<th>${esc(x.m.marca || '')}<br>${esc(x.m.modelo || '')}</th>`).join('');
-    const fila = (lbl, f) => `<tr><th>${lbl}</th>${res.map(x => `<td>${x.r.ok ? f(x.r) : '<span class="eco-falta">Faltan datos</span>'}</td>`).join('')}</tr>`;
+    const fila = (lbl, f) => `<tr><th>${lbl}</th>${res.map(x => `<td>${x.r.ok ? f(x.r, x) : '<span class="eco-falta">Faltan datos</span>'}</td>`).join('')}</tr>`;
     const I = x => x.indicadores;
     const filas = [
       fila('Precio de adquisición', r => eur(r.inversion.total)),
@@ -351,6 +400,8 @@
       fila('Gasto financiero total', r => eur(r.anios.reduce((s, a) => s + a.intereses + a.comisiones, 0))),
       fila('Flujo acumulado al final', r => eur(I(r).flujoAcumulado[I(r).flujoAcumulado.length - 1])),
       fila('Valor residual al final', r => eur(r.financiacion.venta)),
+      fila('Estado de la máquina', (r, x) => ({ nueva: 'Nueva', usada: 'Usada', existente: 'Existente' }[x.s.estado] || 'Nueva')),
+      fila('Costes extraordinarios en el horizonte', r => eur(r.anios.reduce((s, a) => s + a.extra, 0))),
       fila('Capacidad frente a demanda', r => r.horas.insuficiente ? '<span class="eco-falta">No alcanza</span>' : 'Suficiente')
     ].join('');
     const avisoIns = res.some(x => x.r.ok && x.r.horas.insuficiente);
@@ -396,6 +447,10 @@
       }
       const k = t.dataset.k;
       const v = leer(t);
+      if (k === 'estado') { s.estado = t.value; renderMaquinas(); renderResultados(); renderComparador(); return; }
+      if (k === 'envejecimiento') s.envejecimiento = v;
+      if (k === 'residual') s.residual = v;
+      if (k.startsWith('ev_')) { const e = s.eventos[+t.dataset.ev]; const f = k.slice(3); if (e) e[f] = f === 'tipo' ? t.value : v; }
       if (k === 'precio') { s.precio = v; s.src.precio = 'manual'; }
       if (k === 'consumoLh') { s.consumoLh = v; s.src.consumo = 'manual'; }
       if (k === 'consumoKwh') { s.consumoKwh = v; s.src.consumo = 'manual'; }
@@ -438,6 +493,8 @@
     const act = b.dataset.act;
     if (act === 'anadir' && SEL.length < MAX_M) { SEL.push(nuevaSeleccion(CAT.find(m => m.origen === 'competencia') ? CAT.find(m => m.origen === 'competencia').id : CAT[0].id)); renderTodo(); }
     if (act === 'quitar') { SEL.splice(+b.dataset.i, 1); renderTodo(); }
+    if (act === 'anadir-ev') { const s = SEL[+b.dataset.i]; s.eventos.push({ anio: Math.min(3, Math.max(1, Math.round(SHARED.horizonte.v || 3))), tipo: 'reparacion', importe: 0, dias: 0 }); s.evAbierto = true; renderMaquinas(); renderResultados(); renderComparador(); }
+    if (act === 'quitar-ev') { SEL[+b.dataset.i].eventos.splice(+b.dataset.j, 1); renderMaquinas(); renderResultados(); renderComparador(); }
     if (act === 'guardar') {
       const nombre = (window.prompt('Nombre de la simulación:', 'Simulación ' + (leerSims().length + 1)) || '').trim();
       if (!nombre) return;
