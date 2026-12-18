@@ -1,0 +1,415 @@
+/* Sección "Análisis económico y rentabilidad". Usa window.Motor (js/motor.js) y los datos de data/data.js (OL) y data/tech*. */
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nf = (v, d = 0) => (v == null || !isFinite(v) ? '—' : v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const eur = v => (v == null || !isFinite(v) ? '—' : nf(Math.round(v)) + ' €');
+  const eur2 = v => (v == null || !isFinite(v) ? '—' : nf(v, 2) + ' €');
+  const porc = v => (v == null || !isFinite(v) ? '—' : nf(v * 100, 1) + ' %');
+  const anios = v => (v == null || !isFinite(v) ? 'No se recupera' : nf(v, 1) + ' años');
+  const getJ = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : [])).catch(() => []);
+  const leer = el => { const v = parseFloat(String(el.value).replace(',', '.')); return isFinite(v) ? v : null; };
+
+  /* ---------- Datos de referencia Olnova (valores iniciales editables; no son especificaciones garantizadas) ---------- */
+  const REF = {
+    'OLNOVA Model 5': { precio: 245000, consumoLh: 20, tph: { RCD: 80 }, nota: 'RCD 80–100 t/h (se usa 80 t/h, extremo inferior)' },
+    'OLNOVA 65 DK': { precio: 390000, consumoLh: 30, tph: { RSU: 20, Madera: 30 } },
+    'OLNOVA 75 DK': { precio: 480000, consumoLh: 40, tph: { RSU: 50, Madera: 60 } },
+    'OLNOVA 85 DK': { precio: 620000, consumoLh: 60, tph: { RSU: 100 } },
+    'OLNOVA 95 DK': { precio: 710000, consumoLh: 85, tph: { RSU: 200 } }
+  };
+  const MATERIALES = ['RSU', 'RCD', 'Madera', 'Voluminosos', 'Residuos industriales', 'Compost', 'Biomasa', 'Otros'];
+  const BRB = ['Arjes', 'Doppstadt', 'Edge', 'Eggersmann', 'Hammel', 'Haas', 'Komptech', 'Pronar', 'Tana', 'Terex Ecotec', 'Untha', 'Weima'];
+  const MAX_M = 5;
+
+  /* ---------- Parámetros compartidos (trabajo, costes, financiación, horizonte) ---------- */
+  const SECCIONES = [
+    { titulo: 'Trabajo', campos: [
+      { k: 'material', label: 'Material', tipo: 'sel', opts: MATERIALES, def: 'RSU', src: 'hipótesis' },
+      { k: 'tonAnuales', label: 'Toneladas anuales disponibles', unit: 't/año', def: 30000, src: 'hipótesis' },
+      { k: 'horasDia', label: 'Horas de trabajo al día', unit: 'h', def: 10, src: 'hipótesis' },
+      { k: 'diasAnio', label: 'Días de trabajo al año', unit: 'días', def: 220, src: 'hipótesis' },
+      { k: 'disponibilidad', label: 'Disponibilidad mecánica', unit: '%', def: 85, src: 'hipótesis' },
+      { k: 'utilizacion', label: 'Utilización efectiva', unit: '%', def: 80, src: 'hipótesis' },
+      { k: 'operarios', label: 'Número de operarios', unit: 'personas', def: 1, src: 'hipótesis' },
+      { k: 'costeHoraPersonal', label: 'Coste horario de personal', unit: '€/h', def: 30, src: 'referencia comercial' },
+      { k: 'precioCombustible', label: 'Precio del combustible', unit: '€/l', def: 1.35, src: 'referencia comercial' },
+      { k: 'precioKwh', label: 'Precio de la electricidad (máquinas eléctricas)', unit: '€/kWh', def: null, src: 'sin dato' },
+      { k: 'precioServicio', label: 'Precio de venta del servicio de trituración', unit: '€/t', def: null, src: 'sin dato' },
+      { k: 'ingresoMaterial', label: 'Ingresos por valorización del material', unit: '€/t', def: 0, src: 'hipótesis' }
+    ] },
+    { titulo: 'Costes de operación', campos: [
+      { k: 'mantModo', label: 'Mantenimiento: modo de cálculo', tipo: 'sel', opts: [['pct', '% anual del precio (provisional)'], ['horas', '€ por hora (real)'], ['contrato', 'Contrato anual']], def: 'pct', src: 'hipótesis' },
+      { k: 'mantPct', label: 'Mantenimiento provisional', unit: '% anual', def: 6, src: 'hipótesis' },
+      { k: 'mantEurH', label: 'Mantenimiento y reparaciones (por hora)', unit: '€/h', def: 0, src: 'sin dato' },
+      { k: 'mantContratoAnual', label: 'Contrato de mantenimiento', unit: '€/año', def: 0, src: 'sin dato' },
+      { k: 'desgasteEurH', label: 'Cuchillas y elementos de desgaste', unit: '€/h', def: 0, src: 'sin dato' },
+      { k: 'lubFiltrosEurH', label: 'Lubricantes y filtros', unit: '€/h', def: 0, src: 'sin dato' },
+      { k: 'adblueEurH', label: 'AdBlue (si corresponde)', unit: '€/h', def: 0, src: 'sin dato' },
+      { k: 'manipulacionEurH', label: 'Manipulación y alimentación', unit: '€/h', def: 0, src: 'sin dato' },
+      { k: 'otrosConsumiblesEurH', label: 'Otros consumibles', unit: '€/h', def: 0, src: 'sin dato' },
+      { k: 'seguroActivo', label: 'Incluir seguro', tipo: 'bool', def: false, src: 'sin dato' },
+      { k: 'seguroPct', label: 'Seguro', unit: '% anual s/ inversión', def: 0, src: 'sin dato' },
+      { k: 'administracionAnual', label: 'Costes administrativos atribuibles', unit: '€/año', def: 0, src: 'sin dato' },
+      { k: 'alquilerAnual', label: 'Alquiler de instalaciones imputable', unit: '€/año', def: 0, src: 'sin dato' },
+      { k: 'personalFijoAnual', label: 'Personal fijo', unit: '€/año', def: 0, src: 'sin dato' },
+      { k: 'disponibilidadAnual', label: 'Costes de disponibilidad', unit: '€/año', def: 0, src: 'sin dato' },
+      { k: 'otrosFijosAnual', label: 'Otros gastos generales asignados', unit: '€/año', def: 0, src: 'sin dato' }
+    ] },
+    { titulo: 'Inversión y financiación', campos: [
+      { k: 'financiacion', label: 'Forma de adquisición', tipo: 'sel', opts: [['contado', 'Compra al contado'], ['prestamo', 'Préstamo bancario'], ['leasing', 'Leasing financiero'], ['renting', 'Renting'], ['operativo', 'Alquiler operativo'], ['personalizada', 'Financiación personalizada']], def: 'contado', src: 'hipótesis' },
+      { k: 'descuentoPct', label: 'Descuento sobre precio de lista', unit: '%', def: 0, src: 'sin dato' },
+      { k: 'transporte', label: 'Transporte', unit: '€', def: 0, src: 'sin dato' },
+      { k: 'puestaEnMarcha', label: 'Puesta en marcha', unit: '€', def: 0, src: 'sin dato' },
+      { k: 'formacion', label: 'Formación', unit: '€', def: 0, src: 'sin dato' },
+      { k: 'opcionales', label: 'Equipamientos opcionales', unit: '€', def: 0, src: 'sin dato' },
+      { k: 'entradaPct', label: 'Entrada inicial', unit: '% de la inversión', def: 20, src: 'hipótesis' },
+      { k: 'tin', label: 'Tipo de interés (TIN)', unit: '%', def: 6, src: 'hipótesis' },
+      { k: 'plazo', label: 'Plazo', unit: 'años', def: 5, src: 'hipótesis' },
+      { k: 'carencia', label: 'Periodo de carencia (solo intereses)', unit: 'años', def: 0, src: 'hipótesis' },
+      { k: 'comisionPct', label: 'Comisión de apertura', unit: '% s/ capital', def: 0, src: 'sin dato' },
+      { k: 'opcionCompraPct', label: 'Opción de compra (leasing)', unit: '% inversión', def: 10, src: 'hipótesis' },
+      { k: 'rentaAnual', label: 'Cuota anual de renting o alquiler operativo', unit: '€/año', def: 0, src: 'sin dato' },
+      { k: 'residualPct', label: 'Valor residual al final del horizonte', unit: '% inversión', def: 0, src: 'hipótesis' },
+      { k: 'vidaUtil', label: 'Vida útil contable', unit: 'años', def: 10, src: 'hipótesis' },
+      { k: 'capitalCirculante', label: 'Capital circulante', unit: '€', def: 0, src: 'hipótesis' }
+    ] },
+    { titulo: 'Horizonte y supuestos', campos: [
+      { k: 'horizonte', label: 'Horizonte de análisis', unit: 'años (1–15)', def: 5, src: 'hipótesis' },
+      { k: 'inflacion', label: 'Inflación de costes e ingresos', unit: '% anual', def: 0, src: 'hipótesis' },
+      { k: 'envejecimientoMant', label: 'Aumento del mantenimiento por envejecimiento', unit: '% anual', def: 0, src: 'hipótesis' },
+      { k: 'tasaDescuento', label: 'Tasa de descuento (VAN)', unit: '%', def: 8, src: 'hipótesis' },
+      { k: 'impuesto', label: 'Tipo de impuesto sobre beneficios', unit: '%', def: 25, src: 'hipótesis' }
+    ] }
+  ];
+  const CAMPOS = SECCIONES.flatMap(s => s.campos);
+  const SHARED = {};
+  CAMPOS.forEach(c => { SHARED[c.k] = { v: c.def, src: c.src }; });
+  const ESCENARIO = { nombre: 'base' };
+  const ETQ_ESC = { conservador: 'Conservador', base: 'Base', optimista: 'Optimista' };
+
+  /* ---------- Catálogo de máquinas ---------- */
+  let CAT = [];         // {id, marca, modelo, origen, energia, precio, consumoLh, consumoKwh, tph, potencia, peso, tolva, ref}
+  const porId = id => CAT.find(m => m.id === id);
+  function construirCatalogo(competencia) {
+    CAT = [];
+    (typeof OL !== 'undefined' ? OL : []).forEach(m => {
+      const r = REF[m.model] || null;
+      CAT.push({ id: 'OL:' + m.model, marca: 'OLNOVA', modelo: m.model, origen: 'olnova',
+        energia: m.drive === 'Eléctrico' ? 'electrico' : 'diesel',
+        precio: r ? r.precio : null, consumoLh: r ? r.consumoLh : null, consumoKwh: null,
+        tph: r ? r.tph : {}, nota: r && r.nota || '', potencia: m.power_kw, peso: m.weight_kg, tolva: m.hopper_m3, ref: !!r });
+    });
+    competencia.forEach(c => {
+      CAT.push({ id: 'CP:' + c.brand + '|' + c.model, marca: c.brand, modelo: c.model, origen: 'competencia',
+        energia: /eléctr|electr/i.test(c.drive || '') ? 'electrico' : 'diesel',
+        precio: null, consumoLh: null, consumoKwh: null, tph: {}, nota: '', potencia: c.power_kw, peso: c.weight_kg, tolva: c.hopper_m3, ref: false, parcial: !!c.parcial });
+    });
+  }
+
+  /* ---------- Máquinas seleccionadas (principal + competidores), con sus valores propios ---------- */
+  let SEL = [];        // {id, precio, consumoLh, consumoKwh, tph, src:{precio,consumo,tph}}
+  function nuevaSeleccion(id) {
+    const m = porId(id) || CAT[0];
+    const mat = SHARED.material.v;
+    const tph = m && m.tph && m.tph[mat] != null ? m.tph[mat] : null;
+    return { id: m ? m.id : null, precio: m ? m.precio : null, consumoLh: m ? m.consumoLh : null, consumoKwh: null,
+      tph, src: { precio: m && m.precio != null ? 'referencia comercial' : 'sin dato', consumo: m && m.consumoLh != null ? 'referencia comercial' : 'sin dato',
+                  tph: tph != null ? 'referencia comercial' : 'sin dato' } };
+  }
+
+  function parametros(sel) {
+    const p = {};
+    Object.keys(SHARED).forEach(k => { p[k] = SHARED[k].v; });
+    const m = porId(sel.id);
+    p.energia = m ? m.energia : 'diesel';
+    p.precio = sel.precio; p.consumoLh = sel.consumoLh; p.consumoKwh = sel.consumoKwh;
+    p.tphEfectivo = sel.tph;
+    p.tphNominal = sel.tph;
+    p.mantPct = SHARED.mantPct.v; p.mantModo = SHARED.mantModo.v;
+    p.financiacion = SHARED.financiacion.v;
+    return p;
+  }
+
+  /* ---------- Utilidades de interfaz ---------- */
+  const BADGE = { 'verificado': 'b-ver', 'referencia comercial': 'b-ref', 'manual': 'b-man', 'hipótesis': 'b-hip', 'sin dato': 'b-sin' };
+  const badge = s => `<i class="src ${BADGE[s] || 'b-hip'}">${esc(s)}</i>`;
+
+  function campoHTML(c) {
+    const v = SHARED[c.k].v;
+    const id = 'f_' + c.k;
+    let input;
+    if (c.tipo === 'sel') {
+      const opts = c.opts.map(o => (Array.isArray(o) ? o : [o, o]));
+      input = `<select id="${id}" data-k="${c.k}">${opts.map(([val, txt]) => `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(txt)}</option>`).join('')}</select>`;
+    } else if (c.tipo === 'bool') {
+      input = `<input type="checkbox" id="${id}" data-k="${c.k}"${v ? ' checked' : ''}>`;
+    } else {
+      input = `<input id="${id}" data-k="${c.k}" inputmode="decimal" value="${v == null ? '' : esc(v)}">`;
+    }
+    return `<label class="eco-f"><span>${esc(c.label)} ${badge(SHARED[c.k].src)}</span>${input}${c.unit ? `<small>${esc(c.unit)}</small>` : ''}</label>`;
+  }
+
+  function renderFormulario() {
+    $('#eco-form').innerHTML = SECCIONES.map(s => `<fieldset><legend>${esc(s.titulo)}</legend><div class="eco-campos">${s.campos.map(campoHTML).join('')}</div></fieldset>`).join('');
+  }
+
+  function renderMaquinas() {
+    const opts = (sel) => {
+      const ol = CAT.filter(m => m.origen === 'olnova');
+      const cp = CAT.filter(m => m.origen === 'competencia');
+      const op = m => `<option value="${esc(m.id)}"${m.id === sel ? ' selected' : ''}>${esc(m.marca)} · ${esc(m.modelo)}${m.parcial ? ' (datos parciales)' : ''}</option>`;
+      return `<optgroup label="OLNOVA">${ol.map(op).join('')}</optgroup><optgroup label="Competencia">${cp.map(op).join('')}</optgroup>`;
+    };
+    $('#eco-maquinas').innerHTML = SEL.map((s, i) => {
+      const m = porId(s.id) || {};
+      const elec = m.energia === 'electrico';
+      const dato = (lbl, v, u) => `<div class="eco-dato"><span>${lbl}</span><b>${v == null ? '—' : esc(v)}</b>${u ? `<small>${u}</small>` : ''}</div>`;
+      return `<div class="eco-maq" data-i="${i}">
+        <div class="eco-maq-h"><strong>${i === 0 ? 'Máquina principal' : 'Competidor ' + i}</strong>${i > 0 ? `<button class="btn" data-act="quitar" data-i="${i}" aria-label="Quitar">✕</button>` : ''}</div>
+        <label class="eco-f"><span>Modelo</span><select data-maq="${i}" data-k="id">${opts(s.id)}</select></label>
+        <div class="eco-nota">Datos técnicos ${badge('verificado')}</div>
+        <div class="eco-datos">${dato('Potencia', m.potencia == null ? null : nf(m.potencia) + ' kW', '')}${dato('Peso', m.peso == null ? null : nf(m.peso) + ' kg')}${dato('Tolva', m.tolva == null ? null : nf(m.tolva, 2) + ' m³')}${dato('Energía', elec ? 'Eléctrica' : 'Diésel')}</div>
+        <label class="eco-f"><span>Precio de adquisición ${badge(s.src.precio)}</span><input data-maq="${i}" data-k="precio" inputmode="decimal" value="${s.precio == null ? '' : esc(s.precio)}"><small>€ sin IVA</small></label>
+        ${elec
+          ? `<label class="eco-f"><span>Consumo eléctrico ${badge(s.src.consumo)}</span><input data-maq="${i}" data-k="consumoKwh" inputmode="decimal" value="${s.consumoKwh == null ? '' : esc(s.consumoKwh)}"><small>kWh/h</small></label>`
+          : `<label class="eco-f"><span>Consumo de combustible ${badge(s.src.consumo)}</span><input data-maq="${i}" data-k="consumoLh" inputmode="decimal" value="${s.consumoLh == null ? '' : esc(s.consumoLh)}"><small>l/h</small></label>`}
+        <label class="eco-f"><span>Producción efectiva en ${esc(SHARED.material.v)} ${badge(s.src.tph)}</span><input data-maq="${i}" data-k="tph" inputmode="decimal" value="${s.tph == null ? '' : esc(s.tph)}"><small>t/h</small></label>
+        ${m.nota ? `<p class="eco-nota">${esc(m.nota)}</p>` : ''}
+      </div>`;
+    }).join('') + (SEL.length < MAX_M ? `<button class="btn" data-act="anadir">+ Añadir competidor</button>` : '');
+  }
+
+  /* ---------- Resultados ---------- */
+  function resultadoDe(sel) {
+    const esc_ = Motor.aplicarEscenario(parametros(sel), ESCENARIO.nombre);
+    return Motor.calcular(esc_);
+  }
+
+  function svgBarras(items) {
+    const w = 520, rowH = 26, lab = 210, max = Math.max(1, ...items.map(i => i.v));
+    const h = items.length * rowH + 6;
+    return `<svg viewBox="0 0 ${w} ${h}" class="eco-svg" role="img" aria-label="Desglose de costes">${items.map((it, i) => {
+      const bw = (w - lab - 90) * it.v / max;
+      return `<text x="0" y="${i * rowH + 17}" font-size="12">${esc(it.k)}</text><rect x="${lab}" y="${i * rowH + 5}" width="${Math.max(1, bw)}" height="14" rx="2" fill="#ffce00"/><text x="${lab + bw + 6}" y="${i * rowH + 17}" font-size="12">${eur(it.v)}</text>`;
+    }).join('')}</svg>`;
+  }
+
+  function svgLinea(valores, etiquetas) {
+    const w = 520, h = 200, padL = 70, padB = 26, padT = 10;
+    const max = Math.max(1, ...valores.map(Math.abs)), min = Math.min(0, ...valores);
+    const rango = (max - min) || 1;
+    const x = i => padL + (w - padL - 10) * i / Math.max(1, valores.length - 1);
+    const y = v => padT + (h - padT - padB) * (1 - (v - min) / rango);
+    const pts = valores.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 ${w} ${h}" class="eco-svg" role="img" aria-label="Flujo de caja acumulado">
+      <line x1="${padL}" x2="${w - 10}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>
+      <polyline points="${pts}" fill="none" stroke="#191919" stroke-width="2.5"/>
+      ${valores.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#ffce00" stroke="#191919"/><text x="${x(i)}" y="${h - 8}" font-size="11" text-anchor="middle">${esc(etiquetas[i])}</text>`).join('')}
+      <text x="4" y="${y(max) + 4}" font-size="11">${eur(max)}</text><text x="4" y="${y(min) + 4}" font-size="11">${eur(min)}</text></svg>`;
+  }
+
+  function tarjeta(lbl, val, nota) {
+    return `<div class="eco-kpi"><span>${lbl}</span><b>${val}</b>${nota ? `<small>${nota}</small>` : ''}</div>`;
+  }
+
+  function renderResultados() {
+    const s = SEL[0];
+    const r = resultadoDe(s);
+    const box = $('#eco-res');
+    if (!r.ok) {
+      box.innerHTML = `<div class="eco-aviso eco-err"><strong>Faltan datos para calcular:</strong><ul>${r.errores.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+      return;
+    }
+    const I = r.indicadores, h = r.horas;
+    const kpi = [
+      tarjeta('Coste total por tonelada', eur2(I.opexPorTonelada) + ' /t', 'OPEX anual / toneladas tratadas'),
+      tarjeta('EBITDA anual (año 1)', eur(I.ebitdaAnio1), 'Ingresos − OPEX; sin amortización, intereses ni impuestos'),
+      tarjeta('Margen EBITDA', porc(I.margenEbitda), 'EBITDA / ingresos del servicio'),
+      tarjeta('ROI contable', porc(I.roi), 'Beneficio neto medio anual / inversión inicial'),
+      tarjeta('Payback simple', anios(I.payback), 'Años hasta recuperar la inversión (flujo del proyecto)'),
+      tarjeta('VAN', eur(I.van), 'Al ' + nf(SHARED.tasaDescuento.v, 1) + ' % (hipótesis)'),
+      tarjeta('TIR del proyecto', I.tir == null ? 'Sin solución' : porc(I.tir), 'Tasa que anula el VAN'),
+      tarjeta('TCO por tonelada', eur2(I.tcoTon) + ' /t', 'OPEX + financieros + amortización − residual')
+    ].join('');
+    const horasHTML = `<div class="eco-horas"><div><span>Programadas</span><b>${nf(h.hs)} h</b></div><div><span>Disponibles</span><b>${nf(h.ha)} h</b></div><div><span>Productivas (capacidad)</span><b>${nf(h.hp)} h</b></div><div><span>Operadas (demanda)</span><b>${nf(h.hUso)} h</b></div><div><span>Capacidad anual</span><b>${nf(h.cap)} t</b></div><div><span>Toneladas tratadas</span><b>${nf(h.trat)} t</b></div></div>`;
+    const lin = r.opex.lineas.filter(l => l.importe > 0).map(l => ({ k: l.concepto, v: l.importe }));
+    const filas = r.anios.map(a => `<tr><td>${a.t}</td><td>${eur(a.ingresos)}</td><td>${eur(a.opex)}</td><td>${eur(a.ebitda)}</td><td>${eur(a.dep)}</td><td>${eur(a.intereses + a.comisiones)}</td><td>${eur(a.bn)}</td><td>${eur(a.flujoProyecto)}</td></tr>`).join('');
+    const acum = I.flujoAcumulado;
+    const etiq = acum.map((_, i) => (i === 0 ? 'Año 0' : 'Año ' + i));
+    box.innerHTML = `
+      ${r.avisos.length ? `<div class="eco-aviso">${r.avisos.map(a => `<p>⚠ ${esc(a)}</p>`).join('')}</div>` : ''}
+      <p class="eco-esc">Escenario activo: <strong>${ETQ_ESC[ESCENARIO.nombre]}</strong>. Resultados orientativos, no previsiones garantizadas.</p>
+      ${horasHTML}
+      <div class="eco-kpis">${kpi}</div>
+      <h3>Desglose del OPEX del año 1</h3>
+      <p class="eco-nota">Coste por hora programada: <b>${eur2(I.opexPorHoraProgramada)}</b> · por hora operada: <b>${eur2(I.opexPorHoraOperada)}</b> · energía: <b>${eur2(I.energiaPorTonelada)}/t</b> · OPEX anual: <b>${eur(r.opex.total)}</b> (variable ${eur(r.opex.variable)} · fijo ${eur(r.opex.fijo)})</p>
+      ${svgBarras(lin)}
+      <h3>Flujo de caja acumulado del proyecto</h3>
+      ${svgLinea(acum, etiq)}
+      <h3>Evolución anual</h3>
+      <div class="eco-tabla"><table><thead><tr><th>Año</th><th>Ingresos</th><th>OPEX</th><th>EBITDA</th><th>Amortiz.</th><th>Gasto fin.</th><th>Beneficio neto</th><th>Flujo proyecto</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <p class="eco-nota">Punto de equilibrio operativo: <b>${I.puntoEquilibrio == null ? '—' : nf(I.puntoEquilibrio) + ' t/año'}</b> · con amortización e intereses: <b>${I.puntoEquilibrioAmortizacion == null ? '—' : nf(I.puntoEquilibrioAmortizacion) + ' t/año'}</b></p>`;
+  }
+
+  /* ---------- Comparador de hasta cinco máquinas (misma demanda y mismas condiciones) ---------- */
+  function renderComparador() {
+    const res = SEL.map(s => ({ s, r: resultadoDe(s), m: porId(s.id) || {} }));
+    const cab = res.map(x => `<th>${esc(x.m.marca || '')}<br>${esc(x.m.modelo || '')}</th>`).join('');
+    const fila = (lbl, f) => `<tr><th>${lbl}</th>${res.map(x => `<td>${x.r.ok ? f(x.r) : '<span class="eco-falta">Faltan datos</span>'}</td>`).join('')}</tr>`;
+    const I = x => x.indicadores;
+    const filas = [
+      fila('Precio de adquisición', r => eur(r.inversion.total)),
+      fila('Producción efectiva', r => nf(r.horas.cap / Math.max(1, r.horas.hp), 0) + ' t/h'),
+      fila('Horas necesarias para la demanda', r => r.horas.hNec == null ? '—' : nf(r.horas.hNec) + ' h'),
+      fila('Coste energético por tonelada', r => eur2(I(r).energiaPorTonelada) + ' /t'),
+      fila('Mantenimiento anual (año 1)', r => eur(r.opex.lineas.filter(l => /^Mantenimiento|^Contrato/.test(l.concepto)).reduce((s, l) => s + l.importe, 0))),
+      fila('OPEX por tonelada', r => eur2(I(r).opexPorTonelada) + ' /t'),
+      fila('TCO por tonelada', r => eur2(I(r).tcoTon) + ' /t'),
+      fila('EBITDA anual (año 1)', r => eur(I(r).ebitdaAnio1)),
+      fila('Margen EBITDA', r => porc(I(r).margenEbitda)),
+      fila('VAN', r => eur(I(r).van)),
+      fila('TIR del proyecto', r => I(r).tir == null ? 'Sin solución' : porc(I(r).tir)),
+      fila('ROI contable', r => porc(I(r).roi)),
+      fila('Payback simple', r => anios(I(r).payback)),
+      fila('Gasto financiero total', r => eur(r.anios.reduce((s, a) => s + a.intereses + a.comisiones, 0))),
+      fila('Flujo acumulado al final', r => eur(I(r).flujoAcumulado[I(r).flujoAcumulado.length - 1])),
+      fila('Valor residual al final', r => eur(r.financiacion.venta)),
+      fila('Capacidad frente a demanda', r => r.horas.insuficiente ? '<span class="eco-falta">No alcanza</span>' : 'Suficiente')
+    ].join('');
+    const avisoIns = res.some(x => x.r.ok && x.r.horas.insuficiente);
+    $('#eco-cmp').innerHTML = `<div class="eco-tabla"><table class="eco-cmp"><thead><tr><th>Concepto</th>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
+      ${avisoIns ? '<p class="eco-aviso">⚠ Alguna máquina no alcanza la demanda anual: sus ingresos se limitan a la capacidad disponible.</p>' : ''}
+      <p class="eco-nota">Todas las máquinas se comparan con la misma demanda y condiciones de trabajo. Los ingresos solo se cuentan hasta la demanda disponible.</p>`;
+  }
+
+  function renderTodo() {
+    renderMaquinas();
+    renderResultados();
+    renderComparador();
+  }
+
+  /* ---------- Guardar, cargar y duplicar simulaciones (localStorage, con respaldo si el navegador lo bloquea) ---------- */
+  const CLAVE = 'olnova.analisis.v1';
+  function leerSims() { try { return JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch (e) { return []; } }
+  function escribirSims(a) { try { localStorage.setItem(CLAVE, JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function estadoActual() {
+    return { shared: Object.fromEntries(Object.keys(SHARED).map(k => [k, SHARED[k]])), sel: SEL.map(s => ({ ...s })), escenario: ESCENARIO.nombre };
+  }
+  function aplicarEstado(e) {
+    Object.keys(SHARED).forEach(k => { if (e.shared && e.shared[k]) SHARED[k] = { ...e.shared[k] }; });
+    SEL = (e.sel || []).slice(0, MAX_M).map(s => ({ ...s }));
+    ESCENARIO.nombre = e.escenario || 'base';
+    renderFormulario(); renderTodo(); actualizarListaSims();
+  }
+  function actualizarListaSims() {
+    const sims = leerSims();
+    $('#eco-sims').innerHTML = `<option value="">— Simulaciones guardadas (${sims.length}) —</option>` + sims.map((s, i) => `<option value="${i}">${esc(s.nombre)} · ${esc(s.fecha)}</option>`).join('');
+  }
+
+  /* ---------- Eventos ---------- */
+  function onChange(e) {
+    const t = e.target;
+    if (t.dataset.maq != null) {
+      const i = +t.dataset.maq, s = SEL[i];
+      if (t.dataset.k === 'id') {
+        const n = nuevaSeleccion(t.value);
+        SEL[i] = n;
+        renderMaquinas(); renderResultados(); renderComparador();
+        return;
+      }
+      const k = t.dataset.k;
+      const v = leer(t);
+      if (k === 'precio') { s.precio = v; s.src.precio = 'manual'; }
+      if (k === 'consumoLh') { s.consumoLh = v; s.src.consumo = 'manual'; }
+      if (k === 'consumoKwh') { s.consumoKwh = v; s.src.consumo = 'manual'; }
+      if (k === 'tph') { s.tph = v; s.src.tph = 'manual'; }
+      renderResultados(); renderComparador();
+      return;
+    }
+    if (t.dataset.k) {
+      const k = t.dataset.k;
+      if (t.type === 'checkbox') SHARED[k] = { v: t.checked, src: 'manual' };
+      else if (t.tagName === 'SELECT') SHARED[k] = { v: t.value, src: 'manual' };
+      else {
+        const v = leer(t);
+        SHARED[k] = { v, src: 'manual' };
+      }
+      if (k === 'material') {
+        SEL.forEach(s => {
+          const m = porId(s.id) || {};
+          if (s.src.tph === 'manual') return;
+          const v = m.tph && m.tph[t.value] != null ? m.tph[t.value] : null;
+          s.tph = v; s.src.tph = v != null ? 'referencia comercial' : 'sin dato';
+        });
+        renderMaquinas();
+      }
+      if (k === 'financiacion' || k === 'seguroActivo') renderFormulario();
+      renderResultados(); renderComparador();
+    }
+    if (t.id === 'eco-escenario') { ESCENARIO.nombre = t.value; renderResultados(); renderComparador(); }
+    if (t.id === 'eco-sims' && t.value !== '') {
+      const s = leerSims()[+t.value];
+      if (s) aplicarEstado(s.estado);
+    }
+  }
+
+  function onClick(e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'anadir' && SEL.length < MAX_M) { SEL.push(nuevaSeleccion(CAT.find(m => m.origen === 'competencia') ? CAT.find(m => m.origen === 'competencia').id : CAT[0].id)); renderTodo(); }
+    if (act === 'quitar') { SEL.splice(+b.dataset.i, 1); renderTodo(); }
+    if (act === 'guardar') {
+      const nombre = (window.prompt('Nombre de la simulación:', 'Simulación ' + (leerSims().length + 1)) || '').trim();
+      if (!nombre) return;
+      const sims = leerSims();
+      sims.push({ nombre, fecha: new Date().toLocaleDateString('es-ES'), estado: estadoActual() });
+      if (!escribirSims(sims)) alert('No se pudo guardar en este navegador (almacenamiento bloqueado).');
+      actualizarListaSims();
+    }
+    if (act === 'duplicar') {
+      const sims = leerSims();
+      const idx = +($('#eco-sims').value);
+      const base = Number.isInteger(idx) && sims[idx] ? sims[idx] : { nombre: 'Simulación', estado: estadoActual(), fecha: '' };
+      const copia = { nombre: base.nombre + ' (copia)', fecha: new Date().toLocaleDateString('es-ES'), estado: base.estado };
+      sims.push(copia);
+      escribirSims(sims);
+      aplicarEstado(copia.estado);
+    }
+    if (act === 'borrar') {
+      const sims = leerSims();
+      const idx = +($('#eco-sims').value);
+      if (Number.isInteger(idx) && sims[idx] && confirm('¿Borrar la simulación "' + sims[idx].nombre + '"?')) {
+        sims.splice(idx, 1); escribirSims(sims); actualizarListaSims();
+      }
+    }
+  }
+
+  function iniciar(competencia) {
+    construirCatalogo(competencia);
+    SEL = [nuevaSeleccion(porId('OL:OLNOVA 75 DK') ? 'OL:OLNOVA 75 DK' : (CAT[0] ? CAT[0].id : null))];
+    renderFormulario();
+    renderTodo();
+    actualizarListaSims();
+  }
+
+  function cargarDatos() {
+    Promise.all(BRB.map(b => getJ('data/tech/' + b.toLowerCase().replace(/ /g, '-') + '.json')).concat(BRB.map(b => getJ('data/tech-parciales/' + b.toLowerCase().replace(/ /g, '-') + '.json'))))
+      .then(a => {
+        const n = BRB.length;
+        const comp = a.slice(0, n).flat().concat(a.slice(n).flat());
+        iniciar(comp.filter(c => c && c.brand && c.model));
+      });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = $('#eco');
+    if (!root) return;
+    root.addEventListener('change', onChange);
+    root.addEventListener('input', e => { if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') onChange(e); });
+    root.addEventListener('click', onClick);
+    cargarDatos();
+  });
+})();
