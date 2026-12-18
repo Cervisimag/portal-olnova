@@ -1,0 +1,234 @@
+/* Informe profesional (vista previa + PDF por impresión) y exportación a Excel desde la sección de análisis económico.
+   Usa window.EcoAPI (js/economia.js), window.Motor (js/motor.js) y window.ExcelOlnova (js/excel.js). */
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const F = () => EcoAPI.fmt;
+  const ETQ_FIN = { contado: 'Compra al contado', prestamo: 'Préstamo bancario', leasing: 'Leasing financiero', renting: 'Renting', operativo: 'Alquiler operativo', personalizada: 'Financiación personalizada' };
+
+  const tabla = (cab, filas, cls) => `<table${cls ? ` class="${cls}"` : ''}><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const nombre = m => (m && m.marca ? (m.modelo.toUpperCase().startsWith(m.marca.toUpperCase()) ? m.modelo : m.marca + ' ' + m.modelo) : '—');
+  const num = (f, v) => (Number.isInteger(v) ? f.nf(v) : f.nf(v, 2));
+
+  function reunir() {
+    const c = EcoAPI.contexto();
+    const rs = c.SEL.map(s => {
+      const m = EcoAPI.porId(s.id) || {};
+      const p = Motor.aplicarEscenario(EcoAPI.parametros(s), c.escenario);
+      return { s, m, p, r: Motor.calcular(p) };
+    });
+    return { c, rs };
+  }
+
+  /* ---------- Conclusión: hechos, hipótesis y recomendaciones separados ---------- */
+  function conclusion(c, rs) {
+    const f = F();
+    const ok = rs.filter(x => x.r.ok);
+    const hechos = [], hip = [], rec = [];
+    const noOk = rs.filter(x => !x.r.ok);
+    ok.forEach(x => {
+      const I = x.r.indicadores;
+      hechos.push(`${nombre(x.m)}: coste operativo ${f.eur2(I.opexPorTonelada)}/t, TCO ${f.eur2(I.tcoTon)}/t, VAN ${f.eur(I.van)}, payback ${f.anios(I.payback)}.`);
+      if (x.r.horas.insuficiente) hechos.push(`${nombre(x.m)} no alcanza la demanda anual: trata ${f.nf(x.r.horas.trat)} t de ${f.nf(x.p.tonAnuales)} t. Cubrirla requeriría ${f.nf(x.r.horas.hNec)} h/año frente a ${f.nf(x.r.horas.hp)} h productivas disponibles.`);
+    });
+    noOk.forEach(x => hechos.push(`${nombre(x.m)}: no se puede calcular. ${x.r.errores.join('; ')}.`));
+    if (ok.length > 1) {
+      const menorTco = ok.filter(x => x.r.indicadores.tcoTon != null).sort((a, b) => a.r.indicadores.tcoTon - b.r.indicadores.tcoTon)[0];
+      const mayorVan = ok.slice().sort((a, b) => b.r.indicadores.van - a.r.indicadores.van)[0];
+      if (menorTco) hechos.push(`Menor TCO por tonelada: ${nombre(menorTco.m)} (${f.eur2(menorTco.r.indicadores.tcoTon)}/t).`);
+      if (mayorVan) hechos.push(`Mayor VAN: ${nombre(mayorVan.m)} (${f.eur(mayorVan.r.indicadores.van)}).`);
+      if (menorTco && mayorVan && menorTco !== mayorVan) rec.push('El equipo de menor coste por tonelada no coincide con el de mayor VAN: la decisión depende de si se prioriza el coste unitario o el retorno total de la inversión.');
+    }
+    const p0 = ok[0] ? ok[0].p : null;
+    hip.push(`Escenario aplicado: ${EcoAPI.ETQ_ESC[c.escenario]} (editable; no es una previsión garantizada).`);
+    const hipotesis = c.CAMPOS.filter(k => c.SHARED[k.k] && c.SHARED[k.k].src === 'hipótesis' && ['horasDia', 'diasAnio', 'disponibilidad', 'utilizacion', 'tonAnuales', 'tasaDescuento', 'impuesto', 'horizonte', 'mantPct'].includes(k.k));
+    hipotesis.forEach(k => hip.push(`${k.label}: ${c.SHARED[k.k].v == null ? '—' : num(f, c.SHARED[k.k].v)} ${k.unit || ''} (hipótesis)`));
+    if (p0 && !(p0.precioServicio > 0)) rec.push('No se ha indicado precio de venta del servicio: los ingresos y el retorno no son representativos. Confirmarlo con el cliente.');
+    rec.push('Confirmar con el cliente las toneladas anuales, las horas reales de trabajo y el tipo de material antes de dar la cifra por válida.');
+    rec.push('Valorar junto al indicador económico la disponibilidad, el servicio posventa, la adecuación al material y el riesgo de indisponibilidad: la mejor cifra no implica por sí sola la mejor decisión.');
+    if (p0 && !p0.seguroActivo) rec.push('Los seguros no están incluidos en el OPEX: añadirlos para un coste completo.');
+    return { hechos, hip, rec };
+  }
+
+  /* ---------- Apartados ---------- */
+  function apartados(modo, datos) {
+    const { c, rs } = reunir();
+    const f = F();
+    const ok = rs.filter(x => x.r.ok);
+    const principal = rs[0];
+    const completo = modo === 'completo';
+    const col = fn => rs.map(x => (x.r.ok ? fn(x.r, x) : '<em>Faltan datos</em>'));
+    const filaM = (etq, fn) => [etq].concat(col(fn));
+    const cabM = ['Concepto'].concat(rs.map(x => esc(nombre(x.m))));
+    const A = [];
+    const dem = principal.p;
+
+    A.push({ k: 'datos', t: 'Datos del cliente y proyecto', h: tabla(['Campo', 'Valor'], [
+      ['Cliente', esc(datos.cliente || '—')], ['Proyecto', esc(datos.proyecto || '—')], ['Preparado por', esc(datos.autor || '—')],
+      ['Fecha', new Date().toLocaleDateString('es-ES')], ['Escenario', EcoAPI.ETQ_ESC[c.escenario]], ['Tipo de informe', completo ? 'Financiero completo' : 'Comercial simplificado']]) });
+
+    A.push({ k: 'material', t: 'Material y volumen de trabajo', h: tabla(['Parámetro', 'Valor'], [
+      ['Material', esc(dem.material)], ['Toneladas anuales disponibles', f.nf(dem.tonAnuales) + ' t'], ['Horas de trabajo al día', f.nf(dem.horasDia)],
+      ['Días de trabajo al año', f.nf(dem.diasAnio)], ['Disponibilidad mecánica', f.nf(dem.disponibilidad, 1) + ' %'], ['Utilización efectiva', f.nf(dem.utilizacion, 1) + ' %'],
+      ['Horizonte de análisis', f.nf(dem.horizonte) + ' años'], ['Forma de adquisición', ETQ_FIN[dem.financiacion] || dem.financiacion]]) });
+
+    A.push({ k: 'equipos', t: 'Equipos comparados', h: tabla(['Equipo', 'Origen', 'Energía', 'Estado de los datos'], rs.map(x => [
+      esc(nombre(x.m)), x.m.origen === 'olnova' ? 'OLNOVA' : 'Competencia', x.m.energia === 'electrico' ? 'Eléctrica' : 'Diésel',
+      x.r.ok ? 'Calculable' + (x.m.parcial ? ' (datos técnicos parciales)' : '') : 'Faltan datos: ' + esc(x.r.errores.join('; '))])) });
+
+    if (completo) {
+      const camposTxt = c.CAMPOS.filter(k => k.k !== 'material' && k.k !== 'seguroActivo').map(k => {
+        const v = dem[k.k];
+        return [esc(k.label), v == null ? '—' : (typeof v === 'number' ? num(f, v) : esc(v)), esc(k.unit || ''), esc(c.SHARED[k.k] ? c.SHARED[k.k].src : '')];
+      });
+      A.push({ k: 'hip', t: 'Hipótesis de cálculo', h: `<p class="inf-n">Cada valor indica su origen. Las hipótesis son valores de partida editables y no especificaciones garantizadas.</p>` + tabla(['Concepto', 'Valor', 'Unidad', 'Origen'], camposTxt) });
+    }
+
+    A.push({ k: 'tec', t: 'Comparativa técnica', h: tabla(cabM, [
+      filaM('Potencia', (r, x) => x.m.potencia == null ? '—' : f.nf(x.m.potencia) + ' kW'),
+      filaM('Peso operativo', (r, x) => x.m.peso == null ? '—' : f.nf(x.m.peso) + ' kg'),
+      filaM('Capacidad de tolva', (r, x) => x.m.tolva == null ? '—' : f.nf(x.m.tolva, 2) + ' m³'),
+      filaM('Producción efectiva', (r, x) => f.nf(x.p.tphEfectivo) + ' t/h'),
+      filaM('Consumo', (r, x) => x.p.energia === 'electrico' ? f.nf(x.p.consumoKwh) + ' kWh/h' : f.nf(x.p.consumoLh) + ' l/h')]) });
+
+    A.push({ k: 'oper', t: 'Comparativa operativa', h: tabla(cabM, [
+      filaM('Horas programadas', r => f.nf(r.horas.hs) + ' h'), filaM('Horas disponibles', r => f.nf(r.horas.ha) + ' h'),
+      filaM('Horas productivas (capacidad)', r => f.nf(r.horas.hp) + ' h'), filaM('Horas operadas (demanda)', r => f.nf(r.horas.hUso) + ' h'),
+      filaM('Capacidad anual', r => f.nf(r.horas.cap) + ' t'), filaM('Toneladas tratadas', r => f.nf(r.horas.trat) + ' t'),
+      filaM('Capacidad frente a demanda', r => r.horas.insuficiente ? 'No alcanza' : 'Suficiente')]) });
+
+    const mantAnual = r => r.opex.lineas.filter(l => /^Mantenimiento|^Contrato/.test(l.concepto)).reduce((s, l) => s + l.importe, 0);
+    let econ = tabla(cabM, [
+      filaM('Inversión total', r => f.eur(r.inversion.total)), filaM('OPEX anual (año 1)', r => f.eur(r.opex.total)),
+      filaM('  de ello variable', r => f.eur(r.opex.variable)), filaM('  de ello fijo', r => f.eur(r.opex.fijo)),
+      filaM('Mantenimiento anual', r => f.eur(mantAnual(r))), filaM('Coste energético por tonelada', r => f.eur2(r.indicadores.energiaPorTonelada) + '/t'),
+      filaM('OPEX por hora programada', r => f.eur2(r.indicadores.opexPorHoraProgramada)), filaM('OPEX por hora operada', r => f.eur2(r.indicadores.opexPorHoraOperada)),
+      filaM('OPEX por tonelada', r => f.eur2(r.indicadores.opexPorTonelada) + '/t'), filaM('TCO por tonelada', r => f.eur2(r.indicadores.tcoTon) + '/t')]);
+    if (completo && principal.r.ok) {
+      econ += `<p class="inf-n"><strong>Desglose del OPEX del año 1 · ${esc(nombre(principal.m))}</strong></p>` +
+        tabla(['Concepto', 'Grupo', 'Importe'], principal.r.opex.lineas.filter(l => l.importe > 0).map(l => [esc(l.concepto), l.grupo === 'fijo' ? 'Fijo' : 'Variable', f.eur(l.importe)]));
+    }
+    A.push({ k: 'econ', t: 'Comparativa económica', h: econ });
+
+    if (completo) {
+      let h8 = tabla(cabM, [
+        filaM('EBITDA año 1', r => f.eur(r.indicadores.ebitdaAnio1)), filaM('Margen EBITDA', r => f.porc(r.indicadores.margenEbitda)),
+        filaM('EBIT medio anual', r => f.eur(r.indicadores.ebitMedio)), filaM('Beneficio neto medio anual', r => f.eur(r.indicadores.beneficioNetoMedio)),
+        filaM('Punto de equilibrio operativo', r => r.indicadores.puntoEquilibrio == null ? '—' : f.nf(r.indicadores.puntoEquilibrio) + ' t/año')]);
+      if (principal.r.ok) {
+        h8 += `<p class="inf-n"><strong>Evolución anual · ${esc(nombre(principal.m))}</strong> (EBITDA = ingresos − OPEX, sin amortización, intereses ni impuestos)</p>` +
+          tabla(['Año', 'Ingresos', 'OPEX', 'EBITDA', 'Amortización', 'Gasto financiero', 'Beneficio neto', 'Flujo proyecto'], principal.r.anios.map(a => [a.t, f.eur(a.ingresos), f.eur(a.opex), f.eur(a.ebitda), f.eur(a.dep), f.eur(a.intereses + a.comisiones), f.eur(a.bn), f.eur(a.flujoProyecto)]));
+      }
+      A.push({ k: 'ebitda', t: 'Análisis EBITDA', h: h8 });
+    }
+
+    A.push({ k: 'ind', t: 'ROI, VAN, TIR y payback', h: tabla(cabM, [
+      filaM('VAN', r => f.eur(r.indicadores.van)), filaM('TIR del proyecto', r => r.indicadores.tir == null ? 'Sin solución' : f.porc(r.indicadores.tir)),
+      filaM('ROI contable', r => f.porc(r.indicadores.roi)), filaM('Payback simple', r => f.anios(r.indicadores.payback)),
+      filaM('Payback descontado', r => f.anios(r.indicadores.paybackDescontado))].concat(completo ? [filaM('ROIC', r => f.porc(r.indicadores.roic)), filaM('TIR del accionista', r => r.indicadores.tirAccionista == null ? 'Sin solución' : f.porc(r.indicadores.tirAccionista))] : [])) +
+      `<p class="inf-n">Definiciones: <strong>ROI</strong> = beneficio neto medio anual / inversión inicial. <strong>VAN</strong> = valor actual de los flujos del proyecto a la tasa de descuento indicada (${f.nf(dem.tasaDescuento, 1)} %). <strong>TIR</strong> = tasa que anula el VAN; si no existe o hay varias soluciones se prioriza el VAN. <strong>Payback</strong> = años hasta recuperar la inversión.</p>` });
+
+    if (completo) {
+      A.push({ k: 'tco', t: 'Coste total de propiedad (TCO)', h: tabla(cabM, [
+        filaM('Inversión (en propiedad)', r => f.eur(r.financiacion.propiedad ? r.inversion.total : 0)),
+        filaM('OPEX acumulado del horizonte', r => f.eur(r.anios.reduce((s, a) => s + a.opex, 0))),
+        filaM('Gastos financieros', r => f.eur(r.anios.reduce((s, a) => s + a.intereses + a.comisiones, 0))),
+        filaM('Valor residual', r => '−' + f.eur(r.financiacion.venta)),
+        filaM('TCO total', r => f.eur(r.indicadores.tco)), filaM('TCO por tonelada', r => f.eur2(r.indicadores.tcoTon) + '/t')]) });
+
+      const esc3 = ['conservador', 'base', 'optimista'];
+      let h11 = tabla(['Equipo', 'Métrica'].concat(esc3.map(e => EcoAPI.ETQ_ESC[e])), ok.flatMap(x => {
+        const rr = esc3.map(e => Motor.calcular(Motor.aplicarEscenario(EcoAPI.parametros(x.s), e)));
+        return [[esc(nombre(x.m)), 'VAN'].concat(rr.map(r => r.ok ? f.eur(r.indicadores.van) : '—')), ['', 'TCO por tonelada'].concat(rr.map(r => r.ok ? f.eur2(r.indicadores.tcoTon) + '/t' : '—'))];
+      }));
+      if (principal.r.ok) {
+        const sens = Motor.sensibilidad(principal.p, { variacion: 0.1, metrica: 'van' });
+        if (sens.ok) h11 += `<p class="inf-n"><strong>Sensibilidad del VAN (±10 %) · ${esc(nombre(principal.m))}</strong>. Caso base: ${f.eur(sens.base)}.</p>` +
+          tabla(['Variable', '−10 %', '+10 %'], sens.filas.slice(0, 8).map(s => [esc(s.label), f.eur(s.bajo), f.eur(s.alto)]));
+        const tMin = Motor.umbral(principal.p, 'tonAnuales', { lo: 1, hi: Math.max(2, principal.r.horas.cap) });
+        const sMin = Motor.umbral(principal.p, 'precioServicio', { lo: 0.01, hi: Math.max(100, principal.p.precioServicio * 10) });
+        h11 += `<p class="inf-n">Umbrales (VAN = 0): toneladas mínimas <strong>${tMin == null ? 'sin solución razonable' : f.nf(tMin) + ' t/año'}</strong> · precio mínimo del servicio <strong>${sMin == null ? 'sin solución razonable' : f.eur2(sMin) + '/t'}</strong>.</p>`;
+      }
+      A.push({ k: 'esc', t: 'Escenarios y sensibilidad', h: h11 });
+    }
+
+    const avisos = [...new Set(ok.flatMap(x => x.r.avisos))];
+    A.push({ k: 'riesgos', t: 'Riesgos y limitaciones', h: `<ul>
+      <li>Los resultados son orientativos y dependen de las hipótesis indicadas; no son una previsión garantizada.</li>
+      <li>Los precios, consumos y producciones de referencia de OLNOVA son valores comerciales iniciales, no especificaciones garantizadas; los de la competencia solo aparecen si se han introducido a mano.</li>
+      <li>Los importes se entienden sin IVA; no se modela el tratamiento fiscal del IVA ni las ayudas o amortizaciones aceleradas.</li>
+      <li>El tratamiento contable del renting puede variar según el contrato; aquí la cuota se trata como gasto operativo.</li>
+      <li>La producción depende del material, su granulometría, humedad e impropios, y de las condiciones de alimentación.</li>
+      ${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` });
+
+    const co = conclusion(c, rs);
+    const lista = xs => `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    A.push({ k: 'concl', t: 'Conclusión comercial', h: `<h4>Hechos (calculados)</h4>${lista(co.hechos)}<h4>Hipótesis</h4>${lista(co.hip)}<h4>Recomendaciones</h4>${lista(co.rec)}` });
+
+    const fuentes = [];
+    rs.forEach(x => {
+      fuentes.push(`${esc(nombre(x.m))}: datos técnicos de potencia, peso y tolva${x.m.fuente ? ` según <a href="${esc(x.m.fuente)}">${esc(x.m.fuente)}</a>` : ' (fuente no indicada en la base de datos)'}.`);
+      fuentes.push(`${esc(nombre(x.m))}: precio ${esc(x.s.src.precio)}, consumo ${esc(x.s.src.consumo)}, producción ${esc(x.s.src.tph)}.`);
+    });
+    fuentes.push('Precios, consumos y producciones de OLNOVA: referencias comerciales de Cervisimag (valores iniciales editables).');
+    A.push({ k: 'fuentes', t: 'Fuentes de los datos', h: `<ul>${fuentes.map(x => `<li>${x}</li>`).join('')}</ul>` });
+
+    return A;
+  }
+
+  function documento(modo, datos) {
+    const A = apartados(modo, datos);
+    return `<div class="inf-cab"><div><span class="inf-marca">OLNOVA<span>.</span></span><h1>Informe de análisis económico y rentabilidad</h1><div class="inf-n">${modo === 'completo' ? 'Informe financiero completo' : 'Informe comercial simplificado'} · ${new Date().toLocaleDateString('es-ES')}</div></div><img src="img/logo_cervisimag.png" alt="Cervisimag"></div>` +
+      A.map((a, i) => `<h2>${i + 1}. ${esc(a.t)}</h2>${a.h}`).join('') +
+      `<p class="inf-pie">Documento generado con el portal OLNOVA de Cervisimag. Resultados orientativos; confirme siempre los datos con la ficha oficial del fabricante antes de tomar una decisión.</p>`;
+  }
+
+  /* ---------- Interfaz ---------- */
+  function datosInforme() {
+    const v = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : '');
+    return { cliente: v('inf-cliente'), proyecto: v('inf-proyecto'), autor: v('inf-autor'), modo: v('inf-tipo') || 'completo' };
+  }
+
+  function abrirInforme() {
+    const d = datosInforme();
+    let host = $('#informe');
+    if (!host) { host = document.createElement('div'); host.id = 'informe'; document.body.appendChild(host); }
+    host.innerHTML = `<div class="inf-bar"><button class="btn" data-inf="imprimir">Imprimir / Guardar como PDF</button><button class="del" data-inf="cerrar">Cerrar</button></div><div class="inf-doc">${documento(d.modo, d)}</div>`;
+    host.classList.add('on');
+    host.scrollTop = 0;
+  }
+
+  function imprimir() {
+    const b = document.body;
+    const fin = () => { b.classList.remove('imprimiendo'); window.removeEventListener('afterprint', fin); };
+    b.classList.add('imprimiendo');
+    window.addEventListener('afterprint', fin);
+    window.print();
+  }
+
+  function exportarExcel() {
+    const c = EcoAPI.contexto();
+    const sel = c.SEL[0], maq = EcoAPI.porId(sel.id) || {};
+    const r = EcoAPI.resultadoDe(sel);
+    if (!r.ok) { alert('Faltan datos para exportar:\n- ' + r.errores.join('\n- ')); return; }
+    const d = datosInforme();
+    const p = Motor.aplicarEscenario(EcoAPI.parametros(sel), c.escenario);
+    const comparativa = c.SEL.map(s => ({ nombre: nombre(EcoAPI.porId(s.id)), r: EcoAPI.resultadoDe(s) }));
+    const limpio = (maq.modelo || 'modelo').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    ExcelOlnova.exportar({ p, sel, maq, r, escenario: EcoAPI.ETQ_ESC[c.escenario], campos: c.CAMPOS, shared: c.SHARED, comparativa, cliente: d.cliente, proyecto: d.proyecto,
+      nombreArchivo: 'analisis-economico-' + limpio + '.xlsx' });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-inf]');
+      if (!b) return;
+      const a = b.dataset.inf;
+      if (a === 'pdf') abrirInforme();
+      if (a === 'cerrar') $('#informe').classList.remove('on');
+      if (a === 'imprimir') imprimir();
+      if (a === 'xlsx') exportarExcel();
+    });
+  });
+})();

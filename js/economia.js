@@ -99,12 +99,12 @@
       CAT.push({ id: 'OL:' + m.model, marca: 'OLNOVA', modelo: m.model, origen: 'olnova',
         energia: m.drive === 'Eléctrico' ? 'electrico' : 'diesel',
         precio: r ? r.precio : null, consumoLh: r ? r.consumoLh : null, consumoKwh: null,
-        tph: r ? r.tph : {}, nota: r && r.nota || '', potencia: m.power_kw, peso: m.weight_kg, tolva: m.hopper_m3, ref: !!r });
+        tph: r ? r.tph : {}, nota: r && r.nota || '', potencia: m.power_kw, peso: m.weight_kg, tolva: m.hopper_m3, ref: !!r, fuente: m.source || m.url || '' });
     });
     competencia.forEach(c => {
       CAT.push({ id: 'CP:' + c.brand + '|' + c.model, marca: c.brand, modelo: c.model, origen: 'competencia',
         energia: /eléctr|electr/i.test(c.drive || '') ? 'electrico' : 'diesel',
-        precio: null, consumoLh: null, consumoKwh: null, tph: {}, nota: '', potencia: c.power_kw, peso: c.weight_kg, tolva: c.hopper_m3, ref: false, parcial: !!c.parcial });
+        precio: null, consumoLh: null, consumoKwh: null, tph: {}, nota: '', potencia: c.power_kw, peso: c.weight_kg, tolva: c.hopper_m3, ref: false, parcial: !!c.parcial, fuente: c.source || '' });
     });
   }
 
@@ -480,6 +480,13 @@
         iniciar(comp.filter(c => c && c.brand && c.model));
       });
   }
+
+  // Interfaz que usan el informe PDF y la exportación a Excel (js/informe.js, js/excel.js)
+  window.EcoAPI = {
+    contexto: () => ({ SEL, SHARED, CAT, escenario: ESCENARIO.nombre, CAMPOS }),
+    parametros, porId, resultadoDe, REF, ETQ_ESC,
+    fmt: { eur, eur2, nf, porc, anios }
+  };
 
   document.addEventListener('DOMContentLoaded', () => {
     const root = $('#eco');
