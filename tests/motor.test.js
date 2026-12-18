@@ -387,3 +387,107 @@ test('enfoque B con demanda base mayor que la capacidad: A y B tratan lo mismo y
   assert.equal(e.deltaVan, 0);
   assert.ok(e.ociosaA < 1e-6);
 });
+
+/* ---------- IVA ---------- */
+const conIva = (o) => ({ ...base, precioServicio: 12, impuesto: 25, residualPct: 10, ...o });
+
+test('IVA 100 % recuperable: no cambia ningún indicador, solo informa de la caja a adelantar', () => {
+  const a = M.calcular(conIva({}));
+  const b = M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 100, ivaDesfaseMeses: 3 }));
+  assert.equal(a.indicadores.van, b.indicadores.van);
+  assert.equal(a.indicadores.tco, b.indicadores.tco);
+  assert.equal(b.iva.inversionNoRecuperable, 0);
+  const inv = a.inversion.total;
+  assert.ok(Math.abs(b.iva.inversionRecuperable - inv * 0.21) < 1e-6);
+  const sujeto = b.opex.lineas.filter(l => !['Mano de obra operativa', 'Seguros', 'Personal fijo'].includes(l.concepto)).reduce((t, l) => t + l.importe, 0);
+  assert.ok(Math.abs(b.iva.necesidadCaja - (inv * 0.21 + sujeto * 0.21 * 3 / 12)) < 1e-6);
+});
+
+test('IVA 0 % recuperable: encarece la inversión y los gastos sujetos, no la mano de obra ni los seguros', () => {
+  const p0 = conIva({ seguroActivo: true, seguroPct: 1 });
+  const a = M.calcular(p0);
+  const b = M.calcular({ ...p0, ivaPct: 21, ivaRecuperablePct: 0 });
+  assert.ok(Math.abs(b.inversion.total - a.inversion.total * 1.21) < 1e-6);
+  const linea = (r, c) => r.opex.lineas.find(l => l.concepto === c).importe;
+  assert.ok(Math.abs(linea(b, 'Combustible') - linea(a, 'Combustible') * 1.21) < 1e-6);
+  assert.ok(Math.abs(linea(b, 'Mantenimiento (provisión anual, hipótesis)') - linea(a, 'Mantenimiento (provisión anual, hipótesis)') * 1.21) < 1e-6);
+  assert.equal(linea(b, 'Mano de obra operativa'), linea(a, 'Mano de obra operativa'));
+  assert.equal(linea(b, 'Seguros'), linea(a, 'Seguros'));
+  assert.ok(b.indicadores.van < a.indicadores.van);
+  assert.ok(b.indicadores.tco > a.indicadores.tco);
+});
+
+test('IVA parcialmente recuperable (prorrata): el coste crece en proporción a la parte no recuperable', () => {
+  const a = M.calcular(conIva({}));
+  const full = M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 0 }));
+  const mitad = M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 50 }));
+  const d = r => r.inversion.total - a.inversion.total;
+  assert.ok(Math.abs(d(mitad) - d(full) / 2) < 1e-6);
+  assert.ok(mitad.indicadores.van < a.indicadores.van && mitad.indicadores.van > full.indicadores.van);
+});
+
+test('IVA no recuperable: el valor residual se calcula sobre el precio sin IVA', () => {
+  const b = M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 0, residualPct: 10 }));
+  assert.ok(Math.abs(b.financiacion.resid - 0.10 * b.inversion.base) < 1e-6);
+  const m = M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 0, depMercadoPct: 10 }));
+  assert.ok(Math.abs(m.financiacion.resid - m.inversion.base * Math.pow(0.9, 5)) < 1e-6);
+});
+
+test('IVA no recuperable: la amortización contable incluye el IVA capitalizado', () => {
+  const a = M.calcular(conIva({}));
+  const b = M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 0 }));
+  const C = b.inversion.total;
+  assert.ok(Math.abs(b.anios[0].dep - (C - b.financiacion.resid) / 10) < 1e-6);
+  assert.ok(b.anios[0].dep > a.anios[0].dep);
+});
+
+test('IVA en renting: la cuota anual se encarece solo si el IVA no es recuperable', () => {
+  const r0 = M.calcular(conIva({ financiacion: 'renting', rentaAnual: 90000 }));
+  const rr = M.calcular(conIva({ financiacion: 'renting', rentaAnual: 90000, ivaPct: 21, ivaRecuperablePct: 100 }));
+  const rn = M.calcular(conIva({ financiacion: 'renting', rentaAnual: 90000, ivaPct: 21, ivaRecuperablePct: 0 }));
+  assert.equal(r0.indicadores.van, rr.indicadores.van);
+  assert.ok(Math.abs(rn.financiacion.rentaAnual - 90000 * 1.21) < 1e-6);
+  assert.ok(rn.indicadores.van < r0.indicadores.van);
+  assert.equal(rn.inversion.ivaNR, 0);                 // en renting no hay IVA de compra
+});
+
+test('IVA en leasing: se aplica a las cuotas y no a la compra', () => {
+  const l0 = M.calcular(conIva({ financiacion: 'leasing' }));
+  const ln = M.calcular(conIva({ financiacion: 'leasing', ivaPct: 21, ivaRecuperablePct: 0 }));
+  assert.equal(ln.inversion.total, l0.inversion.total);
+  const cuotas = l0.financiacion.filas.reduce((s, f) => s + f.cuota, 0);
+  const extraOpex = ln.anios.reduce((s, a) => s + a.opex, 0) - l0.anios.reduce((s, a) => s + a.opex, 0);
+  // además del IVA de las cuotas (21 %) están los gastos de operación sujetos a IVA
+  assert.ok(extraOpex > cuotas * 0.21);
+  assert.ok(ln.indicadores.vanAccionista < l0.indicadores.vanAccionista);
+});
+
+test('IVA en eventos extraordinarios y valores fuera de rango', () => {
+  const ev = [{ anio: 2, tipo: 'reparacion', importe: 10000 }];
+  const a = M.calcular(conIva({ eventos: ev }));
+  const b = M.calcular(conIva({ eventos: ev, ivaPct: 21, ivaRecuperablePct: 0 }));
+  assert.ok(Math.abs(b.anios[1].extra - 12100) < 1e-6);
+  assert.equal(a.anios[1].extra, 10000);
+  assert.equal(M.calcular(conIva({ ivaPct: 150 })).ok, false);
+  assert.equal(M.calcular(conIva({ ivaPct: 21, ivaRecuperablePct: 120 })).ok, false);
+});
+
+test('conciliación con IVA no recuperable: coste total = suma de partes con IVA', () => {
+  const p = conIva({ ivaPct: 21, ivaRecuperablePct: 0, residualPct: 0, impuesto: 0 });
+  const r = M.calcular(p);
+  const opex = r.anios.reduce((s, a) => s + a.opex, 0);
+  assert.ok(Math.abs(r.indicadores.tco - (r.inversion.total + opex + r.indicadores.costeFinanciero)) < 1e-4);
+  // con impuesto 0 y sin residual, flujo acumulado del proyecto = ingresos − opex − inversión (con IVA)
+  const ing = r.anios.reduce((s, a) => s + a.ingresos, 0);
+  const acum = r.indicadores.flujoAcumulado[r.indicadores.flujoAcumulado.length - 1];
+  assert.ok(Math.abs(acum - (ing - opex - r.inversion.total)) < 1e-4);
+});
+
+test('comparar compra y renting con IVA no recuperable usa los mismos criterios', () => {
+  const c = M.compararFinanciacion(conIva({ rentaAnual: 90000, ivaPct: 21, ivaRecuperablePct: 0 }));
+  assert.ok(c.filas.every(f => f.ok));
+  const c0 = M.compararFinanciacion(conIva({ rentaAnual: 90000 }));
+  const por = (cc, t) => cc.filas.find(f => f.tipo === t);
+  assert.ok(por(c, 'contado').van < por(c0, 'contado').van);
+  assert.ok(por(c, 'renting').van < por(c0, 'renting').van);
+});

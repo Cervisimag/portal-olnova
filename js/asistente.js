@@ -213,6 +213,33 @@
     return { titulo: 'Ahorro acumulado de la máquina más eficiente', hechos, hipotesis: hip, recomendaciones: rec, tabla: { cab: ['Comparada con', 'Ahorro de OPEX acumulado', 'Más inversión de la eficiente', 'Diferencia de TCO (positivo = ahorro)'], filas }, faltan: faltantes(ev) };
   }
 
+  function efectoIVA(ctx, ev, rec) {
+    const ok = buenas(ev), hip = hipBase(ctx, ev);
+    const ivaP = (ok[0] && ok[0].p.ivaPct > 0) ? ok[0].p.ivaPct : 21;
+    hip.push(`IVA del ${nf(ivaP, 1)} % con un ${nf(rec, 1)} % recuperable. Los importes de entrada son sin IVA; mano de obra, seguros y personal fijo se consideran exentos. El IVA repercutido de las ventas se traslada al cliente.`);
+    if (!ok.length) return { titulo: 'Efecto del IVA', hechos: ['No se puede calcular ninguna máquina.'], hipotesis: hip, recomendaciones: ['Complete los datos que faltan.'], faltan: faltantes(ev) };
+    const hechos = [], filas = [];
+    const conServicio = conPrecio(ev);
+    ok.forEach(x => {
+      const sin = M.calcular(Object.assign({}, x.p, { ivaPct: 0 }));
+      const con = M.calcular(Object.assign({}, x.p, { ivaPct: ivaP, ivaRecuperablePct: rec }));
+      if (!sin.ok || !con.ok) return;
+      const a = sin.indicadores, b = con.indicadores;
+      hechos.push(`${x.nombre}: inversión ${eur(sin.inversion.total)} → ${eur(con.inversion.total)}; OPEX año 1 ${eur(sin.opex.total)} → ${eur(con.opex.total)}; TCO ${eur2(a.tcoTon)} → ${eur2(b.tcoTon)}/t${conServicio ? `; VAN ${eur(a.van)} → ${eur(b.van)}` : ''}${con.iva.necesidadCaja > 0 ? `; caja de IVA a adelantar ${eur(con.iva.necesidadCaja)}` : ''}.`);
+      filas.push([x.nombre, eur(con.iva.inversionNoRecuperable), eur(con.iva.opexNoRecuperableAnio1), eur(con.iva.necesidadCaja)]);
+    });
+    if (rec >= 100) hechos.push('Con el IVA totalmente recuperable no hay coste adicional: solo hay que adelantar caja hasta la devolución.');
+    else if (ok.length > 1) {
+      const r0 = ok.map(x => [x, M.calcular(Object.assign({}, x.p, { ivaPct: 0 }))]).sort((a, b) => a[1].indicadores.tcoTon - b[1].indicadores.tcoTon)[0][0];
+      const r1 = ok.map(x => [x, M.calcular(Object.assign({}, x.p, { ivaPct: ivaP, ivaRecuperablePct: rec }))]).sort((a, b) => a[1].indicadores.tcoTon - b[1].indicadores.tcoTon)[0][0];
+      hechos.push(r0 === r1 ? `El IVA no cambia cuál tiene menor TCO por tonelada: sigue siendo ${r0.nombre}.` : `El IVA cambia cuál tiene menor TCO por tonelada: pasa de ${r0.nombre} a ${r1.nombre}.`);
+    }
+    const rec2 = recBase.slice();
+    rec2.unshift('Confirme con el departamento fiscal del cliente qué porcentaje del IVA es realmente deducible (prorrata) antes de dar la cifra por válida.');
+    return { titulo: rec >= 100 ? 'IVA recuperable' : `IVA con un ${nf(rec, 1)} % recuperable`, hechos, hipotesis: hip, recomendaciones: rec2,
+      tabla: { cab: ['Equipo', 'IVA no recuperable en la inversión', 'IVA no recuperable en el OPEX (año 1)', 'IVA a adelantar (caja)'], filas }, faltan: faltantes(ev) };
+  }
+
   function resumen(ctx, ev) {
     const hip = hipBase(ctx, ev);
     const hechos = [];
@@ -233,7 +260,8 @@
     '¿Qué sucede si aumenta un 25% el gasóleo?',
     '¿Es más rentable comprar o alquilar?',
     '¿Cuándo compensa sustituir la máquina actual?',
-    '¿Qué ahorro acumulado supone una máquina más eficiente?'
+    '¿Qué ahorro acumulado supone una máquina más eficiente?',
+    '¿Qué pasa si el IVA no es recuperable?'
   ];
 
   function ayuda(ctx, ev) {
@@ -247,7 +275,11 @@
     const ev = evalua(ctx);
     const nums = numeros(q);
     let r;
-    if (/(comprar|compra|adquirir).*(alquil|renting)|(alquil|renting).*(comprar|compra)|\brenting\b|alquil/.test(n)) r = comprarOAlquilar(ctx, ev);
+    if (/\biva\b/.test(n)) {
+      const noRec = /no (es |sea |se )?(puede )?(recuper|deduc)|sin recuper|irrecuper|no deduc/.test(n);
+      const pc = nums.find(x => x.pct);
+      r = efectoIVA(ctx, ev, pc ? Math.min(100, pc.v) : (noRec ? 0 : 100));
+    } else if (/(comprar|compra|adquirir).*(alquil|renting)|(alquil|renting).*(comprar|compra)|\brenting\b|alquil/.test(n)) r = comprarOAlquilar(ctx, ev);
     else if (/sustitu|reemplaz|renov|cambiar (la )?maquina/.test(n)) r = sustituir(ctx, ev);
     else if (/ahorro/.test(n)) r = ahorro(ctx, ev);
     else if (/gasoleo|gasolina|combustible|diesel|carburante/.test(n)) {

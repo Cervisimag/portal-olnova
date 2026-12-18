@@ -60,6 +60,11 @@
       { k: 'disponibilidadAnual', label: 'Costes de disponibilidad', unit: '€/año', def: 0, src: 'sin dato' },
       { k: 'otrosFijosAnual', label: 'Otros gastos generales asignados', unit: '€/año', def: 0, src: 'sin dato' }
     ] },
+    { titulo: 'IVA', campos: [
+      { k: 'ivaPct', label: 'Tipo de IVA aplicable (los importes de entrada son sin IVA; 0 = no modelar)', unit: '%', def: 21, src: 'hipótesis' },
+      { k: 'ivaRecuperablePct', label: 'Parte del IVA que se recupera (100 = IVA deducible; 0 = no recuperable)', unit: '%', def: 100, src: 'hipótesis' },
+      { k: 'ivaDesfaseMeses', label: 'Meses hasta recuperar el IVA (solo para la caja a adelantar)', unit: 'meses', def: 3, src: 'hipótesis' }
+    ] },
     { titulo: 'Inversión y financiación', campos: [
       { k: 'financiacion', label: 'Forma de adquisición', tipo: 'sel', opts: [['contado', 'Compra al contado'], ['prestamo', 'Préstamo bancario'], ['leasing', 'Leasing financiero'], ['renting', 'Renting'], ['operativo', 'Alquiler operativo'], ['personalizada', 'Financiación personalizada']], def: 'contado', src: 'hipótesis' },
       { k: 'descuentoPct', label: 'Descuento sobre precio de lista', unit: '%', def: 0, src: 'sin dato' },
@@ -450,6 +455,20 @@
       <p class="eco-nota">La sustituta se valora en precios del año de compra, sin inflación acumulada hasta entonces; no se consideran impuestos sobre la venta de la actual.</p>`;
   }
 
+  function ivaHTML(r) {
+    const v = r.iva;
+    if (!v || !(v.pct > 0)) return '<p class="eco-nota">IVA no modelado (tipo 0 %): los importes se entienden sin IVA.</p>';
+    const recP = nf(v.recuperable * 100, 1);
+    const cuerpo = v.noRecuperableTasa > 0
+      ? `<div class="eco-kpis">
+          ${tarjeta('IVA no recuperable en la inversión', eur(v.inversionNoRecuperable), 'Coste adicional de la compra: se amortiza')}
+          ${tarjeta('IVA no recuperable en el OPEX (año 1)', eur(v.opexNoRecuperableAnio1), 'Sobre los gastos sujetos a IVA')}
+          ${tarjeta('IVA a adelantar (caja)', eur(v.necesidadCaja), 'Solo la parte recuperable, ' + nf(v.desfaseMeses) + ' meses')}
+        </div><p class="eco-nota">Con el ${recP} % del IVA recuperable, la parte no recuperable (${nf(v.noRecuperableTasa * 100, 1)} % de los importes sujetos) se trata como <strong>coste</strong> y ya está incluida en la inversión, el OPEX, el EBITDA, el VAN y el TCO.</p>`
+      : `<div class="eco-kpis">${tarjeta('IVA a adelantar (caja)', eur(v.necesidadCaja), 'Hasta la devolución, ' + nf(v.desfaseMeses) + ' meses')}</div><p class="eco-nota">El IVA es totalmente recuperable: <strong>no es un coste</strong> y no altera el resultado. Solo obliga a anticipar esa caja; si le supone financiación, añádala en el capital circulante.</p>`;
+    return `<h3>IVA</h3>${cuerpo}<p class="eco-nota">Los importes de entrada son sin IVA, con ${nf(v.pct * 100, 1)} % de IVA. Quedan exentos de IVA: mano de obra, seguros y personal fijo. El IVA repercutido de las ventas se traslada al cliente y no afecta al resultado. En compra el IVA se paga al adquirir; en leasing y renting, en cada cuota.</p>`;
+  }
+
   function renderResultados() {
     const s = SEL[0];
     const r = resultadoDe(s);
@@ -479,6 +498,7 @@
       <p class="eco-esc">Escenario activo: <strong>${ETQ_ESC[ESCENARIO.nombre]}</strong>. Resultados orientativos, no previsiones garantizadas.</p>
       ${horasHTML}
       <div class="eco-kpis">${kpi}</div>
+      ${ivaHTML(r)}
       <h3>Desglose del OPEX del año 1</h3>
       <p class="eco-nota">Coste por hora programada: <b>${eur2(I.opexPorHoraProgramada)}</b> · por hora operada: <b>${eur2(I.opexPorHoraOperada)}</b> · energía: <b>${eur2(I.energiaPorTonelada)}/t</b> · OPEX anual: <b>${eur(r.opex.total)}</b> (variable ${eur(r.opex.variable)} · fijo ${eur(r.opex.fijo)})</p>
       ${svgBarras(lin)}
@@ -516,6 +536,7 @@
       fila('Gasto financiero total', r => eur(r.anios.reduce((s, a) => s + a.intereses + a.comisiones, 0))),
       fila('Flujo acumulado al final', r => eur(I(r).flujoAcumulado[I(r).flujoAcumulado.length - 1])),
       fila('Valor residual al final', r => eur(r.financiacion.venta)),
+      fila('IVA no recuperable (inversión + OPEX año 1)', r => (r.iva && r.iva.noRecuperableTasa > 0 ? eur(r.iva.inversionNoRecuperable + r.iva.opexNoRecuperableAnio1) : 'Sin coste de IVA')),
       fila('Estado de la máquina', (r, x) => ({ nueva: 'Nueva', usada: 'Usada', existente: 'Existente' }[x.s.estado] || 'Nueva')),
       fila('Costes extraordinarios en el horizonte', r => eur(r.anios.reduce((s, a) => s + a.extra, 0))),
       fila('Capacidad frente a demanda', r => r.horas.insuficiente ? '<span class="eco-falta">No alcanza</span>' : 'Suficiente')

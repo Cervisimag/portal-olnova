@@ -42,7 +42,7 @@
     }
     const p0 = ok[0] ? ok[0].p : null;
     hip.push(`Escenario aplicado: ${EcoAPI.ETQ_ESC[c.escenario]} (editable; no es una previsión garantizada).`);
-    const hipotesis = c.CAMPOS.filter(k => c.SHARED[k.k] && c.SHARED[k.k].src === 'hipótesis' && ['horasDia', 'diasAnio', 'disponibilidad', 'utilizacion', 'tonAnuales', 'tasaDescuento', 'impuesto', 'horizonte', 'mantPct'].includes(k.k));
+    const hipotesis = c.CAMPOS.filter(k => c.SHARED[k.k] && c.SHARED[k.k].src === 'hipótesis' && ['horasDia', 'diasAnio', 'disponibilidad', 'utilizacion', 'tonAnuales', 'tasaDescuento', 'impuesto', 'horizonte', 'mantPct', 'ivaPct', 'ivaRecuperablePct'].includes(k.k));
     hipotesis.forEach(k => hip.push(`${k.label}: ${c.SHARED[k.k].v == null ? '—' : num(f, c.SHARED[k.k].v)} ${k.unit || ''} (hipótesis)`));
     if (p0 && !(p0.precioServicio > 0)) rec.push('No se ha indicado precio de venta del servicio: los ingresos y el retorno no son representativos. Confirmarlo con el cliente.');
     rec.push('Confirmar con el cliente las toneladas anuales, las horas reales de trabajo y el tipo de material antes de dar la cifra por válida.');
@@ -233,10 +233,17 @@
     }
 
     const avisos = [...new Set(ok.flatMap(x => x.r.avisos))];
+    const ivaR = (rs.find(x => x.r.ok) || {}).r;
+    const ivaNota = !ivaR || !ivaR.iva || !(ivaR.iva.pct > 0)
+      ? 'Los importes se entienden sin IVA; el IVA no se ha modelado (tipo 0 %).'
+      : (ivaR.iva.noRecuperableTasa > 0
+        ? `Los importes de entrada son sin IVA. Con un IVA del ${f.nf(ivaR.iva.pct * 100, 1)} % y un ${f.nf(ivaR.iva.recuperable * 100, 1)} % recuperable, la parte no recuperable se trata como coste (inversión y gastos sujetos); mano de obra, seguros y personal fijo se consideran exentos. El IVA repercutido de las ventas se traslada al cliente.`
+        : `Los importes de entrada son sin IVA. El IVA (${f.nf(ivaR.iva.pct * 100, 1)} %) se considera totalmente recuperable: no es un coste, solo exige adelantar caja (${f.eur(ivaR.iva.necesidadCaja)} con ${f.nf(ivaR.iva.desfaseMeses)} meses de desfase, fuera del VAN).`);
     A.push({ k: 'riesgos', t: 'Riesgos y limitaciones', h: `<ul>
       <li>Los resultados son orientativos y dependen de las hipótesis indicadas; no son una previsión garantizada.</li>
       <li>Los precios, consumos y producciones de referencia de OLNOVA son valores comerciales iniciales, no especificaciones garantizadas; los de la competencia solo aparecen si se han introducido a mano.</li>
-      <li>Los importes se entienden sin IVA; no se modela el tratamiento fiscal del IVA ni las ayudas o amortizaciones aceleradas.</li>
+      <li>${ivaNota}</li>
+      <li>No se modelan ayudas, subvenciones ni amortizaciones aceleradas.</li>
       <li>El tratamiento contable del renting puede variar según el contrato; aquí la cuota se trata como gasto operativo.</li>
       <li>La producción depende del material, su granulometría, humedad e impropios, y de las condiciones de alimentación.</li>
       ${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` });

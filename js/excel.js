@@ -99,7 +99,7 @@
     // ----- Hoja Hipotesis -----
     const H = new Hoja('Hipotesis', [48, 18, 22, 44, 16]);
     H.texto(0, 0, 'Hipótesis y datos de entrada (celdas amarillas editables)', S.titulo);
-    H.texto(1, 0, `Máquina: ${o.maq.marca} ${o.maq.modelo} · Escenario exportado: ${o.escenario} (los valores ya incluyen su ajuste). Importes sin IVA. Porcentajes en %.`, 0);
+    H.texto(1, 0, `Máquina: ${o.maq.marca} ${o.maq.modelo} · Escenario exportado: ${o.escenario} (los valores ya incluyen su ajuste). Importes de entrada sin IVA (el IVA se modela con las celdas de IVA). Porcentajes en %.`, 0);
     ['Concepto', 'Valor', 'Unidad', 'Origen del dato'].forEach((t, i) => H.texto(3, i, t, S.cab));
     const dir = {};
     let fila = 4;
@@ -146,7 +146,7 @@
     lista('financiacion', 'contado,prestamo,leasing,renting,operativo,personalizada');
     lista('mantModo', 'pct,horas,contrato');
     lista('energia', 'diesel,electrico');
-    const h = k => dir[k];
+    const h = k => dir[k] || (k === 'ivaRecuperablePct' ? '""' : '0');   // si falta un dato de IVA: sin IVA
 
     // ----- Hoja Calculo -----
     const C = new Hoja('Calculo', [52, 20, 52]);
@@ -170,25 +170,32 @@
     calc('hUso', 'Horas realmente operadas', `IF(${h('tphEfectivo')}>0,MIN(${R('hp')},${R('hNec')}),0)`, 'mínimo entre capacidad y necesidad');
     calc('trat', 'Toneladas realmente tratadas', `MIN(${R('cap')},${h('tonAnuales')})`, 'mínimo entre capacidad anual y demanda');
     calc('N', 'Horizonte de análisis (años)', `MAX(1,MIN(15,ROUND(${h('horizonte')},0)))`, '', S.ent0);
+    cab('IVA (importes de entrada sin IVA)');
+    calc('ivaT', 'Tipo de IVA', `MIN(1,MAX(0,${h('ivaPct')})/100)`, '', S.dec2);
+    calc('ivaR', 'Parte recuperable del IVA', `IF(ISNUMBER(${h('ivaRecuperablePct')}),MIN(1,MAX(0,${h('ivaRecuperablePct')})/100),1)`, 'por defecto 100 %', S.dec2);
+    calc('nr', 'Tasa de IVA no recuperable (coste)', `${R('ivaT')}*(1-${R('ivaR')})`, 'IVA × (1 − parte recuperable)', S.dec2);
+    calc('fI', 'Factor de IVA no recuperable', `1+${R('nr')}`, 'se aplica a gastos sujetos a IVA', S.dec2);
     cab('Inversión');
-    calc('neto', 'Precio neto de la máquina', `${h('precio')}*(1-MIN(100,${h('descuentoPct')})/100)`, 'precio de lista menos descuento');
-    calc('inv', 'Inversión total', `${R('neto')}+${h('transporte')}+${h('puestaEnMarcha')}+${h('formacion')}+${h('opcionales')}`, 'máquina + transporte + puesta en marcha + formación + opcionales');
+    calc('neto', 'Precio neto de la máquina', `${h('precio')}*(1-MIN(100,${h('descuentoPct')})/100)`, 'precio de lista menos descuento, sin IVA');
+    calc('invBase', 'Inversión sin IVA', `${R('neto')}+${h('transporte')}+${h('puestaEnMarcha')}+${h('formacion')}+${h('opcionales')}`, 'máquina + transporte + puesta en marcha + formación + opcionales');
+    calc('nrCompra', 'IVA no recuperable de la compra', `IF(OR(${h('financiacion')}="leasing",${h('financiacion')}="renting",${h('financiacion')}="operativo"),0,${R('nr')})`, 'en leasing y renting el IVA va en las cuotas', S.dec2);
+    calc('inv', 'Inversión total', `${R('invBase')}*(1+${R('nrCompra')})`, 'sin IVA + IVA no recuperable de la compra');
     cab('OPEX del año 1');
-    calc('energia', 'Energía (combustible o electricidad)', `IF(${h('energia')}="electrico",${h('consumoKwh')}*${h('precioKwh')},${h('consumoLh')}*${h('precioCombustible')})*${R('hUso')}`, 'consumo × precio × horas operadas');
-    calc('adblue', 'AdBlue', `IF(${h('energia')}="electrico",0,${h('adblueEurH')})*${R('hUso')}`);
-    calc('desgaste', 'Cuchillas y desgaste', `${h('desgasteEurH')}*${R('hUso')}`);
-    calc('lub', 'Lubricantes y filtros', `${h('lubFiltrosEurH')}*${R('hUso')}`);
-    calc('manip', 'Manipulación y alimentación', `${h('manipulacionEurH')}*${R('hUso')}`);
-    calc('otrosCons', 'Otros consumibles', `${h('otrosConsumiblesEurH')}*${R('hUso')}`);
+    calc('energia', 'Energía (combustible o electricidad)', `IF(${h('energia')}="electrico",${h('consumoKwh')}*${h('precioKwh')},${h('consumoLh')}*${h('precioCombustible')})*${R('hUso')}*${R('fI')}`, 'consumo × precio × horas operadas (con IVA no recuperable)');
+    calc('adblue', 'AdBlue', `IF(${h('energia')}="electrico",0,${h('adblueEurH')})*${R('hUso')}*${R('fI')}`);
+    calc('desgaste', 'Cuchillas y desgaste', `${h('desgasteEurH')}*${R('hUso')}*${R('fI')}`);
+    calc('lub', 'Lubricantes y filtros', `${h('lubFiltrosEurH')}*${R('hUso')}*${R('fI')}`);
+    calc('manip', 'Manipulación y alimentación', `${h('manipulacionEurH')}*${R('hUso')}*${R('fI')}`);
+    calc('otrosCons', 'Otros consumibles', `${h('otrosConsumiblesEurH')}*${R('hUso')}*${R('fI')}`);
     calc('mano', 'Mano de obra operativa', `${h('operarios')}*${h('costeHoraPersonal')}*${R('hUso')}`);
-    calc('mantH', 'Mantenimiento por hora (variable)', `IF(${h('mantModo')}="horas",${h('mantEurH')}*${R('hUso')},0)`, 'solo si el modo es "horas"');
-    calc('mantF', 'Mantenimiento anual (provisión o contrato)', `IF(${h('mantModo')}="contrato",${h('mantContratoAnual')},IF(${h('mantModo')}="horas",0,${h('mantPct')}/100*${R('neto')}))`, 'un solo modo, sin duplicar');
+    calc('mantH', 'Mantenimiento por hora (variable)', `IF(${h('mantModo')}="horas",${h('mantEurH')}*${R('hUso')},0)*${R('fI')}`, 'solo si el modo es "horas"');
+    calc('mantF', 'Mantenimiento anual (provisión o contrato)', `IF(${h('mantModo')}="contrato",${h('mantContratoAnual')},IF(${h('mantModo')}="horas",0,${h('mantPct')}/100*${R('neto')}))*${R('fI')}`, 'un solo modo, sin duplicar');
     calc('seguro', 'Seguros', `${h('seguroPct')}/100*${R('neto')}`);
-    calc('admin', 'Costes administrativos', h('administracionAnual'));
-    calc('alq', 'Alquiler de instalaciones', h('alquilerAnual'));
+    calc('admin', 'Costes administrativos', `${h('administracionAnual')}*${R('fI')}`);
+    calc('alq', 'Alquiler de instalaciones', `${h('alquilerAnual')}*${R('fI')}`);
     calc('pers', 'Personal fijo', h('personalFijoAnual'));
-    calc('disp', 'Costes de disponibilidad', h('disponibilidadAnual'));
-    calc('otrosF', 'Otros gastos generales', h('otrosFijosAnual'));
+    calc('disp', 'Costes de disponibilidad', `${h('disponibilidadAnual')}*${R('fI')}`);
+    calc('otrosF', 'Otros gastos generales', `${h('otrosFijosAnual')}*${R('fI')}`);
     calc('variable', 'OPEX variable', `${R('energia')}+${R('adblue')}+${R('desgaste')}+${R('lub')}+${R('manip')}+${R('otrosCons')}+${R('mano')}+${R('mantH')}`);
     calc('fijo', 'OPEX fijo', `${R('mantF')}+${R('seguro')}+${R('admin')}+${R('alq')}+${R('pers')}+${R('disp')}+${R('otrosF')}`);
     calc('opex1', 'OPEX total año 1', `${R('variable')}+${R('fijo')}`);
@@ -202,7 +209,7 @@
     cab('Financiación');
     calc('owned', 'Máquina en propiedad (1) o renting/alquiler (0)', `IF(OR(${h('financiacion')}="renting",${h('financiacion')}="operativo"),0,1)`, '', S.ent0);
     calc('C', 'Inversión en propiedad', `${R('owned')}*${R('inv')}`);
-    calc('resid', 'Valor residual al final del horizonte', `IF(${h('depMercadoPct')}>0,${R('C')}*(1-MIN(${h('depMercadoPct')},100)/100)^${R('N')},${h('residualPct')}/100*${R('C')})`, 'curva de valor de mercado si se indica; si no, % fijo');
+    calc('resid', 'Valor residual al final del horizonte', `${R('owned')}*IF(${h('depMercadoPct')}>0,${R('invBase')}*(1-MIN(${h('depMercadoPct')},100)/100)^${R('N')},${h('residualPct')}/100*${R('invBase')})`, 'curva de valor de mercado si se indica; si no, % fijo');
     calc('entrada', 'Entrada inicial', `IF(${R('owned')}=0,0,IF(${h('financiacion')}="contado",${R('C')},${h('entradaPct')}/100*${R('C')}))`);
     calc('L', 'Capital financiado', `IF(OR(${h('financiacion')}="prestamo",${h('financiacion')}="leasing",${h('financiacion')}="personalizada"),${R('C')}-${R('entrada')},0)`);
     calc('n', 'Plazo (años)', `MAX(1,ROUND(${h('plazo')},0))`, '', S.ent0);
@@ -215,7 +222,7 @@
     calc('venta', 'Valor de venta/residual al final', `IF(${R('owned')}=0,0,IF(${h('financiacion')}="leasing",0,${R('resid')}))`);
     calc('vida', 'Vida útil contable (años)', `MAX(1,ROUND(IF(${h('vidaUtil')}>0,${h('vidaUtil')},10),0))`, '', S.ent0);
     calc('dep', 'Amortización contable anual', `IF(${R('owned')}=1,(${R('C')}-${R('resid')})/${R('vida')},0)`, 'lineal sobre el valor amortizable');
-    calc('renta', 'Cuota anual de renting/alquiler (gasto operativo)', `IF(${R('owned')}=0,${h('rentaAnual')},0)`);
+    calc('renta', 'Cuota anual de renting/alquiler (gasto operativo)', `IF(${R('owned')}=0,${h('rentaAnual')}*${R('fI')},0)`, 'con IVA no recuperable');
 
     // ----- Hoja Proyeccion -----
     const P = new Hoja('Proyeccion', [8, 10, 16, 16, 16, 14, 16, 16, 14, 16, 16, 16, 12, 16, 14, 16, 16, 16, 16, 16, 16, 12, 12, 12, 16, 16, 16, 16, 16, 12]);
@@ -237,7 +244,7 @@
       P.form(r0, 2, si(`AC${k}*${R('ingU')}*B${k}`), S.dec2);
       const ge = `IF(ISNUMBER(${h('variacionEnergia')}),(1+${h('variacionEnergia')}/100)^(A${k}-1),B${k})`;
       const agf = `(1+${h('envejecimientoMant')}/100)^(A${k}-1)`;
-      P.form(r0, 3, si(`AD${k}*(${R('varOtros')}*B${k}+${R('energia')}*${ge}+${R('mantH')}*B${k}*${agf})+${R('fijoSinMant')}*B${k}+${R('mantF')}*B${k}*${agf}+Y${k}+${R('renta')}`), S.dec2);
+      P.form(r0, 3, si(`AD${k}*(${R('varOtros')}*B${k}+${R('energia')}*${ge}+${R('mantH')}*B${k}*${agf})+${R('fijoSinMant')}*B${k}+${R('mantF')}*B${k}*${agf}+Y${k}+${R('renta')}+IF(${h('financiacion')}="leasing",${R('nr')}*K${k},0)`), S.dec2);
       P.form(r0, 4, si(`C${k}-D${k}`), S.dec2);
       P.form(r0, 5, si(`IF(A${k}<=${R('vida')},${R('dep')},0)`), S.dec2);
       P.form(r0, 6, si(`E${k}-F${k}`), S.dec2);
@@ -258,7 +265,7 @@
       P.form(r0, 21, si(`IF(AND($Q$4<0,S${kp}<0,S${k}>=0,Q${k}>0),(A${k}-1)+(-S${kp})/Q${k},"")`), S.dec2);
       P.form(r0, 22, si(`IF(AND($Q$4<0,U${kp}<0,U${k}>=0,T${k}>0),(A${k}-1)+(-U${kp})/T${k},"")`), S.dec2);
       P.form(r0, 23, si(`SUMIFS(${evDias},${evAnio},A${k})`), S.dec2);
-      P.form(r0, 24, si(`SUMIFS(${evImp},${evAnio},A${k})`), S.dec2);
+      P.form(r0, 24, si(`SUMIFS(${evImp},${evAnio},A${k})*${R('fI')}`), S.dec2);
       P.form(r0, 25, si(`MAX(0,${h('diasAnio')}-X${k})*${h('horasDia')}*${h('disponibilidad')}/100*${h('utilizacion')}/100`), S.dec2);
       P.form(r0, 26, si(`Z${k}*${h('tphEfectivo')}`), S.dec2);
       P.form(r0, 27, si(`IF(${h('tphEfectivo')}>0,MIN(Z${k},${R('hNec')}),0)`), S.dec2);
@@ -282,6 +289,9 @@
     ind('OPEX por tonelada', `IF(${R('trat')}>0,${R('opex1')}/${R('trat')},"")`, 'OPEX / toneladas tratadas');
     ind('Coste energético por tonelada', `IF(${R('trat')}>0,${R('energia')}/${R('trat')},"")`, 'combustible o electricidad / toneladas tratadas');
     ind('Costes extraordinarios del horizonte', 'SUM(Proyeccion!Y5:Y19)', 'sustituciones mayores y reparaciones extraordinarias');
+    ind('IVA no recuperable en la inversión', `${R('inv')}-${R('invBase')}`, 'coste adicional de la compra que no se recupera de Hacienda');
+    ind('IVA no recuperable en el OPEX del año 1', `(${R('opex1')}-${R('mano')}-${R('seguro')}-${R('pers')})*${R('nr')}/${R('fI')}`, 'parte del OPEX que corresponde a IVA no recuperable');
+    ind('IVA recuperable a adelantar (caja)', `${R('owned')}*IF(OR(${h('financiacion')}="leasing",${h('financiacion')}="renting",${h('financiacion')}="operativo"),0,1)*${R('invBase')}*${R('ivaT')}*${R('ivaR')}+((${R('opex1')}-${R('mano')}-${R('seguro')}-${R('pers')})/${R('fI')}+IF(${R('owned')}=0,${h('rentaAnual')},0))*${R('ivaT')}*${R('ivaR')}*MIN(24,MAX(0,${h('ivaDesfaseMeses')}))/12`, 'solo informativo: dinero que hay que anticipar hasta la devolución; no entra en el VAN');
     ind('Inversión total', R('inv'), 'máquina + transporte + puesta en marcha + formación + opcionales');
     ind('EBITDA año 1', 'Proyeccion!E5', 'ingresos − OPEX; sin amortización, intereses ni impuestos');
     ind('Margen EBITDA', `IF(Proyeccion!C5>0,Proyeccion!E5/Proyeccion!C5,"")`, 'EBITDA / ingresos', S.dec2);

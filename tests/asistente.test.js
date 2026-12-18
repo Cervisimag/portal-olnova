@@ -153,3 +153,23 @@ test('nunca recomienda automáticamente la de mayor producción o menor precio',
   const r = A.responder('¿Qué máquina es más rentable para procesar 30.000 toneladas anuales?', c3);
   assert.match(r.recomendaciones.join(' '), /No decida solo por la máquina de mayor producción o menor precio/);
 });
+
+test('IVA no recuperable: cita inversión, OPEX y TCO calculados con el motor', () => {
+  const r = A.responder('¿Qué pasa si el IVA no es recuperable?', c3);
+  const x = A2;
+  const sin = M.calcular({ ...x.p, ivaPct: 0 }), con = M.calcular({ ...x.p, ivaPct: 21, ivaRecuperablePct: 0 });
+  const h = r.hechos.find(t => t.startsWith('M-75'));
+  assert.ok(h.includes('inversión ' + Math.round(sin.inversion.total).toLocaleString('es-ES') + ' € → ' + Math.round(con.inversion.total).toLocaleString('es-ES') + ' €'));
+  assert.ok(con.inversion.total > sin.inversion.total);
+  assert.ok(r.tabla && r.tabla.filas.length === 3);
+});
+
+test('IVA recuperable: no hay coste adicional, solo caja a adelantar', () => {
+  const r = A.responder('¿Y el IVA, si es recuperable al 100 %?', c3);
+  assert.match(r.hechos.join(' '), /no hay coste adicional/);
+});
+
+test('IVA parcial: respeta el porcentaje indicado en la pregunta', () => {
+  const r = A.responder('¿Qué pasa con el IVA si solo se recupera el 60 %?', c3);
+  assert.match(r.titulo, /60,0 % recuperable/);
+});

@@ -26,11 +26,27 @@
     };
   }
 
+  /* ---------- IVA ----------
+     Los importes de entrada son SIN IVA. Con ivaPct > 0:
+     · IVA recuperable (ivaRecuperablePct, por defecto 100 %): no es coste; solo obliga a adelantar caja (se informa aparte).
+     · IVA no recuperable: es coste. Se suma a la inversión de compra (y se amortiza) y a los gastos sujetos a IVA
+       (todas las líneas de OPEX salvo mano de obra, seguros y personal fijo), a los eventos extraordinarios y a las cuotas de renting/alquiler y de leasing.
+     Las ventas del servicio llevan IVA repercutido que se traslada al cliente: no afecta al resultado. */
+  function ivaTasas(p) {
+    const iva = Math.min(1, pct(p.ivaPct));
+    const rec = p.ivaRecuperablePct == null || !isFinite(p.ivaRecuperablePct) ? 1 : Math.min(1, pct(p.ivaRecuperablePct));
+    return { iva, rec, nr: iva * (1 - rec), lag: Math.min(24, pos(p.ivaDesfaseMeses)) };
+  }
+  const EXENTAS_IVA = ['Mano de obra operativa', 'Seguros', 'Personal fijo'];
+
   /* ---------- 2. Inversión ---------- */
   function inversion(p) {
     const neto = pos(p.precio) * (1 - Math.min(100, pos(p.descuentoPct)) / 100);
-    const total = neto + pos(p.transporte) + pos(p.puestaEnMarcha) + pos(p.formacion) + pos(p.opcionales);
-    return { neto, total };
+    const base = neto + pos(p.transporte) + pos(p.puestaEnMarcha) + pos(p.formacion) + pos(p.opcionales);
+    const t = ivaTasas(p), tipo = p.financiacion || 'contado';
+    const conIVAcompra = !(tipo === 'leasing' || tipo === 'renting' || tipo === 'operativo');   // en leasing y renting el IVA va en las cuotas
+    const ivaTotal = conIVAcompra ? base * t.iva : 0, ivaNR = conIVAcompra ? base * t.nr : 0;
+    return { neto, base, total: base + ivaNR, ivaTotal, ivaNR, ivaRec: ivaTotal - ivaNR };
   }
 
   /* ---------- 3. Costes del primer año (OPEX) ----------
@@ -39,8 +55,13 @@
   function costesAnio1(p, h, inv) {
     const H = h.hUso;
     const L = [];
-    const add = (grupo, concepto, importe, envejece = false) =>
-      L.push({ grupo, concepto, importe: pos(importe), envejece });
+    const tv = ivaTasas(p);
+    let ivaNR1 = 0, ivaRec1 = 0;
+    const add = (grupo, concepto, importe, envejece = false) => {
+      const neto = pos(importe), sujeta = !EXENTAS_IVA.includes(concepto);
+      if (sujeta) { ivaNR1 += neto * tv.nr; ivaRec1 += neto * tv.iva * tv.rec; }
+      L.push({ grupo, concepto, importe: neto * (sujeta ? 1 + tv.nr : 1), envejece });
+    };
 
     if (p.energia === 'electrico') {
       add('variable', 'Electricidad', pos(p.consumoKwh) * pos(p.precioKwh) * H);
@@ -67,7 +88,7 @@
 
     const variable = L.filter(l => l.grupo === 'variable').reduce((s, l) => s + l.importe, 0);
     const fijo = L.filter(l => l.grupo === 'fijo').reduce((s, l) => s + l.importe, 0);
-    return { lineas: L, variable, fijo, total: variable + fijo };
+    return { lineas: L, variable, fijo, total: variable + fijo, ivaNR1, ivaRec1 };
   }
 
   /* ---------- 4. Financiación ----------
@@ -96,10 +117,12 @@
   function plan(p, inv) {
     const tipo = p.financiacion || 'contado';
     const C = inv.total;
+    const Cb = inv.base != null ? inv.base : inv.total;           // el valor de mercado se refiere al precio sin IVA
+    const tv = ivaTasas(p);
     const out = { tipo, entrada: 0, principal: 0, filas: [], comisiones: 0, rentaAnual: 0, venta: 0, propiedad: true, resid: 0 };
     const Nh = Math.max(1, Math.min(15, Math.round(pos(p.horizonte))));
     const dm = pct(p.depMercadoPct);          // pérdida anual de valor de mercado; si es > 0 sustituye al % de residual fijo
-    const resid = dm > 0 ? C * Math.pow(1 - Math.min(dm, 1), Nh) : pct(p.residualPct) * C;
+    const resid = dm > 0 ? Cb * Math.pow(1 - Math.min(dm, 1), Nh) : pct(p.residualPct) * Cb;
     out.resid = resid;
 
     if (tipo === 'contado') {
@@ -107,7 +130,7 @@
       out.venta = resid;
     } else if (tipo === 'renting' || tipo === 'operativo') {
       out.propiedad = false;
-      out.rentaAnual = pos(p.rentaAnual);
+      out.rentaAnual = pos(p.rentaAnual) * (1 + tv.nr);
     } else {
       // prestamo | leasing | personalizada
       const ent = pct(p.entradaPct) * C;
@@ -183,6 +206,8 @@
       if (!(pos(p.rentaAnual) > 0)) e.push('Falta la cuota anual de renting/alquiler');
     } else if (!(pos(p.precio) > 0)) e.push('Falta el precio de adquisición');
     if (!(pos(p.tphEfectivo) > 0)) e.push('Falta la producción efectiva (t/h)');
+    if (pos(p.ivaPct) > 100) e.push('El IVA no puede superar el 100 %');
+    if (p.ivaRecuperablePct != null && (num(p.ivaRecuperablePct) < 0 || num(p.ivaRecuperablePct) > 100)) e.push('El porcentaje de IVA recuperable debe estar entre 0 y 100');
     if (!(pos(p.tonAnuales) > 0)) e.push('Faltan las toneladas anuales a procesar');
     if (!(pos(p.horasDia) > 0 && pos(p.horasDia) <= 24)) e.push('Horas de trabajo al día fuera de rango (0–24)');
     if (!(pos(p.diasAnio) > 0 && pos(p.diasAnio) <= 366)) e.push('Días de trabajo al año fuera de rango (1–366)');
@@ -210,6 +235,7 @@
     const inv = inversion(p);
     const fin = plan(p, inv);
     const N = Math.max(1, Math.min(15, Math.round(pos(p.horizonte))));
+    const tv = ivaTasas(p);
     const infl = pct(p.inflacion), aging = pct(p.envejecimientoMant), imp = pct(p.impuesto), r = pct(p.tasaDescuento);
     const vida = Math.max(1, Math.round(pos(p.vidaUtil || 10)));
     const o1 = costesAnio1(p, h, inv);
@@ -234,7 +260,7 @@
       const ag = Math.pow(1 + aging, t - 1);
       const ev = eventos.filter(e => Math.round(e.anio) === t);
       const dias = ev.reduce((s, e) => s + pos(e.dias), 0);                  // paradas programadas: días sin producción
-      const extra = ev.reduce((s, e) => s + pos(e.importe), 0);              // sustituciones y reparaciones extraordinarias
+      const extra = ev.reduce((s, e) => s + pos(e.importe), 0) * (1 + tv.nr);   // sustituciones y reparaciones extraordinarias (con IVA no recuperable)
       const ht = dias > 0 ? horas(Object.assign({}, p, { diasAnio: Math.max(0, pos(p.diasAnio) - dias) })) : h;
       const ot = dias > 0 ? costesAnio1(p, ht, inv) : o1;
       const ingresos = ht.trat * ingUnit * g;
@@ -245,10 +271,11 @@
       }
       opex += extra;
       if (!owned) opex += fin.rentaAnual;                     // renting: cuota de alquiler como gasto operativo
+      const fila = fin.filas.find(f => f.t === t) || { interes: 0, cuota: 0, amortizacion: 0 };
+      if (fin.tipo === 'leasing') opex += tv.nr * fila.cuota;   // IVA no recuperable de la cuota de leasing
       const ebitda = ingresos - opex;
       const depT = t <= vida ? dep : 0;
       const ebit = ebitda - depT;
-      const fila = fin.filas.find(f => f.t === t) || { interes: 0, cuota: 0, amortizacion: 0 };
       const comis = t === 1 ? fin.comisiones : 0;
       const ebt = ebit - fila.interes - comis;
       const impuesto = imp * Math.max(0, ebt);
@@ -280,6 +307,13 @@
     return {
       ok: true, errores: [], avisos,
       horas: h, inversion: inv, financiacion: fin, opex: o1,
+      iva: {
+        pct: tv.iva, recuperable: tv.rec, noRecuperableTasa: tv.nr, desfaseMeses: tv.lag,
+        inversionTotal: inv.ivaTotal, inversionNoRecuperable: inv.ivaNR, inversionRecuperable: inv.ivaRec,
+        opexNoRecuperableAnio1: o1.ivaNR1,
+        // caja que hay que adelantar hasta que Hacienda devuelve el IVA recuperable (informativo; no entra en el VAN)
+        necesidadCaja: inv.ivaRec + (o1.ivaRec1 + (fin.propiedad ? 0 : pos(p.rentaAnual) * tv.iva * tv.rec)) * tv.lag / 12
+      },
       anios,
       indicadores: {
         ebitdaAnio1: anios[0].ebitda,
